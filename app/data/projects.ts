@@ -41,13 +41,13 @@ export const PROJECTS: Project[] = [
     role: "Design + Code",
     year: "2026",
     summary:
-      "This site. It makes you touch grass before it shows you anything.",
+      "This site. Paper, ink, one typeface — and a short trip to orbit on the way in.",
     body: [
-      "Built with Next.js and React Three Fiber. The entrance is a field of 42,000 instanced blades bending in a GLSL wind shader, under a hand-authored starfield.",
-      "Press Enter and the field comes apart: every blade erodes from the base, tumbles, and blows off downwind while cloud rolls in over the hill. The cloud then clears, and the site is behind it.",
-      "Everything after that is monospace on paper. One typeface, hairlines instead of boxes, and no colour anywhere except the block each project gets to itself.",
+      "Built with Next.js, and mostly left alone. Everything is monospace on paper: one typeface, hairlines instead of boxes, and no colour anywhere except the block each project gets to itself.",
+      "The exception is the way in. The entrance is a line drawing — the top of a wireframe globe too big for the frame, two satellites crossing on dashed tracks, the odd meteor, and a drawing of me floating above it all in a spacesuit. Press Enter and nothing fades: the satellites climb away, I drift off, and the globe lifts off the page one line at a time.",
+      "None of it is WebGL. It is SVG and Motion; the globe turns because its twelve meridians are recomputed every frame, since no 2D transform can rotate a sphere. The only thing the intro waits for is the font.",
     ],
-    tags: ["Next.js", "React Three Fiber", "GLSL", "Motion", "Lenis"],
+    tags: ["Next.js", "SVG", "Motion", "Tailwind", "Lenis"],
     url: "https://github.com/pedrofmiguel/on-a-hill",
     accent: "oklch(0.66 0.2 34)",
   },
