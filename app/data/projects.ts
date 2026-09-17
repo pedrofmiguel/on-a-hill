@@ -122,6 +122,29 @@ export const PROJECTS: Project[] = [
     /* Sampled from the live stylesheet, not matched by eye: #015136. */
     accent: "oklch(0.385 0.083 162)",
   },
+  {
+    slug: "bravio",
+    title: "bravio",
+    role: "Design + Code",
+    year: "2026",
+    summary:
+      "A private chef from Porto with no restaurant to point at. No fixed address, so the site has to do the work a dining room would.",
+    body: [
+      "bravio cooks in other people's kitchens — private dinners, weddings and baptisms, a chef who stays for the weekend or the season. There is no room to photograph and no menu to post, so the site sells the idea instead: \"Sem morada. Cozinha sem limites.\" No fixed address, cooking without limits.",
+      "One deep fig, a cream the colour of linen, and a hand-cut mark spreading out behind the headline like something between a sea creature and a set of hands. Outfit for the display type, DM Sans for everything that has to be read.",
+      "Everything ends at the enquiry form: the date, the number of people, the occasion, the place. That is what a chef needs to answer, so it is all the form asks. Bilingual in Portuguese and English, built in Next.js and Tailwind.",
+    ],
+    tags: ["Next.js", "Tailwind", "TypeScript", "i18n", "Brand"],
+    url: "https://www.wearebravio.pt/",
+    image: {
+      src: "/projects/bravio.png",
+      alt: "The bravio homepage: \"Sem morada. Cozinha sem limites.\" in large cream type on deep fig, over a muted hand-cut mark that spreads out behind the headline, with a Reserve a sua data button below.",
+      width: 3200,
+      height: 2000,
+    },
+    /* Sampled from the live stylesheet, not matched by eye: #341114. */
+    accent: "oklch(0.235 0.057 17)",
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
