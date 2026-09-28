@@ -226,17 +226,4 @@ html.lenis {
 @media (prefers-reduced-motion: no-preference) {
   /* No `scroll-behavior: smooth` here — Lenis owns scrolling now, and when it
      is switched off (reduced motion) native smoothing is unwanted anyway. */
-
-  /* Slow, barely-there cloud drift for the intro screen. */
-  .cloud-drift {
-    animation: cloudDrift var(--dur, 40s) ease-in-out infinite alternate;
-  }
-  @keyframes cloudDrift {
-    from {
-      transform: translate3d(var(--fromX, -4%), var(--fromY, 0), 0) scale(1);
-    }
-    to {
-      transform: translate3d(var(--toX, 4%), var(--toY, -2%), 0) scale(1.08);
-    }
-  }
 }

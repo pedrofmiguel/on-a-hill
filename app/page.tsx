@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Reveal from "./components/reveal/Reveal";
-import CloudField from "./components/site/CloudField";
 import SoundtrackPortrait from "./components/site/SoundtrackPortrait";
 
 /* The headline is broken by hand, not by the browser. Line breaks are part of
@@ -15,11 +14,6 @@ export default function Home() {
           out to the corners so the middle of the page can stay empty.
           ------------------------------------------------------------------ */}
       <section className="relative flex min-h-[92svh] flex-col overflow-hidden px-6 pb-12 pt-28 sm:px-10 sm:pt-32">
-        {/* The same weather as the entrance screen, turned down so type can
-            sit on it. */}
-        <CloudField intensity={0.55} />
-
-
         {/* Sized against viewport *height* as well as width. Width alone let
             the headline grow until the supporting row underneath was pushed
             off a 900px-tall screen — the poster only works if the whole thing
