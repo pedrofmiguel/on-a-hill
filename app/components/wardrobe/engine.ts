@@ -8,7 +8,15 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 // whole rig is scaled to the window in `layout()`.
 
 /** Where each garment's hook sits on the bar. */
-export const PIV = [160, 420, 680, 940];
+export const PIV = [146, 392, 638, 884];
+/**
+ * Where the headphones hang over the bar, past the knit: not a page, a link
+ * out. They swing like the clothes, on a shorter, quicker pendulum.
+ */
+export const PHONES_X = 1032;
+const P_HALF = 36;
+const P_LEN = 96;
+const P_STIFF = 42;
 /** Half the garment's width, for brushing. */
 const HALF = [94, 96, 58, 92];
 /** Hook to hem, for brushing and for how far a piece lifts off. */
@@ -45,6 +53,8 @@ export type RailEls = {
   pieces: (HTMLElement | null)[];
   cloths: (SVGGElement | null)[];
   tags: (SVGGElement | null)[];
+  /** The headphones' link, pivoting where the band rests on the bar. */
+  phones: HTMLElement | null;
 };
 
 export type RailHooks = {
@@ -68,6 +78,8 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
   let pm: { x: number; y: number; t: number } | null = null;
   const R: Rack = { x: 0, vx: 0, ax: 0, y: 132, vy: 0, t0: 0.25, caught: true };
   let G: Garment[] = [];
+  // The headphones: one angle, one speed, and whether a brush is over them.
+  const P = { th: 0, om: 0, inB: false };
 
   function layout() {
     const W = els.wrap.clientWidth || 1280;
@@ -105,6 +117,8 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
       R.caught = false;
     }
     G = [];
+    P.th = 0;
+    P.om = 0;
     let lastFall = 0;
     for (let i = 0; i < N; i++) {
       const dir = i % 2 ? 1 : -1;
@@ -177,6 +191,11 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
       const ta = -60 * Math.sin(g.tt + g.th) - 2.6 * g.tv;
       g.tv += ta * h; g.tt += g.tv * h;
     }
+
+    // The headphones ride the bar from the start (they come down with it)
+    // and are dragged by it like everything else on it.
+    const pa = -P_STIFF * Math.sin(P.th) - 1.5 * P.om + R.ax * 0.0045;
+    P.om += pa * h; P.th += P.om * h;
   }
 
   function after() {
@@ -211,10 +230,15 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
       els.cloths[i]?.setAttribute("transform", `translate(0 ${g.cy.toFixed(2)})`);
       els.tags[i]?.setAttribute("transform", `rotate(${(g.tt * 57.2958).toFixed(2)})`);
     }
+    if (els.phones) {
+      // The link's box is 120 x 260 with the pivot at (60, 20).
+      els.phones.style.transform = `translate(${(PHONES_X + R.x - 60).toFixed(2)}px,${(R.y - 20).toFixed(2)}px) rotate(${P.th.toFixed(4)}rad)`;
+    }
   }
 
   function settled() {
     if (!introDone || pending != null || Math.abs(R.vx) + Math.abs(R.vy) > 0.05) return false;
+    if (Math.abs(P.om) + Math.abs(P.th) > 0.004) return false;
     return G.every(
       (g) =>
         g.cs === "spring" &&
@@ -300,6 +324,13 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
           }
           g.inB = inB;
         }
+        const inP =
+          Math.abs(x - (PHONES_X + R.x)) < P_HALF && y > R.y - 12 && y < R.y + P_LEN;
+        if (inP && !P.inB) {
+          P.om += Math.max(-2.4, Math.min(2.4, -vx * 0.0016));
+          hit = true;
+        }
+        P.inB = inP;
         if (hit) wake();
       }
       pm = { x, y, t: now };
@@ -307,6 +338,13 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
     unbrush() {
       pm = null;
       G.forEach((g) => (g.inB = false));
+      P.inB = false;
+    },
+    /** A mouse arriving on the headphones sets them rocking. */
+    phonesIn(pointerType: string) {
+      if (reduced || pointerType !== "mouse") return;
+      P.om += P.th > 0 ? -0.9 : 0.9;
+      wake();
     },
     hoverIn(i: number, pointerType: string) {
       const g = G[i];

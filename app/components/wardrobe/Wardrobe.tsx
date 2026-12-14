@@ -5,6 +5,8 @@ import { ViewTransition, useLayoutEffect, useRef, useState, useSyncExternalStore
 import { createRail, BAR, type Rail } from "./engine";
 import { GarmentArt, Hanger, HangerFront, SwingTag, TAG } from "./Garments";
 import { ShoeRow } from "./Shoes";
+import { HeadphonesArt } from "./Headphones";
+import { SPOTIFY_URL } from "../../site";
 import { OUTFITS, PIECES, DEFAULT_OUTFIT, flipName, type OutfitId } from "./outfits";
 import { hasSeenEntrance, markEntranceSeen, readOutfit, subscribeOutfit, writeOutfit } from "./outfit-dom";
 
@@ -45,6 +47,7 @@ export default function Wardrobe() {
   const pieces = useRef<(HTMLAnchorElement | null)[]>([]);
   const cloths = useRef<(SVGGElement | null)[]>([]);
   const tags = useRef<(SVGGElement | null)[]>([]);
+  const phones = useRef<HTMLAnchorElement>(null);
 
   useLayoutEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -61,6 +64,7 @@ export default function Wardrobe() {
         pieces: pieces.current,
         cloths: cloths.current,
         tags: tags.current,
+        phones: phones.current,
       },
       {
         onIntro(running) {
@@ -231,6 +235,30 @@ export default function Wardrobe() {
                   </Link>
                 </ViewTransition>
               ))}
+
+              <a
+                ref={phones}
+                href={SPOTIFY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="phones"
+                aria-label="My soundtrack: open my Spotify profile (opens in a new tab)"
+                onPointerEnter={(e) => rail.current?.phonesIn(e.pointerType)}
+              >
+                <svg
+                  width="120"
+                  height="260"
+                  viewBox="-60 -20 120 260"
+                  aria-hidden
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <HeadphonesArt />
+                </svg>
+              </a>
             </div>
           </div>
         </div>
@@ -251,6 +279,17 @@ export default function Wardrobe() {
                 </Link>
               </li>
             ))}
+            {/* The headphones at the end of the rail, for the same reason. */}
+            <li>
+              <a href={SPOTIFY_URL} target="_blank" rel="noopener noreferrer" className="lg">
+                <span className="lg-n" aria-hidden />
+                <span className="lg-label">my soundtrack</span>
+                <span className="lg-piece">Headphones</span>
+                <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden>
+                  <path d="M1 9 L12 1 M5 1 L12 1 L12 8" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                </svg>
+              </a>
+            </li>
           </ul>
         </nav>
       </main>

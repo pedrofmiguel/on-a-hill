@@ -586,6 +586,103 @@ button.sticker:active {
   --fill: var(--p3-fill);
   --line: var(--p3-line);
 }
+/* The headphones at the end of the rail. Like a garment, only the painted
+   shapes answer the pointer; hover or focus drops the cord, jack down. */
+.phones {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 260px;
+  color: inherit;
+  transform-origin: 60px 20px;
+  will-change: transform;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.phones:focus-visible {
+  outline: none;
+}
+.phones svg {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.phones .ph-hit {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+.phones .ph-ink {
+  fill: var(--o-ink);
+}
+.phones .ph-bg {
+  fill: var(--o-bg);
+}
+.phones .ph-on-ink {
+  color: var(--o-bg);
+}
+.ph-wire {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 240ms ease-in;
+}
+.ph-jack,
+.ph-label {
+  opacity: 0;
+  transition: opacity 120ms ease-in;
+}
+.ph-jack {
+  transform: translateY(-8px);
+  transform-box: fill-box;
+}
+.ph-label {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+}
+.ph-arrow {
+  font-family: var(--font-martian-mono), monospace;
+  font-style: normal;
+  font-size: 11px;
+}
+.phones:is(:hover, :focus-visible) .ph-cord {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+.phones:is(:hover, :focus-visible) .ph-grab {
+  pointer-events: all;
+}
+.phones:is(:hover, :focus-visible) .ph-wire {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 640ms var(--ease-out-strong);
+}
+.phones:is(:hover, :focus-visible) .ph-jack {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms ease-out 420ms,
+    transform 360ms var(--ease-out-strong) 420ms;
+}
+.phones:is(:hover, :focus-visible) .ph-label {
+  opacity: 1;
+  transition: opacity 260ms ease-out 520ms;
+}
+/* No hover on a touch screen: the cord is already out. Its words are in the
+   list under the rail on a phone, where the rail is too small to read. */
+@media (hover: none) {
+  .ph-wire {
+    stroke-dashoffset: 0;
+  }
+  .ph-jack {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (hover: none) and (min-width: 700px) {
+  .ph-label {
+    opacity: 1;
+  }
+}
 .cloth {
   color: var(--line);
 }
@@ -706,10 +803,6 @@ button.sticker:active {
    SHOES
    =========================================================================== */
 .shoes {
-  /* One scale for everything on the floor: a shoe's drawing is 210 units
-     wide, the headphones' 176. On a narrow phone the whole row (three pairs,
-     the headphones and three gaps) shrinks to fit rather than run off. */
-  --shoe-w: min(max(10vw, 96px), 172px, calc((100vw - 80px) / 3.84));
   display: flex;
   align-items: flex-end;
   gap: clamp(10px, 2.2vw, 28px);
@@ -724,101 +817,8 @@ button.sticker:active {
 .pair svg {
   display: block;
   overflow: visible;
-  width: var(--shoe-w);
+  width: clamp(96px, 10vw, 172px);
   height: auto;
-}
-
-/* The headphones: hover and the cord runs out to its jack, then the tag. */
-.phones {
-  position: relative;
-}
-.phones svg {
-  width: calc(var(--shoe-w) * 176 / 210);
-}
-.ph-link {
-  display: block;
-  color: inherit;
-  -webkit-tap-highlight-color: transparent;
-}
-.ph-link:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 6px;
-  border-radius: 4px;
-}
-.ph-wire {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 260ms ease-in;
-}
-.ph-jack,
-.ph-label {
-  opacity: 0;
-  transition: opacity 120ms ease-in;
-}
-.ph-jack {
-  transform: translateX(5px);
-  transform-box: fill-box;
-}
-.ph-label {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  left: 50%;
-  translate: -50% 4px;
-  white-space: nowrap;
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-style: italic;
-  font-size: 16px;
-  line-height: 1;
-  pointer-events: none;
-  transition:
-    opacity 120ms ease-in,
-    translate 120ms ease-in;
-}
-.ph-arrow {
-  font-family: var(--font-martian-mono), monospace;
-  font-style: normal;
-  font-size: 11px;
-}
-.ph-link:is(:hover, :focus-visible) .ph-wire {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 620ms var(--ease-out-strong);
-}
-.ph-link:is(:hover, :focus-visible) .ph-jack {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 200ms ease-out 440ms,
-    transform 320ms var(--ease-out-strong) 440ms;
-}
-.ph-link:is(:hover, :focus-visible) .ph-label {
-  opacity: 1;
-  translate: -50% 0;
-  transition:
-    opacity 240ms ease-out 520ms,
-    translate 320ms var(--ease-out-strong) 520ms;
-}
-/* No hover on a touch screen: the cord is out and the tag is up. */
-@media (hover: none) {
-  .ph-wire {
-    stroke-dashoffset: 0;
-  }
-  .ph-jack {
-    opacity: 1;
-    transform: none;
-  }
-  /* Always up, so the row makes headroom for it rather than letting it float
-     into whatever sits above the floor. */
-  .phones {
-    padding-top: 24px;
-  }
-  .ph-label {
-    top: 0;
-    bottom: auto;
-    left: 60%;
-    opacity: 1;
-    translate: -50% 0;
-    font-size: 15px;
-  }
 }
 /* Four fabrics: the page (upper, panels, midsole), the tint (mesh, a midsole
    layer), and the ink (outsoles, the dark collar, the loafer's leather). */
@@ -886,7 +886,7 @@ html[data-fresh] .wr .pair {
   .sw:hover .hov {
     opacity: 0.45;
   }
-  .pair:not(.phones):hover svg {
+  .pair:hover svg {
     animation: shoe-hop 440ms;
   }
 }
