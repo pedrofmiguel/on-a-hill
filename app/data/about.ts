@@ -32,8 +32,10 @@ export const ABOUT: AboutPiece[][] = [
     { word: "marketing sites", note: { text: "Pixelmatters: a Gatsby site on WordPress that grew into an internal component library." } },
     " to ",
     { word: "real-time fintech platforms", note: { text: "Devexperts: a fintech streaming platform in React and RxJS." } },
-    ", and these days a high-traffic prediction markets platform at ",
-    { word: "Blip", note: { text: "Blip.pt, since November 2025. React, Tailwind, React Query, and a lot of tests." } },
+    ", a high-traffic prediction markets platform at ",
+    { word: "Blip", note: { text: "Blip.pt, November 2025 to October 2026. React, Tailwind, React Query, and a lot of tests." } },
+    ", and these days an internal app at ",
+    { word: "Primer", note: { text: "Front-end developer at Primer since October 2026, working mainly on its internal app." } },
     ".",
   ],
   [

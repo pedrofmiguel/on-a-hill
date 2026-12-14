@@ -6,7 +6,7 @@ import { EXPERIENCE } from "../data/experience";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Where Pedro Ferreira has worked since 2019: Blip.pt, Critical TechWorks, Devexperts, QuickOps, Pixelmatters, Zalox and XING.",
+    "Where Pedro Ferreira has worked since 2019: Primer, Blip.pt, Critical TechWorks, Devexperts, QuickOps, Pixelmatters, Zalox and XING.",
 };
 
 export default function ExperiencePage() {

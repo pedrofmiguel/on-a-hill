@@ -943,6 +943,17 @@ html[data-fresh] .wr .pair {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+.cubby-empty:not([data-two]) {
+  display: none;
+}
+@media (min-width: 640px) {
+  .cubby-empty[data-three] {
+    display: flex;
+  }
+  .cubby-empty:not([data-three]) {
+    display: none;
+  }
+}
 .cubby {
   position: relative;
   aspect-ratio: 1;

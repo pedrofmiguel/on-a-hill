@@ -51,6 +51,8 @@ export default function RecordCabinet({ projects }: { projects: Project[] }) {
     [],
   );
 
+  const fill2 = projects.length % 2;
+  const fill3 = (3 - (projects.length % 3)) % 3;
   const index = projects.findIndex((p) => p.slug === open);
   const current = index >= 0 ? projects[index] : null;
 
@@ -77,6 +79,17 @@ export default function RecordCabinet({ projects }: { projects: Project[] }) {
                 </button>
               )}
             </li>
+          ))}
+          {/* Empty cubbies, so the last shelf is never missing a box: two
+              columns on a phone, three from 640px, each counted on its own. */}
+          {Array.from({ length: Math.max(fill2, fill3) }, (_, k) => (
+            <li
+              key={`empty-${k}`}
+              className="cubby cubby-empty"
+              aria-hidden
+              data-two={k < fill2 ? "" : undefined}
+              data-three={k < fill3 ? "" : undefined}
+            />
           ))}
         </ul>
       </div>

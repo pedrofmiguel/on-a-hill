@@ -19,17 +19,28 @@ export type Job = {
  */
 export const EXPERIENCE: Job[] = [
   {
+    slug: "primer",
+    role: "Front-end Developer",
+    company: "Primer",
+    years: "2026 — Now",
+    period: "Oct 2026 — Present",
+    length: "3 months",
+    body: ["Working mainly on Primer's internal app."],
+    // Nothing named yet, so nothing listed.
+    stack: [],
+  },
+  {
     slug: "blip",
     role: "Front-end Developer",
     company: "Blip.pt",
-    years: "2025 — Now",
-    period: "Nov 2025 — Present",
-    length: "10 months",
+    years: "2025 — 2026",
+    period: "Nov 2025 — Oct 2026",
+    length: "1 year",
     location: "Porto, Portugal · Hybrid",
     body: [
-      "Building and maintaining a high-traffic prediction markets platform using React, Tailwind CSS, React Router, and React Query, focused on performance at scale to support thousands of concurrent users.",
-      "Implementing polling-based real-time data updates and covering the codebase with unit, regression, visual, and end-to-end tests using Jest, Playwright, and Storybook.",
-      "Contributing to a companion configuration app built on the same React stack.",
+      "Built and maintained a high-traffic prediction markets platform using React, Tailwind CSS, React Router, and React Query, focused on performance at scale to support thousands of concurrent users.",
+      "Implemented polling-based real-time data updates and covered the codebase with unit, regression, visual, and end-to-end tests using Jest, Playwright, and Storybook.",
+      "Contributed to a companion configuration app built on the same React stack.",
     ],
     stack: [
       "React",
