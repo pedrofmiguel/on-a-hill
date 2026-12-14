@@ -10,6 +10,8 @@
 // one nudged forward and up; the near one carries a halo in the page colour
 // (`.sh-cut`) so its edge still reads where it crosses the far one.
 
+import Headphones from "./Headphones";
+
 type ShoeKind = "chunky" | "runner" | "loafer";
 
 export const SHOES: { kind: ShoeKind; name: string }[] = [
@@ -162,12 +164,14 @@ function Shoe({ kind }: { kind: ShoeKind }) {
 }
 
 /**
- * The line-up, standing on whatever line sits under it. `drop` makes the pairs
- * fall into place after the rail's entrance (the clothes land first).
+ * The line-up, standing on whatever line sits under it: the headphones at the
+ * left end, then the shoes. `drop` makes everything fall into place after the
+ * rail's entrance (the clothes land first, the headphones last).
  */
 export function ShoeRow({ drop = false }: { drop?: boolean }) {
   return (
-    <ul className="shoes" data-drop={drop ? "" : undefined} aria-label="Shoes on the floor">
+    <ul className="shoes" data-drop={drop ? "" : undefined} aria-label="On the floor">
+      <Headphones index={SHOES.length} />
       {SHOES.map((s, i) => (
         <li key={s.kind} className="pair" style={{ ["--i" as string]: i }} title={s.name}>
           <svg
