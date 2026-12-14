@@ -1,38 +1,31 @@
 import type { Metadata } from "next";
-import ProjectDrawer from "../components/site/ProjectDrawer";
-import Reveal from "../components/reveal/Reveal";
+import PiecePage from "../components/wardrobe/PiecePage";
+import RecordCabinet from "../components/records/RecordCabinet";
 import { PROJECTS } from "../data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Selected projects by Pedro Ferreira — live client sites, product work, and side projects.",
+    "Projects by Pedro Ferreira, kept as records in a cabinet: client sites, product work and side projects.",
 };
 
 export default function ProjectsPage() {
   return (
-    <div className="pt-32 sm:pt-40">
-      <header className="mx-auto max-w-[1600px] px-6 sm:px-10">
-        <Reveal>
-          <p className="label text-ink-3">Projects</p>
-        </Reveal>
-
-        <Reveal delay={0.08} y={22} duration={1}>
-          <h1 className="display mt-6 max-w-[18ch] text-[clamp(1.15rem,5.4vw,4.5rem)] leading-[1.08]">
-            A drawer of things I&apos;ve made
-          </h1>
-        </Reveal>
-
-        <Reveal delay={0.16}>
-          <p className="mono mt-8 max-w-[46ch] text-xs leading-[1.7] text-ink-2">
-            Pull one out for the details.
+    <PiecePage slug="projects">
+      <div className="pj">
+        <div className="pj-intro">
+          <p className="label rise">
+            Projects — {PROJECTS.length} records, all from 2026
           </p>
-        </Reveal>
-      </header>
-
-      <Reveal delay={0.22} y={24} className="mt-[10vh]">
-        <ProjectDrawer projects={PROJECTS} />
-      </Reveal>
-    </div>
+          <h1 className="title rise" style={{ ["--d" as string]: 1 }}>
+            the record cabinet
+          </h1>
+          <p className="pj-lede rise" style={{ ["--d" as string]: 2 }}>
+            Each project is pressed in its own colour. Pull one out to play it.
+          </p>
+        </div>
+        <RecordCabinet projects={PROJECTS} />
+      </div>
+    </PiecePage>
   );
 }

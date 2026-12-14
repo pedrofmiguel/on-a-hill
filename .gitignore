@@ -44,3 +44,6 @@ next-env.d.ts
 
 # claude code (machine-local)
 .claude/settings.local.json
+
+# inspiration board: other people's work, kept local only
+/inspiration/media/

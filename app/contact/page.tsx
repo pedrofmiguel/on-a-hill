@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import PiecePage from "../components/wardrobe/PiecePage";
+import CopyEmail from "../components/contact/CopyEmail";
+import { CONTACT_EMAIL, SOCIALS } from "../site";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Get in touch with Pedro Ferreira. Open for commissions in 2026.",
+};
+
+export default function ContactPage() {
+  return (
+    <PiecePage slug="contact">
+      <div className="ct">
+        <p className="label rise">Say hello</p>
+        <a href={`mailto:${CONTACT_EMAIL}`} className="ct-email rise" style={{ ["--d" as string]: 1 }}>
+          {CONTACT_EMAIL}
+        </a>
+        <div className="ct-actions rise" style={{ ["--d" as string]: 2 }}>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="pill">
+            Write an email
+          </a>
+          <CopyEmail email={CONTACT_EMAIL} />
+        </div>
+
+        <dl className="ct-grid">
+          <div className="rise" style={{ ["--d" as string]: 3 }}>
+            <dt className="label">Commissions</dt>
+            <dd className="ct-big">Open for 2026</dd>
+          </div>
+          <div className="rise" style={{ ["--d" as string]: 4 }}>
+            <dt className="label">Elsewhere</dt>
+            <dd className="ct-links">
+              {SOCIALS.map((s) => (
+                <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className="sticker sticker-lg">
+                  {s.label} ↗
+                </a>
+              ))}
+            </dd>
+          </div>
+          <div className="rise" style={{ ["--d" as string]: 5 }}>
+            <dt className="label">Based in</dt>
+            <dd className="ct-big">Porto, Portugal — working anywhere</dd>
+          </div>
+        </dl>
+      </div>
+    </PiecePage>
+  );
+}
