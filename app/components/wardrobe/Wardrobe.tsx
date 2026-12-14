@@ -18,8 +18,9 @@ const noop = () => () => {};
  * on and the clothes fall onto them; after that it is simply there, dressed.
  *
  * Each garment is a link wrapped in a <ViewTransition> that shares its name
- * with the page it opens, so following one turns the garment over into the
- * page (see `.flip` in globals.css) and "Put it back" turns it home again.
+ * with the page it opens, so following one grows the garment into the page,
+ * its colour filling the screen (see THE FLIP in globals.css), and "Put it
+ * back" shrinks the page into it again.
  */
 export default function Wardrobe() {
   const [intro, setIntro] = useState(false);
@@ -185,7 +186,7 @@ export default function Wardrobe() {
               </svg>
 
               {PIECES.map((p, i) => (
-                <ViewTransition key={p.slug} name={flipName(p.slug)} share="flip" default="none">
+                <ViewTransition key={p.slug} name={flipName(p.slug)} share="flip-back" default="none">
                   <Link
                     href={p.href}
                     ref={(el) => {
