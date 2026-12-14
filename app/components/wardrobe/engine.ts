@@ -10,11 +10,11 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 /** Where each garment's hook sits on the bar. */
 export const PIV = [160, 420, 680, 940];
 /** Half the garment's width, for brushing. */
-const HALF = [96, 96, 58, 92];
+const HALF = [94, 96, 58, 92];
 /** Hook to hem, for brushing and for how far a piece lifts off. */
-const LEN = [372, 244, 380, 240];
-/** Pendulum stiffness: long coats swing slowly, short knits quickly. */
-const STIFF = [19, 32, 22, 30];
+const LEN = [304, 244, 380, 240];
+/** Pendulum stiffness: long trousers swing slowly, short knits quickly. */
+const STIFF = [24, 32, 22, 30];
 const N = PIV.length;
 
 /** The bar's width in rig units. */

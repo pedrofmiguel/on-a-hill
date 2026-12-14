@@ -4,13 +4,14 @@
 // which outfit the visitor picked: the pre-paint script in layout.tsx sets the
 // attribute before anything is drawn.
 
-export type OutfitId = "indigo" | "inside-out" | "navy-ecru" | "chambray";
+export type OutfitId = "indigo" | "beige-green" | "purple-yellow" | "black-orange";
 
+/** Indigo is the house colour and comes first; the rest are the loud ones. */
 export const OUTFITS: { id: OutfitId; name: string; bg: string; ink: string }[] = [
   { id: "indigo", name: "Indigo", bg: "#F6F5F1", ink: "#1E3FCC" },
-  { id: "inside-out", name: "Inside out", bg: "#1E3FCC", ink: "#F6F5F1" },
-  { id: "navy-ecru", name: "Navy & ecru", bg: "#EFE9DC", ink: "#18223F" },
-  { id: "chambray", name: "Chambray", bg: "#DCE5F2", ink: "#102C74" },
+  { id: "beige-green", name: "Beige & green", bg: "#ECE3CF", ink: "#17663A" },
+  { id: "purple-yellow", name: "Purple & yellow", bg: "#4A2696", ink: "#F7D046" },
+  { id: "black-orange", name: "Black & orange", bg: "#141312", ink: "#FF6A1F" },
 ];
 
 export const DEFAULT_OUTFIT: OutfitId = "indigo";
@@ -26,7 +27,7 @@ export function isOutfit(value: unknown): value is OutfitId {
  * from garment to page reads as one object turning over.
  */
 export const PIECES = [
-  { index: 0, n: "01", slug: "projects", href: "/projects", label: "Projects", piece: "Coat" },
+  { index: 0, n: "01", slug: "projects", href: "/projects", label: "Projects", piece: "Shirt" },
   { index: 1, n: "02", slug: "about", href: "/about", label: "About", piece: "Tee" },
   { index: 2, n: "03", slug: "experience", href: "/experience", label: "Experience", piece: "Trousers" },
   { index: 3, n: "04", slug: "contact", href: "/contact", label: "Contact", piece: "Knit" },

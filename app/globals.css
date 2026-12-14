@@ -17,7 +17,7 @@ html[data-outfit="indigo"] {
   --bg-raw: #f6f5f1;
   --ink-raw: #1e3fcc;
   --tint-raw: #d8e0f7;
-  /* coat solid · tee open · trousers solid · knit open */
+  /* shirt solid · tee open · trousers solid · knit open */
   --p0-fill: var(--ink-raw);
   --p0-line: var(--bg-raw);
   --p1-fill: var(--bg-raw);
@@ -27,11 +27,25 @@ html[data-outfit="indigo"] {
   --p3-fill: var(--bg-raw);
   --p3-line: var(--ink-raw);
 }
-html[data-outfit="inside-out"] {
-  --bg-raw: #1e3fcc;
-  --ink-raw: #f6f5f1;
-  --tint-raw: #3d5ce0;
-  /* coat open · tee solid · trousers tint · knit solid */
+html[data-outfit="beige-green"] {
+  --bg-raw: #ece3cf;
+  --ink-raw: #17663a;
+  --tint-raw: #cfdcbf;
+  /* shirt solid · tee open · trousers tint · knit solid */
+  --p0-fill: var(--ink-raw);
+  --p0-line: var(--bg-raw);
+  --p1-fill: var(--bg-raw);
+  --p1-line: var(--ink-raw);
+  --p2-fill: var(--tint-raw);
+  --p2-line: var(--ink-raw);
+  --p3-fill: var(--ink-raw);
+  --p3-line: var(--bg-raw);
+}
+html[data-outfit="purple-yellow"] {
+  --bg-raw: #4a2696;
+  --ink-raw: #f7d046;
+  --tint-raw: #6b45b8;
+  /* shirt open · tee solid · trousers tint · knit solid */
   --p0-fill: var(--bg-raw);
   --p0-line: var(--ink-raw);
   --p1-fill: var(--ink-raw);
@@ -41,33 +55,19 @@ html[data-outfit="inside-out"] {
   --p3-fill: var(--ink-raw);
   --p3-line: var(--bg-raw);
 }
-html[data-outfit="navy-ecru"] {
-  --bg-raw: #efe9dc;
-  --ink-raw: #18223f;
-  --tint-raw: #c9d2e5;
-  /* coat tint · tee open · trousers solid · knit solid */
-  --p0-fill: var(--tint-raw);
-  --p0-line: var(--ink-raw);
+html[data-outfit="black-orange"] {
+  --bg-raw: #141312;
+  --ink-raw: #ff6a1f;
+  --tint-raw: #2c2926;
+  /* shirt solid · tee open · trousers tint · knit solid */
+  --p0-fill: var(--ink-raw);
+  --p0-line: var(--bg-raw);
   --p1-fill: var(--bg-raw);
   --p1-line: var(--ink-raw);
-  --p2-fill: var(--ink-raw);
-  --p2-line: var(--bg-raw);
+  --p2-fill: var(--tint-raw);
+  --p2-line: var(--ink-raw);
   --p3-fill: var(--ink-raw);
   --p3-line: var(--bg-raw);
-}
-html[data-outfit="chambray"] {
-  --bg-raw: #dce5f2;
-  --ink-raw: #102c74;
-  --tint-raw: #f8f9fb;
-  /* coat open · tee tint · trousers solid · knit tint */
-  --p0-fill: var(--bg-raw);
-  --p0-line: var(--ink-raw);
-  --p1-fill: var(--tint-raw);
-  --p1-line: var(--ink-raw);
-  --p2-fill: var(--ink-raw);
-  --p2-line: var(--bg-raw);
-  --p3-fill: var(--tint-raw);
-  --p3-line: var(--ink-raw);
 }
 
 /* The working pair everything else reads. The front page wears the outfit;
@@ -334,7 +334,7 @@ button.sticker:active {
    The group carries the box from the garment's rectangle to the page's; the
    old picture turns away to edge-on in the first half, and the new one turns
    in from the other edge in the second, so it reads as one card turning over.
-   Both pictures are contained in the moving box, so a tall coat never
+   Both pictures are contained in the moving box, so a long shirt never
    stretches to the shape of a wide page.
    =========================================================================== */
 ::view-transition {
@@ -692,30 +692,34 @@ button.sticker:active {
 .pair svg {
   display: block;
   overflow: visible;
-  width: clamp(92px, 8.6vw, 150px);
+  width: clamp(96px, 10vw, 172px);
   height: auto;
 }
-.shoes .sh-up {
-  fill: var(--o-bg);
-}
+/* Four fabrics: the page (upper, panels, midsole), the tint (mesh, a midsole
+   layer), and the ink (outsoles, the dark collar, the loafer's leather). */
+.shoes .sh-up,
 .shoes .sh-sole {
-  fill: var(--o-tint);
-}
-.shoes [data-kind="runner"] .sh-up {
-  fill: var(--o-tint);
-}
-.shoes [data-kind="runner"] .sh-sole {
   fill: var(--o-bg);
 }
-.shoes .sh-loafer,
-.shoes .sh-heel {
+.shoes .sh-tint {
+  fill: var(--o-tint);
+}
+.shoes .sh-ink,
+.shoes .sh-loafer {
   fill: var(--o-ink);
 }
+/* Lines drawn on the dark parts are drawn in the page colour. */
+.shoes .sh-on-ink,
 .shoes .sh-stitch {
   color: var(--o-bg);
 }
-.shoes .far {
-  opacity: 0.92;
+/* The near shoe's halo; the far shoe has nothing behind it to cut. */
+.shoes .sh-cut {
+  stroke: var(--o-bg);
+  stroke-width: 5;
+}
+.shoes .far .sh-cut {
+  display: none;
 }
 
 /* After the entrance the pairs drop onto the floor, last thing, one by one. */

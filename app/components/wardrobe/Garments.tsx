@@ -3,7 +3,7 @@
 // any path with class "f" takes the piece's fill, so an outfit change is a
 // change of two CSS variables and nothing here re-renders.
 
-/** The wire hanger the coat, tee and knit hang on. */
+/** The wire hanger the shirt, tee and knit hang on. */
 function WireHanger() {
   return (
     <g strokeWidth={1.8}>
@@ -42,35 +42,53 @@ export function HangerFront({ i }: { i: number }) {
 
 /** Where each swing tag is tied on, and how long its string is. */
 export const TAG = [
-  { x: -4, y: 42, len: 53 },
+  { x: 0, y: 124, len: 26 },
   { x: -4, y: 42, len: 43 },
   { x: 14, y: 62, len: 33 },
   { x: -4, y: 42, len: 39 },
 ];
 
-function Coat() {
+/** A dress shirt: point collar, button placket, a chest pocket, long sleeves
+ * with buttoned cuffs, and a curved tail. */
+function Shirt() {
   return (
     <>
-      <path className="f" d="M-20 34 L-66 52 C-72 56 -74 64 -74 74 L-84 366 L84 366 L74 74 C74 64 72 56 66 52 L20 34 C12 41 -12 41 -20 34 Z" />
+      <path className="f" d="M-18 34 L-62 52 C-68 56 -70 64 -70 74 L-68 272 C-62 290 -36 300 -4 302 L4 302 C36 300 62 290 68 272 L70 74 C70 64 68 56 62 52 L18 34 C10 39 -10 39 -18 34 Z" />
       <g strokeWidth={1.1}>
-        <path d="M-20 34 L-36 48 L-24 70 L-38 78 L0 172 L38 78 L24 70 L36 48 L20 34" />
-        <path d="M0 172 L0 366 M-62 292 L-36 284 M62 292 L36 284" />
-        <path d="M-82 352 L82 352" strokeDasharray="3 4" />
-        <circle cx={-16} cy={196} r={3.4} />
-        <circle cx={16} cy={196} r={3.4} />
-        <circle cx={-16} cy={230} r={3.4} />
-        <circle cx={16} cy={230} r={3.4} />
+        {/* the placket and its buttons */}
+        <path d="M-6 52 L-6 301 M6 52 L6 301" />
+        <circle cx={0} cy={84} r={2.6} />
+        <circle cx={0} cy={124} r={2.6} />
+        <circle cx={0} cy={164} r={2.6} />
+        <circle cx={0} cy={204} r={2.6} />
+        <circle cx={0} cy={244} r={2.6} />
+        <circle cx={0} cy={282} r={2.6} />
+        {/* the chest pocket */}
+        <path d="M20 92 L46 92 L46 120 L33 127 L20 120 Z M20 98 L46 98" />
+        {/* the hem's stitching */}
+        <path d="M-66 266 C-60 283 -36 292 -7 294 M7 294 C36 292 60 283 66 266" strokeDasharray="3 4" />
       </g>
-      <path className="f" d="M-79 250 L79 250 L79 264 L-79 264 Z" />
-      <rect className="f" x={-14} y={246} width={24} height={22} rx={2} />
-      <path className="f" d="M12 264 L16 306 L26 304 L22 264" />
-      <path className="f" d="M-66 52 C-86 58 -93 82 -95 112 L-101 316 L-77 320 L-71 118 C-70 90 -69 68 -66 52 Z" />
-      <path className="f" d="M66 52 C86 58 93 82 95 112 L101 316 L77 320 L71 118 C70 90 69 68 66 52 Z" />
-      <path d="M-100 296 L-77 300 M100 296 L77 300 M-60 55 L-38 46 M60 55 L38 46" strokeWidth={1.1} />
+      {/* the collar: the stand inside the neck, then the two points */}
+      <path className="f" d="M-19 35 C-15 27 15 27 19 35 C11 40 -11 40 -19 35 Z" />
+      <path className="f" d="M-20 33 C-26 44 -24 58 -16 70 L-1 53 C-5 46 -11 40 -20 33 Z" />
+      <path className="f" d="M20 33 C26 44 24 58 16 70 L1 53 C5 46 11 40 20 33 Z" />
+      {/* sleeves, hanging straight, with a cuff and a button each */}
+      <path className="f" d="M-62 52 C-80 58 -86 80 -88 108 L-91 262 L-69 264 L-67 112 C-67 88 -66 68 -62 52 Z" />
+      <path className="f" d="M62 52 C80 58 86 80 88 108 L91 262 L69 264 L67 112 C67 88 66 68 62 52 Z" />
+      <path className="f" d="M-91 262 L-69 264 L-69.6 290 L-92.4 288 Z" />
+      <path className="f" d="M91 262 L69 264 L69.6 290 L92.4 288 Z" />
+      <g strokeWidth={1.1}>
+        <path d="M-80 263 L-79 240 M80 263 L79 240" />
+        <path d="M-86 262.6 L-85.4 256 M86 262.6 L85.4 256" />
+        <circle cx={-76} cy={276} r={2.2} />
+        <circle cx={76} cy={276} r={2.2} />
+        <path d="M-62 52 C-58 58 -56 66 -56 74 M62 52 C58 58 56 66 56 74" />
+      </g>
     </>
   );
 }
 
+/** A plain tee: nothing printed on it. */
 function Tee() {
   return (
     <>
@@ -78,13 +96,6 @@ function Tee() {
       <g strokeWidth={1.1}>
         <path d="M-28 37 C-18 54 18 54 28 37" />
         <path d="M90 86 L69 106 M-90 86 L-69 106 M-62 228 L62 228" strokeDasharray="3 4" />
-        {/* The print: a hill, a flag on top, and the site's old name. */}
-        <path d="M-24 172 C-12 150 12 150 24 172 Z" />
-        <path d="M3 148 L3 155" />
-        <circle cx={3} cy={145} r={2} />
-        <text x={0} y={188} fontSize={8} textAnchor="middle" fill="currentColor" stroke="none">
-          on a hill
-        </text>
       </g>
     </>
   );
@@ -131,7 +142,7 @@ function Knit() {
 }
 
 export function GarmentArt({ i }: { i: number }) {
-  if (i === 0) return <Coat />;
+  if (i === 0) return <Shirt />;
   if (i === 1) return <Tee />;
   if (i === 2) return <Trousers />;
   return <Knit />;
