@@ -27,25 +27,12 @@ html[data-outfit="indigo"] {
   --p3-fill: var(--bg-raw);
   --p3-line: var(--ink-raw);
 }
-html[data-outfit="beige-green"] {
-  --bg-raw: #ece3cf;
-  --ink-raw: #17663a;
-  --tint-raw: #cfdcbf;
-  /* shirt solid · tee open · trousers tint · knit solid */
-  --p0-fill: var(--ink-raw);
-  --p0-line: var(--bg-raw);
-  --p1-fill: var(--bg-raw);
-  --p1-line: var(--ink-raw);
-  --p2-fill: var(--tint-raw);
-  --p2-line: var(--ink-raw);
-  --p3-fill: var(--ink-raw);
-  --p3-line: var(--bg-raw);
-}
-html[data-outfit="purple-yellow"] {
-  --bg-raw: #4a2696;
-  --ink-raw: #f7d046;
-  --tint-raw: #6b45b8;
-  /* shirt open · tee solid · trousers tint · knit solid */
+html[data-outfit="brown-sky"] {
+  --bg-raw: #dce7f0;
+  --ink-raw: #4a2d1f;
+  --tint-raw: #c8a67e;
+  /* a sky-blue shirt, brown tee, tan chinos, brown knit
+     shirt open · tee solid · trousers tint · knit solid */
   --p0-fill: var(--bg-raw);
   --p0-line: var(--ink-raw);
   --p1-fill: var(--ink-raw);
@@ -55,16 +42,47 @@ html[data-outfit="purple-yellow"] {
   --p3-fill: var(--ink-raw);
   --p3-line: var(--bg-raw);
 }
-html[data-outfit="black-orange"] {
-  --bg-raw: #141312;
-  --ink-raw: #ff6a1f;
-  --tint-raw: #2c2926;
-  /* shirt solid · tee open · trousers tint · knit solid */
+html[data-outfit="camel-navy"] {
+  --bg-raw: #c9a57b;
+  --ink-raw: #1b2441;
+  --tint-raw: #efe7d6;
+  /* a cream shirt, navy tee, camel trousers, navy knit
+     shirt tint · tee solid · trousers open · knit solid */
+  --p0-fill: var(--tint-raw);
+  --p0-line: var(--ink-raw);
+  --p1-fill: var(--ink-raw);
+  --p1-line: var(--bg-raw);
+  --p2-fill: var(--bg-raw);
+  --p2-line: var(--ink-raw);
+  --p3-fill: var(--ink-raw);
+  --p3-line: var(--bg-raw);
+}
+html[data-outfit="olive-rust"] {
+  --bg-raw: #4a5131;
+  --ink-raw: #f0e7d3;
+  --tint-raw: #9a4a27;
+  /* a cream shirt, olive tee, rust trousers, cream knit
+     shirt solid · tee open · trousers tint · knit solid */
   --p0-fill: var(--ink-raw);
   --p0-line: var(--bg-raw);
   --p1-fill: var(--bg-raw);
   --p1-line: var(--ink-raw);
   --p2-fill: var(--tint-raw);
+  --p2-line: var(--ink-raw);
+  --p3-fill: var(--ink-raw);
+  --p3-line: var(--bg-raw);
+}
+html[data-outfit="espresso-tan"] {
+  --bg-raw: #2a1d16;
+  --ink-raw: #d9b58b;
+  --tint-raw: #5a3b29;
+  /* a tan shirt, brown tee, espresso trousers, tan knit
+     shirt solid · tee tint · trousers open · knit solid */
+  --p0-fill: var(--ink-raw);
+  --p0-line: var(--bg-raw);
+  --p1-fill: var(--tint-raw);
+  --p1-line: var(--ink-raw);
+  --p2-fill: var(--bg-raw);
   --p2-line: var(--ink-raw);
   --p3-fill: var(--ink-raw);
   --p3-line: var(--bg-raw);
@@ -462,6 +480,16 @@ button.sticker:active {
 }
 .wr-outfits > p span {
   font-weight: 500;
+}
+/* On a phone the name goes on a line of its own, so a long one never
+   squeezes the buttons. */
+@media (max-width: 520px) {
+  .wr-outfits {
+    flex-wrap: wrap;
+  }
+  .wr-outfits > p {
+    flex-basis: 100%;
+  }
 }
 .sw {
   display: grid;

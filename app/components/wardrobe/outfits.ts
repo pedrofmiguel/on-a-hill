@@ -4,14 +4,19 @@
 // which outfit the visitor picked: the pre-paint script in layout.tsx sets the
 // attribute before anything is drawn.
 
-export type OutfitId = "indigo" | "beige-green" | "purple-yellow" | "black-orange";
+export type OutfitId = "indigo" | "brown-sky" | "camel-navy" | "olive-rust" | "espresso-tan";
 
-/** Indigo is the house colour and comes first; the rest are the loud ones. */
+/**
+ * Indigo is the house colour and comes first. The rest are pairings you would
+ * actually wear, mostly around brown: each one dresses the whole rail as an
+ * outfit (see the notes beside each block in globals.css).
+ */
 export const OUTFITS: { id: OutfitId; name: string; bg: string; ink: string }[] = [
   { id: "indigo", name: "Indigo", bg: "#F6F5F1", ink: "#1E3FCC" },
-  { id: "beige-green", name: "Beige & green", bg: "#ECE3CF", ink: "#17663A" },
-  { id: "purple-yellow", name: "Purple & yellow", bg: "#4A2696", ink: "#F7D046" },
-  { id: "black-orange", name: "Black & orange", bg: "#141312", ink: "#FF6A1F" },
+  { id: "brown-sky", name: "Brown & sky", bg: "#DCE7F0", ink: "#4A2D1F" },
+  { id: "camel-navy", name: "Camel & navy", bg: "#C9A57B", ink: "#1B2441" },
+  { id: "olive-rust", name: "Olive & rust", bg: "#4A5131", ink: "#F0E7D3" },
+  { id: "espresso-tan", name: "Espresso & tan", bg: "#2A1D16", ink: "#D9B58B" },
 ];
 
 export const DEFAULT_OUTFIT: OutfitId = "indigo";
