@@ -1,33 +1,110 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import type { AboutNote, AboutPiece } from "../../data/about";
+import AstronautWord from "./AstronautWord";
+import Climber from "./Climber";
+import CoffeeCup from "./CoffeeCup";
+import FlyLink from "./FlyLink";
+import GraduationScene from "./GraduationScene";
+import { AppWord, SourceWord } from "./Toys";
+import Wallet from "./Wallet";
 
 type Active = { id: number; word: string; note: AboutNote } | null;
+type Preview = NonNullable<AboutNote["preview"]>;
 
-const CARD_W = 300;
+const NOTE_W = 300;
+const PHOTO_W = 260;
+/** A portrait photo that asks to be big. */
+const BIG_PHOTO_W = 340;
+/** A landscape photo gets a wider card, so it weighs about the same. */
+const WIDE_PHOTO_W = 360;
+/** How long the photo and its clip each stay up. */
+const CLIP_TURN_MS = 2600;
+const PREVIEW_W = 440;
+/** The card's padding and its "Note 01 / word" line. */
+const HEAD_H = 64;
+/** The graduation drawing gets a wider card, with the drawing square across it. */
+const SCENE_W = 340;
+const SCENE_H = SCENE_W - 32;
+/** A tall photo is cropped to this share of the screen (as in the CSS). */
+const PHOTO_MAX = 0.6;
+/** The size a previewed site is laid out at before it is scaled down. */
+const SITE_W = 1280;
+const SITE_H = 800;
+/** The card's padding and the frame's border, so the site fills it exactly. */
+const FRAME_W = PREVIEW_W - 34;
+const SCALE = FRAME_W / SITE_W;
 
 /**
  * Big text with notes behind some words. With a mouse the note follows the
  * pointer on a spring; with a tap or the keyboard it opens under the word.
  * The card is decoration for sighted readers: every word also carries its
  * note through aria-describedby.
+ *
+ * A note with a `preview` shows a live, scaled-down copy of a website in a
+ * small browser window. Each site's frame is created the first time its note
+ * opens and then kept, hidden, so later hovers don't load it again.
+ *
+ * The card leans a little the way it is being dragged, on a spring, like a
+ * photo held by one corner.
  */
 export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }) {
   const [active, setActive] = useState<Active>(null);
+  /** The last note opened: still drawn while the card fades out. */
+  const [shown, setShown] = useState<Active>(null);
+  /** Where the climber starts, while he is climbing. */
+  const [climbFrom, setClimbFrom] = useState<DOMRect | null>(null);
+  /** Where the wallet empties, while it does; and where the coffee cup sits. */
+  const [walletAt, setWalletAt] = useState<DOMRect | null>(null);
+  const [cupAt, setCupAt] = useState<DOMRect | null>(null);
+  /** Every site previewed so far, each kept loaded; and those that finished. */
+  const [frames, setFrames] = useState<Preview[]>([]);
+  const [loaded, setLoaded] = useState<string[]>([]);
+  /** A note's clip, once it has loaded; and whether it is the one showing. */
+  const [clipReady, setClipReady] = useState<string | null>(null);
+  const [turn, setTurn] = useState(false);
   const lastPointer = useRef("");
   const reduced = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 520, damping: 40, mass: 0.5 });
   const sy = useSpring(y, { stiffness: 520, damping: 40, mass: 0.5 });
+  const lean = useSpring(useTransform(useVelocity(sx), [-2400, 2400], [-5, 5], { clamp: true }), {
+    stiffness: 260,
+    damping: 24,
+  });
+
+  // Fetch the photos once the page is idle, so the first hover isn't empty.
+  useEffect(() => {
+    const srcs = paragraphs.flat().flatMap((p) => (typeof p === "object" && "note" in p && p.note.image ? [p.note.image.src] : []));
+    const load = () =>
+      srcs.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(load, { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(load, 800);
+    return () => clearTimeout(id);
+  }, [paragraphs]);
+
+  // A photo with a clip: the two take turns while the card is open.
+  const clip = active?.note.clip;
+  useEffect(() => {
+    if (!clip || clip !== clipReady || reduced) return;
+    const id = setInterval(() => setTurn((t) => !t), CLIP_TURN_MS);
+    return () => clearInterval(id);
+  }, [clip, clipReady, reduced]);
 
   // A tap anywhere else closes a note opened by a tap.
   useEffect(() => {
     if (!active) return;
     const close = (e: PointerEvent) => {
-      if (!(e.target as Element).closest?.(".hw")) setActive(null);
+      if (!(e.target as Element).closest?.("[data-note]")) setActive(null);
     };
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setActive(null);
     window.addEventListener("pointerdown", close);
@@ -38,11 +115,35 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
     };
   }, [active]);
 
-  function place(px: number, py: number, jump: boolean) {
+  const photoW = (note: AboutNote, img: NonNullable<AboutNote["image"]>) =>
+    img.width > img.height ? WIDE_PHOTO_W : note.big ? BIG_PHOTO_W : PHOTO_W;
+  const widthOf = (note: AboutNote) =>
+    note.preview ? PREVIEW_W : note.image ? photoW(note, note.image) : note.scene ? SCENE_W : NOTE_W;
+
+  /** Roughly how tall the card will be, to keep it on screen. */
+  function heightOf(note: AboutNote) {
+    if (note.image) {
+      const h = (photoW(note, note.image) * note.image.height) / note.image.width;
+      return HEAD_H + Math.min(h, window.innerHeight * PHOTO_MAX);
+    }
+    if (note.preview) return HEAD_H + 22 + Math.round(SITE_H * SCALE) + 14 + 64;
+    if (note.scene) return HEAD_H + SCENE_H + 10 + 21 * Math.ceil(note.text.length / 40);
+    return HEAD_H + 21 * Math.ceil(note.text.length / 40);
+  }
+
+  /** Below and right of (px, py); above `flipY` when there is no room below. */
+  function place(px: number, py: number, jump: boolean, note: AboutNote, flipY = py) {
     const w = window.innerWidth;
-    const left = px + 18 + CARD_W > w - 12 ? px - CARD_W - 18 : px + 18;
-    const nx = Math.max(12, left);
-    const ny = py + 22;
+    const h = window.innerHeight;
+    const width = widthOf(note);
+    const height = heightOf(note);
+    // The coffee cup sits just right of its word, so that card opens on the left.
+    const toLeft = note.act === "cup" ? px - width - 18 >= 12 : px + 18 + width > w - 12;
+    const left = toLeft ? px - width - 18 : px + 18;
+    const nx = Math.max(12, Math.min(left, w - width - 12));
+    const below = py + 22;
+    const top = below + height > h - 12 ? flipY - height - 14 : below;
+    const ny = Math.max(12, Math.min(top, h - height - 12));
     x.set(nx);
     y.set(ny);
     if (jump || reduced) {
@@ -51,9 +152,20 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
     }
   }
 
-  function atWord(el: HTMLElement) {
+  function show(id: number, word: string, note: AboutNote, el?: HTMLElement) {
+    if (el && !reduced && note.act === "climber") setClimbFrom((c) => c ?? el.getBoundingClientRect());
+    if (el && !reduced && note.act === "wallet") setWalletAt((c) => c ?? el.getBoundingClientRect());
+    if (el && note.act === "cup") setCupAt(el.getBoundingClientRect());
+    if (active?.id !== id) setTurn(false);
+    setActive({ id, word, note });
+    setShown({ id, word, note });
+    const preview = note.preview;
+    if (preview) setFrames((fs) => (fs.some((f) => f.url === preview.url) ? fs : [...fs, preview]));
+  }
+
+  function atWord(el: HTMLElement, note: AboutNote) {
     const r = el.getBoundingClientRect();
-    place(r.left, r.bottom - 12, true);
+    place(r.left, r.bottom - 12, true, note, r.top + 8);
   }
 
   let n = 0;
@@ -64,6 +176,25 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
           <p key={pi} className="rise" style={{ ["--d" as string]: pi + 1 }}>
             {para.map((piece, k) => {
               if (typeof piece === "string") return <Fragment key={k}>{piece}</Fragment>;
+              if ("toy" in piece) {
+                if (piece.toy === "astronaut") return <AstronautWord key={k} word={piece.word} />;
+                if (piece.toy === "app") return <AppWord key={k} word={piece.word} />;
+                return <SourceWord key={k} word={piece.word} />;
+              }
+              if ("href" in piece) {
+                if (piece.fly) return <FlyLink key={k} word={piece.word} href={piece.href} flight={piece.fly} />;
+                const external = /^https?:/.test(piece.href);
+                return (
+                  <a
+                    key={k}
+                    href={piece.href}
+                    className="about-link"
+                    {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                  >
+                    {piece.word}
+                  </a>
+                );
+              }
               const id = ++n;
               const on = active?.id === id;
               return (
@@ -71,27 +202,28 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
                   <button
                     type="button"
                     className="hw"
+                    data-note
                     data-on={on ? "" : undefined}
                     aria-describedby={`note-${id}`}
                     onPointerEnter={(e) => {
                       if (e.pointerType !== "mouse") return;
-                      place(e.clientX, e.clientY, !active);
-                      setActive({ id, word: piece.word, note: piece.note });
+                      place(e.clientX, e.clientY, !active, piece.note);
+                      show(id, piece.word, piece.note, e.currentTarget);
                     }}
                     onPointerDown={(e) => (lastPointer.current = e.pointerType)}
-                    onPointerMove={(e) => e.pointerType === "mouse" && place(e.clientX, e.clientY, false)}
+                    onPointerMove={(e) => e.pointerType === "mouse" && place(e.clientX, e.clientY, false, piece.note)}
                     onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
                     onClick={(e) => {
                       // Mouse users already see it; a tap or Enter toggles it.
                       if (e.detail > 0 && lastPointer.current === "mouse") return;
                       if (on) return setActive(null);
-                      atWord(e.currentTarget);
-                      setActive({ id, word: piece.word, note: piece.note });
+                      atWord(e.currentTarget, piece.note);
+                      show(id, piece.word, piece.note, e.currentTarget);
                     }}
                     onFocus={(e) => {
                       if (!e.currentTarget.matches(":focus-visible")) return;
-                      atWord(e.currentTarget);
-                      setActive({ id, word: piece.word, note: piece.note });
+                      atWord(e.currentTarget, piece.note);
+                      show(id, piece.word, piece.note);
                     }}
                     onBlur={() => setActive(null)}
                   >
@@ -111,31 +243,86 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
       <motion.div
         className="note-card"
         aria-hidden
-        style={{ x: sx, y: sy, width: CARD_W }}
+        style={{ x: sx, y: sy, rotate: reduced ? 0 : lean, width: shown ? widthOf(shown.note) : NOTE_W }}
         initial={false}
         animate={{ opacity: active ? 1 : 0, scale: active ? 1 : 0.96 }}
         transition={{ duration: active ? 0.16 : 0.12, ease: [0.23, 1, 0.32, 1] }}
       >
-        {active && (
-          <>
-            <p className="note-head">
-              <span>Note {String(active.id).padStart(2, "0")}</span>
-              <span className="serif-i">{active.word}</span>
-            </p>
-            {active.note.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={active.note.image.src}
-                width={active.note.image.width}
-                height={active.note.image.height}
-                alt={active.note.text}
-              />
-            ) : (
-              <p className="note-text">{active.note.text}</p>
-            )}
-          </>
+        {shown && (
+          <p className="note-head">
+            <span>Note {String(shown.id).padStart(2, "0")}</span>
+            <span className="serif-i">{shown.word}</span>
+          </p>
         )}
+
+        {/* Kept mounted once created, so each site loads once per visit. */}
+        {frames.map((frame) => (
+          <div
+            key={frame.url}
+            className="note-browser"
+            hidden={shown?.note.preview?.url !== frame.url}
+            data-loaded={loaded.includes(frame.url) ? "" : undefined}
+          >
+            <div className="nb-bar">
+              <span className="nb-dots">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className="nb-url">{frame.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</span>
+            </div>
+            <div
+              className="nb-view"
+              style={{
+                height: Math.round(SITE_H * SCALE),
+                backgroundImage: frame.poster ? `url(${frame.poster})` : undefined,
+              }}
+            >
+              <iframe
+                src={frame.url}
+                title={`A live preview of ${frame.url}`}
+                tabIndex={-1}
+                referrerPolicy="no-referrer"
+                sandbox="allow-scripts allow-same-origin"
+                onLoad={() => setLoaded((l) => (l.includes(frame.url) ? l : [...l, frame.url]))}
+                style={{ width: SITE_W, height: SITE_H, transform: `scale(${SCALE})` }}
+              />
+            </div>
+          </div>
+        ))}
+
+        {shown?.note.scene === "graduation" && <GraduationScene />}
+
+        {shown &&
+          (shown.note.image ? (
+            <div className="note-media" data-turn={turn && shown.note.clip ? "" : undefined}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={shown.note.image.src}
+                width={shown.note.image.width}
+                height={shown.note.image.height}
+                alt={shown.note.text}
+                decoding="async"
+              />
+              {shown.note.clip && !reduced && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  className="note-clip"
+                  src={shown.note.clip}
+                  alt=""
+                  decoding="async"
+                  onLoad={() => setClipReady(shown.note.clip ?? null)}
+                />
+              )}
+            </div>
+          ) : (
+            <p className="note-text">{shown.note.text}</p>
+          ))}
       </motion.div>
+
+      {climbFrom && <Climber word={climbFrom} onDone={() => setClimbFrom(null)} />}
+      {walletAt && <Wallet word={walletAt} onDone={() => setWalletAt(null)} />}
+      {cupAt && <CoffeeCup word={cupAt} on={active?.note.act === "cup"} onGone={() => setCupAt(null)} />}
     </>
   );
 }

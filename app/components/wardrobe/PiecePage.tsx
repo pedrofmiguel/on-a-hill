@@ -24,7 +24,7 @@ export default function PiecePage({
       <div className="piece-page" data-piece={piece.index}>
         <header className="pp-head">
           <p className="pp-crumb">
-            <span className="tnum">{piece.n} / 0{PIECES.length}</span> — {piece.piece}
+            <span className="tnum">{piece.n} / 0{PIECES.length}</span> · {piece.piece}
           </p>
           <Link href="/" className="pill">
             Put it back
