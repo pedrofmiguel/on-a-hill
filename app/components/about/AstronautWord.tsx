@@ -23,9 +23,9 @@ import {
 import { ASTRONAUT, FigureSvg } from "./figures";
 
 /**
- * "design, code and plan": the words come apart into dust, the dust becomes
- * the astronaut from the entrance, and he drifts once around the page with a
- * thought bubble (… then a pencil, code, a checklist). Then he floats back,
+ * "spacing out": the words come apart into dust, the dust becomes the
+ * astronaut from the entrance, and he drifts once around the page with a
+ * thought bubble (… then a pencil, code, a checklist: the good ideas). Then he floats back,
  * comes apart again, and the dust settles into the words.
  *
  * While he is out the words stay as an outline, so the sentence still reads.

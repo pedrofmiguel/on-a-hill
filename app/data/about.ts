@@ -112,9 +112,9 @@ export const ABOUT: AboutPiece[][] = [
     ", and every one of them had something to teach me.",
   ],
   [
-    "I love building things, and I can ",
-    { word: "design, code and plan", toy: "astronaut" },
-    " them, so a project never has to change hands halfway.",
+    "I like to design, code and plan, and most of my good ideas turn up while I’m ",
+    { word: "spacing out", toy: "astronaut" },
+    " somewhere else.",
   ],
   [
     "Away from the desk it’s ",
