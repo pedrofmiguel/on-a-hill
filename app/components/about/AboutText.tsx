@@ -8,6 +8,7 @@ import Climber from "./Climber";
 import CoffeeCup from "./CoffeeCup";
 import FlyLink from "./FlyLink";
 import GraduationScene from "./GraduationScene";
+import PanFire from "./PanFire";
 import { AppWord, SourceWord } from "./Toys";
 import Wallet from "./Wallet";
 
@@ -59,6 +60,8 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
   /** Where the wallet empties, while it does; and where the coffee cup sits. */
   const [walletAt, setWalletAt] = useState<DOMRect | null>(null);
   const [cupAt, setCupAt] = useState<DOMRect | null>(null);
+  /** Where the pan catches fire, while it does. */
+  const [panAt, setPanAt] = useState<DOMRect | null>(null);
   /** Every site previewed so far, each kept loaded; and those that finished. */
   const [frames, setFrames] = useState<Preview[]>([]);
   const [loaded, setLoaded] = useState<string[]>([]);
@@ -155,6 +158,7 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
   function show(id: number, word: string, note: AboutNote, el?: HTMLElement) {
     if (el && !reduced && note.act === "climber") setClimbFrom((c) => c ?? el.getBoundingClientRect());
     if (el && !reduced && note.act === "wallet") setWalletAt((c) => c ?? el.getBoundingClientRect());
+    if (el && !reduced && note.act === "pan") setPanAt((c) => c ?? el.getBoundingClientRect());
     if (el && note.act === "cup") setCupAt(el.getBoundingClientRect());
     if (active?.id !== id) setTurn(false);
     setActive({ id, word, note });
@@ -322,6 +326,7 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
 
       {climbFrom && <Climber word={climbFrom} onDone={() => setClimbFrom(null)} />}
       {walletAt && <Wallet word={walletAt} onDone={() => setWalletAt(null)} />}
+      {panAt && <PanFire word={panAt} onDone={() => setPanAt(null)} />}
       {cupAt && <CoffeeCup word={cupAt} on={active?.note.act === "cup"} onGone={() => setCupAt(null)} />}
     </>
   );

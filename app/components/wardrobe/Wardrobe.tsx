@@ -8,14 +8,15 @@ import { ShoeRow } from "./Shoes";
 import { HeadphonesArt } from "./Headphones";
 import { SPOTIFY_URL } from "../../site";
 import { OUTFITS, PIECES, DEFAULT_OUTFIT, flipName, type OutfitId } from "./outfits";
-import { hasSeenEntrance, markEntranceSeen, readOutfit, subscribeOutfit, writeOutfit } from "./outfit-dom";
+import { readOutfit, subscribeOutfit, writeOutfit } from "./outfit-dom";
 
 const noop = () => () => {};
 
 /**
  * The front page: a clothes rail hanging from the ceiling, and the clothes on
- * it are the menu. First visit, the rail drops on its ropes, the hangers swing
- * on and the clothes fall onto them; after that it is simply there, dressed.
+ * it are the menu. Whenever the site is opened here, the rail drops on its
+ * ropes, the hangers swing on and the clothes fall onto them; back from a
+ * page, it is simply there.
  *
  * Each garment is a link wrapped in a <ViewTransition> that shares its name
  * with the page it opens, so following one grows the garment into the page,
@@ -70,10 +71,7 @@ export default function Wardrobe() {
       {
         onIntro(running) {
           setIntro(running);
-          if (!running) {
-            markEntranceSeen();
-            document.documentElement.removeAttribute("data-fresh");
-          }
+          if (!running) document.documentElement.removeAttribute("data-fresh");
         },
         onApply(j) {
           writeOutfit(OUTFITS[j].id);
@@ -83,16 +81,9 @@ export default function Wardrobe() {
     );
     rail.current = r;
     r.layout();
-    const replay = /[?&]intro(=|&|$)/.test(window.location.search);
-    const play = replay || !hasSeenEntrance();
-    r.start(!play);
-
-    if (firstLoad.current && !play && !reduced) {
-      stage.current?.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 260,
-        easing: "ease-out",
-      });
-    }
+    // The entrance plays whenever the site is opened here; coming back from a
+    // page, the rail is already dressed.
+    r.start(!firstLoad.current);
 
     const onResize = () => r.layout();
     window.addEventListener("resize", onResize);

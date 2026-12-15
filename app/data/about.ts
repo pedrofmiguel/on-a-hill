@@ -32,8 +32,9 @@ export type AboutNote = {
    * - climber: Pedro's climber climbs up through the text, once per hover.
    * - cup: a cup of coffee sits on the word and steams while the note is open.
    * - wallet: a wallet turns upside down and the money falls out, once per hover.
+   * - pan: a frying pan catches fire and a knife drops into the word, once per hover.
    */
-  act?: "climber" | "cup" | "wallet";
+  act?: "climber" | "cup" | "wallet" | "pan";
 };
 
 /**
@@ -50,7 +51,7 @@ export type AboutPiece =
   | { word: string; href: string; fly?: "dove" | "plane" }
   | { word: string; toy: AboutToy };
 
-const LINKEDIN = SOCIALS.find((s) => s.label === "LinkedIn")!.href;
+const INSTAGRAM = SOCIALS.find((s) => s.label === "Instagram")!.href;
 
 /** The portraits are 640 wide; a landscape one says its width. */
 const photo = (name: string, height: number, width = 640) => ({ src: `/about/${name}.webp`, width, height });
@@ -123,7 +124,11 @@ export const ABOUT: AboutPiece[][] = [
     ", ",
     {
       word: "cooking",
-      note: { text: "A photo of bowls of noodles with bok choy, lined up on a steel counter.", image: photo("cooking", 853) },
+      note: {
+        text: "A photo of bowls of noodles with bok choy, lined up on a steel counter.",
+        image: photo("cooking", 853),
+        act: "pan",
+      },
     },
     ", time with friends, ",
     {
@@ -150,7 +155,7 @@ export const ABOUT: AboutPiece[][] = [
     "Want to work together? Send me an ",
     { word: "email", href: `mailto:${CONTACT_EMAIL}`, fly: "dove" },
     " or a ",
-    { word: "DM", href: LINKEDIN, fly: "plane" },
+    { word: "DM", href: INSTAGRAM, fly: "plane" },
     ", and we’ll talk your project through, end to end.",
   ],
 ];

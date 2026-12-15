@@ -4,7 +4,7 @@
 // which outfit the visitor picked: the pre-paint script in layout.tsx sets the
 // attribute before anything is drawn.
 
-export type OutfitId = "indigo" | "brown-sky" | "camel-navy" | "olive-rust" | "espresso-tan";
+export type OutfitId = "indigo" | "brown-sky" | "espresso-tan";
 
 /**
  * Indigo is the house colour and comes first. The rest are pairings you would
@@ -14,8 +14,6 @@ export type OutfitId = "indigo" | "brown-sky" | "camel-navy" | "olive-rust" | "e
 export const OUTFITS: { id: OutfitId; name: string; bg: string; ink: string }[] = [
   { id: "indigo", name: "Indigo", bg: "#F6F5F1", ink: "#1E3FCC" },
   { id: "brown-sky", name: "Brown & sky", bg: "#DCE7F0", ink: "#4A2D1F" },
-  { id: "camel-navy", name: "Camel & navy", bg: "#C9A57B", ink: "#1B2441" },
-  { id: "olive-rust", name: "Olive & rust", bg: "#4A5131", ink: "#F0E7D3" },
   { id: "espresso-tan", name: "Espresso & tan", bg: "#2A1D16", ink: "#D9B58B" },
 ];
 

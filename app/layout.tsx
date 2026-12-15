@@ -43,9 +43,10 @@ export const metadata: Metadata = {
 };
 
 // Runs during HTML parse, before first paint: the visitor's outfit goes on
-// <html> so no page flashes the default colours, and a first-time visitor is
-// marked so the shoes wait for the entrance instead of standing there already.
-const PREPAINT = `${OUTFIT_PREPAINT}try{if(localStorage.getItem('wardrobe:seen')!=='1')document.documentElement.setAttribute('data-fresh','')}catch(e){}`;
+// <html> so no page flashes the default colours, and the front page, opened
+// fresh, is marked so the shoes wait for the entrance instead of standing there
+// already. (It plays every time the site is opened on the rail.)
+const PREPAINT = `${OUTFIT_PREPAINT}if(location.pathname==='/')document.documentElement.setAttribute('data-fresh','')`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -1,13 +1,14 @@
-import { DEFAULT_OUTFIT, isOutfit, type OutfitId } from "./outfits";
+import { DEFAULT_OUTFIT, OUTFITS, isOutfit, type OutfitId } from "./outfits";
 
 const KEY = "wardrobe:outfit";
 
 /**
  * Runs during HTML parse, before first paint: puts the visitor's outfit on
  * <html> so no page ever flashes the default colours on its way to theirs.
- * Kept in sync with `writeOutfit` below by hand — it has to be a string.
+ * Kept in sync with `writeOutfit` below by hand (it has to be a string); an
+ * outfit the site no longer has is ignored, so the page wears the default.
  */
-export const OUTFIT_PREPAINT = `try{var o=localStorage.getItem('${KEY}');if(o&&/^[a-z-]+$/.test(o))document.documentElement.setAttribute('data-outfit',o)}catch(e){}`;
+export const OUTFIT_PREPAINT = `try{var o=localStorage.getItem('${KEY}');if(${JSON.stringify(OUTFITS.map((o) => o.id))}.indexOf(o)>-1)document.documentElement.setAttribute('data-outfit',o)}catch(e){}`;
 
 /** The outfit the page is currently wearing. Client only. */
 export function readOutfit(): OutfitId {
@@ -31,21 +32,4 @@ export function writeOutfit(id: OutfitId) {
     // Private mode or storage disabled: the outfit still applies, it just
     // won't survive a reload.
   }
-}
-
-const SEEN = "wardrobe:seen";
-
-/** Whether this browser has already watched the rail come down. */
-export function hasSeenEntrance(): boolean {
-  try {
-    return localStorage.getItem(SEEN) === "1";
-  } catch {
-    return false;
-  }
-}
-
-export function markEntranceSeen() {
-  try {
-    localStorage.setItem(SEEN, "1");
-  } catch {}
 }

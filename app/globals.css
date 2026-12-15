@@ -42,36 +42,6 @@ html[data-outfit="brown-sky"] {
   --p3-fill: var(--ink-raw);
   --p3-line: var(--bg-raw);
 }
-html[data-outfit="camel-navy"] {
-  --bg-raw: #c9a57b;
-  --ink-raw: #1b2441;
-  --tint-raw: #efe7d6;
-  /* a cream shirt, navy tee, camel trousers, navy knit
-     shirt tint · tee solid · trousers open · knit solid */
-  --p0-fill: var(--tint-raw);
-  --p0-line: var(--ink-raw);
-  --p1-fill: var(--ink-raw);
-  --p1-line: var(--bg-raw);
-  --p2-fill: var(--bg-raw);
-  --p2-line: var(--ink-raw);
-  --p3-fill: var(--ink-raw);
-  --p3-line: var(--bg-raw);
-}
-html[data-outfit="olive-rust"] {
-  --bg-raw: #4a5131;
-  --ink-raw: #f0e7d3;
-  --tint-raw: #9a4a27;
-  /* a cream shirt, olive tee, rust trousers, cream knit
-     shirt solid · tee open · trousers tint · knit solid */
-  --p0-fill: var(--ink-raw);
-  --p0-line: var(--bg-raw);
-  --p1-fill: var(--bg-raw);
-  --p1-line: var(--ink-raw);
-  --p2-fill: var(--tint-raw);
-  --p2-line: var(--ink-raw);
-  --p3-fill: var(--ink-raw);
-  --p3-line: var(--bg-raw);
-}
 html[data-outfit="espresso-tan"] {
   --bg-raw: #2a1d16;
   --ink-raw: #d9b58b;
@@ -1943,6 +1913,72 @@ html[data-fresh] .wr .pair {
 .wl .wl-snap {
   fill: var(--o-bg);
   stroke: none;
+}
+
+/* "cooking": the pan that catches fire and the knife that drops in. Every
+   piece is placed and moved by its animation (see PanFire.tsx); the flames
+   flicker on their own, here. */
+.pf {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 54;
+  pointer-events: none;
+  color: var(--o-ink);
+}
+.pf-pan,
+.pf-knife,
+.pf-thunk {
+  position: fixed;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform;
+}
+.pf-pan {
+  transform-origin: 66% 96%;
+}
+.pf-knife {
+  transform-origin: 20% 100%;
+}
+.pf svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pf .pf-bg {
+  fill: var(--o-bg);
+}
+.pf .pf-shine {
+  stroke: var(--o-bg);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+.pf-fire {
+  transform-box: view-box;
+  transform-origin: 132px 40px;
+}
+.pf-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: pf-flick 420ms ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -150ms);
+}
+@keyframes pf-flick {
+  0% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  33% {
+    transform: scale(0.93, 1.09) skewX(5deg);
+  }
+  66% {
+    transform: scale(1.05, 0.93) skewX(-4deg);
+  }
+  100% {
+    transform: scale(0.97, 1.05) skewX(2deg);
+  }
 }
 
 /* 2019: the cane and the top hat, in a note card (ink ground, so the hat's

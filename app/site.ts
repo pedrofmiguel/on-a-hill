@@ -94,4 +94,5 @@ export const SOCIALS = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/pedro-ferreira-7651a4136/",
   },
+  { label: "Instagram", href: "https://www.instagram.com/pedroferrm/" },
 ] as const;
