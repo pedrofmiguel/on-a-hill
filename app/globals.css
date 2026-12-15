@@ -1576,7 +1576,6 @@ html[data-fresh] .wr .pair {
   cursor: pointer;
 }
 
-/* websites → <Websites /> */
 /* "Olá": Pedro peeks over the word (HelloWord.tsx). The drawing sits behind
    the paragraph's text (z-index -1 inside the paragraph's own stacking
    context) and its box ends where his fingertips touch the top of the
@@ -1749,6 +1748,7 @@ html[data-fresh] .wr .pair {
   }
 }
 
+/* websites → <Websites /> */
 .toy-src {
   text-decoration: none;
 }
