@@ -831,8 +831,7 @@ button.sticker:active {
   .tagg {
     display: none;
   }
-  .wr-mid,
-  .wr-hint {
+  .wr-mid {
     display: none;
   }
 }
@@ -869,9 +868,6 @@ button.sticker:active {
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
-}
-.wr-hint {
-  font-size: 11px;
 }
 
 /* ===========================================================================

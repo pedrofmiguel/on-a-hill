@@ -118,7 +118,7 @@ export default function Wardrobe() {
       <header className="wr-head">
         <div className="wr-id">
           <h1>Pedro Ferreira</h1>
-          <p>Front-end developer in Porto</p>
+          <p>Web engineer based in Porto</p>
         </div>
         <p className="wr-mid">Collection <ThisYear /> — four pieces</p>
         <div className="wr-outfits" role="group" aria-label="Outfit">
@@ -296,7 +296,6 @@ export default function Wardrobe() {
             Open for commissions in <ThisYear /> <span className="light">· building interfaces since 2019</span>
           </p>
           <div className="wr-foot-actions">
-            <p className="light wr-hint">Brush the rail. Take a piece to open it.</p>
             {intro ? (
               <button type="button" className="pill" onClick={skip}>
                 Skip intro

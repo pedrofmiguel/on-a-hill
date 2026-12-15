@@ -25,7 +25,7 @@ const newsreader = Newsreader({
 });
 
 const DESCRIPTION =
-  "Pedro Ferreira, front-end developer in Porto. A clothes rail of a portfolio: projects, about, experience and contact, one garment each.";
+  "Pedro Ferreira, web engineer based in Porto. A clothes rail of a portfolio: projects, about, experience and contact, one garment each.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
