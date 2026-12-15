@@ -850,7 +850,9 @@ button.sticker:active {
 .pair svg {
   display: block;
   overflow: visible;
-  width: clamp(96px, 10vw, 172px);
+  /* Four pairs share the floor: on the narrowest phones each takes a quarter
+     of what the padding and gaps leave. */
+  width: min(clamp(72px, 10vw, 172px), calc((100vw - 96px) / 4));
   height: auto;
 }
 /* Four fabrics: the page (upper, panels, midsole), the tint (mesh, a midsole

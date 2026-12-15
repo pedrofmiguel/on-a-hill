@@ -1,5 +1,6 @@
 // The shoes on the wardrobe floor: a pair of chunky runners, a pair of lighter
-// runners and a pair of penny loafers, drawn in the same line as the clothes.
+// runners, a pair of penny loafers and a pair of climbing shoes, drawn in the
+// same line as the clothes.
 // Generic shapes on purpose — no maker's marks, no brand stripes — and named in
 // SHOES below, so swapping the line-up is an edit to one array.
 //
@@ -10,12 +11,13 @@
 // one nudged forward and up; the near one carries a halo in the page colour
 // (`.sh-cut`) so its edge still reads where it crosses the far one.
 
-type ShoeKind = "chunky" | "runner" | "loafer";
+type ShoeKind = "chunky" | "runner" | "loafer" | "climbing";
 
 export const SHOES: { kind: ShoeKind; name: string }[] = [
   { kind: "chunky", name: "Chunky runners" },
   { kind: "runner", name: "Runners" },
   { kind: "loafer", name: "Penny loafers" },
+  { kind: "climbing", name: "Climbing shoes" },
 ];
 
 /** A row of perforations: round caps on a dash of zero length. */
@@ -155,9 +157,51 @@ function Loafer() {
   );
 }
 
+/**
+ * A climbing shoe: the toe curls down and the sole lifts under the arch, a
+ * rubber cup round the heel and a cap over the toe joined by a dark rand, one
+ * velcro strap across the instep and a short pull loop at the heel.
+ */
+function Climbing() {
+  return (
+    <>
+      <path
+        className="sh-cut"
+        d="M5 -6.6 C3 -11 0 -17 -1 -24 C-2 -31 0 -38 3 -43 C4.6 -46 6 -49 7 -51 C16 -49 28 -48 40 -50 C44 -51 47 -54 50 -57 C54 -59 60 -59 64 -57 C84 -51 108 -41 130 -31 C146 -24 160 -17 168 -10.6 C173 -6.6 175 -3 172 -1.4 M6.6 -50 C5.8 -56 6.2 -61 8.6 -63.6 C11 -65.6 14.6 -64.6 15 -61 C15.4 -57 15 -53 14.6 -49.4"
+      />
+      {/* outsole: thin, and off the floor under the arch */}
+      <path className="sh-ink" d="M6 0 C20 0.4 34 -1.4 48 -4.8 C70 -10 100 -11.6 124 -9 C142 -7 156 -2.2 166 -0.6 C169 -0.2 171.4 -0.4 172 -1.4 C162 -4.6 144 -11 124 -13.6 C100 -16.4 68 -15.6 44 -11.6 C28 -8.8 14 -6.8 5 -6.6 C3.4 -4.6 3.6 -1.4 6 0 Z" />
+      {/* the pull loop, behind the collar */}
+      <path className="sh-ink" d="M6.6 -50 C5.8 -56 6.2 -61 8.6 -63.6 C11 -65.6 14.6 -64.6 15 -61 C15.4 -57 15 -53 14.6 -49.4 Z" />
+      <path d="M10.8 -60.6 L11 -53" className="sh-on-ink" strokeWidth={1.1} />
+      {/* upper: the heel, the collar, the tongue, the instep down to the toe */}
+      <path className="sh-up" d="M5 -6.6 C3 -11 0 -17 -1 -24 C-2 -31 0 -38 3 -43 C4.6 -46 6 -49 7 -51 C16 -49 28 -48 40 -50 C44 -51 47 -54 50 -57 C54 -59 60 -59 64 -57 C84 -51 108 -41 130 -31 C146 -24 160 -17 168 -10.6 C173 -6.6 175 -3 172 -1.4 C162 -4.6 144 -11 124 -13.6 C100 -16.4 68 -15.6 44 -11.6 C28 -8.8 14 -6.8 5 -6.6 Z" />
+      {/* the rand, then the rubber over the heel and the toe */}
+      <path d="M26 -10 C32 -11.4 38 -12.6 44 -14.2 C68 -18.2 100 -19 124 -16.2 C134 -15 142 -13.2 150 -11" strokeWidth={4.4} strokeLinecap="butt" />
+      <path className="sh-tint" d="M5 -6.6 C3 -11 0 -17 -1 -24 C-2 -31 0 -37 2.6 -41 C12 -39 22 -32 28 -22 C30.6 -18 32.6 -13 33.4 -9.8 C24 -7.6 14 -6.8 5 -6.6 Z" />
+      <path className="sh-tint" d="M130 -31 C146 -24 160 -17 168 -10.6 C173 -6.6 175 -3 172 -1.4 C162 -4.6 144 -11 126 -13.4 C123 -19 124.4 -26 130 -31 Z" />
+      {/* the strap, slanting back from the instep to the rand */}
+      <path className="sh-ink" d="M67.6 -56 C73 -54.4 78 -52.6 83.4 -50.4 C78 -38 74 -26 72.4 -15 L55 -13.2 C58 -27 62 -42 67.6 -56 Z" />
+      <g strokeWidth={1.1}>
+        {/* the strap's velcro */}
+        <path d="M65 -45.6 L80.4 -41.4 M61.8 -34.6 L77 -30.6 M58.6 -23.6 L73.6 -19.8" className="sh-on-ink" strokeDasharray="1.4 1.8" />
+        {/* the tongue's edge */}
+        <path d="M44.6 -51.4 C49 -47.6 56 -46.4 64 -47" />
+        {/* stitching: the collar, the heel cup, the toe cap, a seam down the side */}
+        <path d="M9 -46.4 C20 -44.8 30 -44.4 40 -46.4" strokeDasharray="2 2.4" />
+        <path d="M5 -36.6 C13 -34.6 20 -28.6 24.6 -20" strokeDasharray="2 2.4" />
+        <path d="M133.6 -27.4 C129.6 -23 128.6 -18.6 129.6 -14" strokeDasharray="2 2.4" />
+        <path d="M84 -29 C98 -28.6 112 -26 124 -22" strokeDasharray="2 2.4" />
+      </g>
+      <Dots d="M90 -38.4 C100 -35.6 110 -31.6 118 -27.8" />
+    </>
+  );
+}
+
 function Shoe({ kind }: { kind: ShoeKind }) {
   if (kind === "chunky") return <Chunky />;
   if (kind === "runner") return <Runner />;
+  if (kind === "climbing") return <Climbing />;
   return <Loafer />;
 }
 
