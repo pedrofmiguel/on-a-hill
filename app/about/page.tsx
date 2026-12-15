@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PiecePage from "../components/wardrobe/PiecePage";
 import AboutText from "../components/about/AboutText";
+import ScrollGive from "../components/site/ScrollGive";
 import { ABOUT } from "../data/about";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function AboutPage() {
         </p>
         <AboutText paragraphs={ABOUT} />
       </div>
+      <ScrollGive />
     </PiecePage>
   );
 }

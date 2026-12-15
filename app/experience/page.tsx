@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PiecePage from "../components/wardrobe/PiecePage";
 import ExperienceList from "../components/experience/ExperienceList";
+import ScrollGive from "../components/site/ScrollGive";
 import { EXPERIENCE } from "../data/experience";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function ExperiencePage() {
         </h1>
         <ExperienceList jobs={EXPERIENCE} />
       </div>
+      <ScrollGive />
     </PiecePage>
   );
 }

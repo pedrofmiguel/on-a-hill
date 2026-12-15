@@ -213,70 +213,75 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
     <>
       <div className="about-text">
         {paragraphs.map((para, pi) => (
-          <p key={pi} className="rise" style={{ ["--d" as string]: pi + 1 }}>
-            {para.map((piece, k) => {
-              if (typeof piece === "string") return <Fragment key={k}>{piece}</Fragment>;
-              if ("toy" in piece) {
-                if (piece.toy === "astronaut") return <AstronautWord key={k} word={piece.word} />;
-                if (piece.toy === "app") return <AppWord key={k} word={piece.word} />;
-                return <SourceWord key={k} word={piece.word} />;
-              }
-              if ("href" in piece) {
-                if (piece.fly) return <FlyLink key={k} word={piece.word} href={piece.href} flight={piece.fly} />;
-                const external = /^https?:/.test(piece.href);
+          // The wrapper reveals on scroll; the paragraph keeps its entrance
+          // and takes the trail while scrolling (two animations on one
+          // element's opacity would fight).
+          <div key={pi} className="reveal">
+            <p className="rise" data-give style={{ ["--d" as string]: pi + 1 }}>
+              {para.map((piece, k) => {
+                if (typeof piece === "string") return <Fragment key={k}>{piece}</Fragment>;
+                if ("toy" in piece) {
+                  if (piece.toy === "astronaut") return <AstronautWord key={k} word={piece.word} />;
+                  if (piece.toy === "app") return <AppWord key={k} word={piece.word} />;
+                  return <SourceWord key={k} word={piece.word} />;
+                }
+                if ("href" in piece) {
+                  if (piece.fly) return <FlyLink key={k} word={piece.word} href={piece.href} flight={piece.fly} />;
+                  const external = /^https?:/.test(piece.href);
+                  return (
+                    <a
+                      key={k}
+                      href={piece.href}
+                      className="about-link"
+                      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                    >
+                      {piece.word}
+                    </a>
+                  );
+                }
+                const id = ++n;
+                const on = active?.id === id;
                 return (
-                  <a
-                    key={k}
-                    href={piece.href}
-                    className="about-link"
-                    {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                  >
-                    {piece.word}
-                  </a>
+                  <Fragment key={k}>
+                    <button
+                      type="button"
+                      className="hw"
+                      data-note
+                      data-on={on ? "" : undefined}
+                      aria-describedby={`note-${id}`}
+                      onPointerEnter={(e) => {
+                        if (e.pointerType !== "mouse") return;
+                        show(id, piece.word, piece.note, e.currentTarget);
+                        place(e.clientX, e.clientY, !active, piece.note);
+                      }}
+                      onPointerDown={(e) => (lastPointer.current = e.pointerType)}
+                      onPointerMove={(e) => e.pointerType === "mouse" && place(e.clientX, e.clientY, false, piece.note)}
+                      onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
+                      onClick={(e) => {
+                        // Mouse users already see it; a tap or Enter toggles it.
+                        if (e.detail > 0 && lastPointer.current === "mouse") return;
+                        if (on) return setActive(null);
+                        atWord(e.currentTarget, piece.note);
+                        show(id, piece.word, piece.note, e.currentTarget);
+                      }}
+                      onFocus={(e) => {
+                        if (!e.currentTarget.matches(":focus-visible")) return;
+                        atWord(e.currentTarget, piece.note);
+                        show(id, piece.word, piece.note);
+                      }}
+                      onBlur={() => setActive(null)}
+                    >
+                      {piece.word}
+                      <sup aria-hidden>{String(id).padStart(2, "0")}</sup>
+                    </button>
+                    <span id={`note-${id}`} hidden>
+                      {piece.note.text}
+                    </span>
+                  </Fragment>
                 );
-              }
-              const id = ++n;
-              const on = active?.id === id;
-              return (
-                <Fragment key={k}>
-                  <button
-                    type="button"
-                    className="hw"
-                    data-note
-                    data-on={on ? "" : undefined}
-                    aria-describedby={`note-${id}`}
-                    onPointerEnter={(e) => {
-                      if (e.pointerType !== "mouse") return;
-                      show(id, piece.word, piece.note, e.currentTarget);
-                      place(e.clientX, e.clientY, !active, piece.note);
-                    }}
-                    onPointerDown={(e) => (lastPointer.current = e.pointerType)}
-                    onPointerMove={(e) => e.pointerType === "mouse" && place(e.clientX, e.clientY, false, piece.note)}
-                    onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
-                    onClick={(e) => {
-                      // Mouse users already see it; a tap or Enter toggles it.
-                      if (e.detail > 0 && lastPointer.current === "mouse") return;
-                      if (on) return setActive(null);
-                      atWord(e.currentTarget, piece.note);
-                      show(id, piece.word, piece.note, e.currentTarget);
-                    }}
-                    onFocus={(e) => {
-                      if (!e.currentTarget.matches(":focus-visible")) return;
-                      atWord(e.currentTarget, piece.note);
-                      show(id, piece.word, piece.note);
-                    }}
-                    onBlur={() => setActive(null)}
-                  >
-                    {piece.word}
-                    <sup aria-hidden>{String(id).padStart(2, "0")}</sup>
-                  </button>
-                  <span id={`note-${id}`} hidden>
-                    {piece.note.text}
-                  </span>
-                </Fragment>
-              );
-            })}
-          </p>
+              })}
+            </p>
+          </div>
         ))}
       </div>
 

@@ -18,39 +18,41 @@ export default function ExperienceList({ jobs }: { jobs: Job[] }) {
         const on = open === job.slug;
         const hasMore = job.body.length > 0 || job.stack.length > 0;
         return (
-          <li key={job.slug} className="xp-row rise" style={{ ["--d" as string]: Math.min(i, 6) + 2 }}>
-            <button
-              type="button"
-              className="xp-head"
-              aria-expanded={on}
-              aria-controls={`xp-${job.slug}`}
-              onClick={() => setOpen(on ? null : job.slug)}
-            >
-              <span className="xp-years tnum">{job.years}</span>
-              <span className="xp-company">{job.company}</span>
-              <span className="xp-role">{job.role}</span>
-              <span className="xp-plus" aria-hidden />
-            </button>
-            <div id={`xp-${job.slug}`} className="xp-panel" data-open={on ? "" : undefined} inert={!on}>
-              <div className="xp-panel-in">
-                <p className="xp-meta">
-                  {job.period} · <JobLength length={job.length} />
-                  {job.location ? ` · ${job.location}` : ""}
-                </p>
-                {job.body.map((para, k) => (
-                  <p key={k} className="xp-body">
-                    {para}
+          <li key={job.slug} className="xp-row rise" data-give style={{ ["--d" as string]: Math.min(i, 6) + 2 }}>
+            <div className="xp-row-in reveal">
+              <button
+                type="button"
+                className="xp-head"
+                aria-expanded={on}
+                aria-controls={`xp-${job.slug}`}
+                onClick={() => setOpen(on ? null : job.slug)}
+              >
+                <span className="xp-years tnum">{job.years}</span>
+                <span className="xp-company">{job.company}</span>
+                <span className="xp-role">{job.role}</span>
+                <span className="xp-plus" aria-hidden />
+              </button>
+              <div id={`xp-${job.slug}`} className="xp-panel" data-open={on ? "" : undefined} inert={!on}>
+                <div className="xp-panel-in">
+                  <p className="xp-meta">
+                    {job.period} · <JobLength length={job.length} />
+                    {job.location ? ` · ${job.location}` : ""}
                   </p>
-                ))}
-                {hasMore && (
-                  <ul className="xp-stack" aria-label="Stack">
-                    {job.stack.map((s) => (
-                      <li key={s} className="sticker">
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                  {job.body.map((para, k) => (
+                    <p key={k} className="xp-body">
+                      {para}
+                    </p>
+                  ))}
+                  {hasMore && (
+                    <ul className="xp-stack" aria-label="Stack">
+                      {job.stack.map((s) => (
+                        <li key={s} className="sticker">
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
             </div>
           </li>

@@ -1388,7 +1388,7 @@ html[data-fresh] .wr .pair {
   .about-text p {
     max-width: 30ch;
   }
-  .about-text p:nth-child(even) {
+  .about-text > :nth-child(even) p {
     margin-left: 14%;
   }
 }
@@ -2253,7 +2253,8 @@ html[data-fresh] .wr .pair {
   list-style: none;
   border-bottom: 1px solid var(--o-rule);
 }
-.xp-row {
+/* The rule sits on the inner block, so it scrolls in with the row's text. */
+.xp-row-in {
   border-top: 1px solid var(--o-rule);
 }
 .xp-head {
@@ -2563,5 +2564,30 @@ html[data-fresh] .wr .pair {
   .xp-plus::before,
   .xp-plus::after {
     transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   SCROLL
+   Scrolling is the browser's own. Blocks further down the page fade and rise
+   in as they come into view, driven by the scroll position itself: no
+   JavaScript, and it runs off the main thread. The range ends at `entry 70%`,
+   so anything that can be scrolled fully into view always finishes revealing.
+   Browsers without scroll timelines, and anyone asking for reduced motion,
+   just get the content. The small trail while scrolling is ScrollGive.tsx.
+   --------------------------------------------------------------------------- */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
   }
 }
