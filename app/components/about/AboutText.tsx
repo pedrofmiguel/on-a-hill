@@ -9,6 +9,7 @@ import CoffeeCup, { cupSpot } from "./CoffeeCup";
 import D20 from "./D20";
 import FlyLink from "./FlyLink";
 import GraduationScene from "./GraduationScene";
+import HelloWord from "./HelloWord";
 import PanFire from "./PanFire";
 import { AppWord, SourceWord } from "./Toys";
 import Wallet from "./Wallet";
@@ -222,6 +223,7 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
                 if (typeof piece === "string") return <Fragment key={k}>{piece}</Fragment>;
                 if ("toy" in piece) {
                   if (piece.toy === "astronaut") return <AstronautWord key={k} word={piece.word} />;
+                  if (piece.toy === "hello") return <HelloWord key={k} word={piece.word} />;
                   if (piece.toy === "app") return <AppWord key={k} word={piece.word} />;
                   return <SourceWord key={k} word={piece.word} />;
                 }

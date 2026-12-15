@@ -43,8 +43,10 @@ export type AboutNote = {
  * - app: the word gets a notification badge that counts every visit.
  * - astronaut: the words dissolve into the floating astronaut, who drifts
  *   around the page, thinking, and comes back to be the words again.
+ * - hello: Pedro peeks over the word and waves; once on arrival, then on
+ *   every hover or tap.
  */
-export type AboutToy = "source" | "app" | "astronaut";
+export type AboutToy = "source" | "app" | "astronaut" | "hello";
 
 export type AboutPiece =
   | string
@@ -59,7 +61,8 @@ const photo = (name: string, height: number, width = 640) => ({ src: `/about/${n
 
 export const ABOUT: AboutPiece[][] = [
   [
-    "Olá! I’m Pedro, a front-end developer in ",
+    { word: "Olá", toy: "hello" },
+    "! I’m Pedro, a front-end developer in ",
     {
       word: "Porto",
       note: {
