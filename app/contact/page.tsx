@@ -3,10 +3,14 @@ import PiecePage from "../components/wardrobe/PiecePage";
 import CopyEmail from "../components/contact/CopyEmail";
 import WavingHand from "../components/contact/WavingHand";
 import { CONTACT_EMAIL, SOCIALS } from "../site";
+import { ThisYear } from "../components/site/now";
+
+// Search results only see the description as built, so it has the build year.
+const BUILT_YEAR = process.env.BUILT_AT?.slice(0, 4) ?? String(new Date().getFullYear());
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Pedro Ferreira. Open for commissions in 2026.",
+  description: `Get in touch with Pedro Ferreira. Open for commissions in ${BUILT_YEAR}.`,
 };
 
 export default function ContactPage() {
@@ -28,7 +32,9 @@ export default function ContactPage() {
         <dl className="ct-grid">
           <div className="rise" style={{ ["--d" as string]: 3 }}>
             <dt className="label">Commissions</dt>
-            <dd className="ct-big">Open for 2026</dd>
+            <dd className="ct-big">
+              Open for <ThisYear />
+            </dd>
           </div>
           <div className="rise" style={{ ["--d" as string]: 4 }}>
             <dt className="label">Elsewhere</dt>

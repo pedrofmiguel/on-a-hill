@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: projectRoot,
   },
+  // The month the site was built, "YYYY-MM". The pre-built pages show its year
+  // until the browser puts in its own (app/components/site/now.tsx).
+  env: {
+    BUILT_AT: new Date().toISOString().slice(0, 7),
+  },
 };
 
 export default nextConfig;

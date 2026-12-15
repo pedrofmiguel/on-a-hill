@@ -5,7 +5,8 @@ export type Job = {
   /** Short label for the timeline rail — the long form lives in `period`. */
   years: string;
   period: string;
-  length: string;
+  /** How long it lasted; the current job gives the month it began, and is counted up to now. */
+  length: string | { since: string };
   location?: string;
   /** Every line here is Pedro's own copy, taken from his CV verbatim. */
   body: string[];
@@ -24,7 +25,7 @@ export const EXPERIENCE: Job[] = [
     company: "Primer",
     years: "2026 — Now",
     period: "Oct 2026 — Present",
-    length: "3 months",
+    length: { since: "2026-10" },
     body: ["Working mainly on Primer's internal app."],
     stack: ["CI/CD", "Agentic development", "AI tools"],
   },

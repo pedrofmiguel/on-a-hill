@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { ShoeRow } from "./Shoes";
+import { ThisYear } from "../site/now";
 import { PIECES, flipName, getPiece, type PieceSlug } from "./outfits";
 
 /**
@@ -44,7 +45,9 @@ export default function PiecePage({
           </div>
           <div className="pp-foot-row">
             <p>
-              Pedro Ferreira <span className="light">· Collection 2026</span>
+              Pedro Ferreira <span className="light">
+                · Collection <ThisYear />
+              </span>
             </p>
             <Link href={next.href} className="pp-next ul">
               Next on the rail: <span className="serif-i">{next.label.toLowerCase()}</span> →

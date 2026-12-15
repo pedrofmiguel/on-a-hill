@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Job } from "../../data/experience";
+import { JobLength } from "../site/now";
 
 /**
  * The work history as a list you open one row at a time, newest first. Each
@@ -33,7 +34,7 @@ export default function ExperienceList({ jobs }: { jobs: Job[] }) {
             <div id={`xp-${job.slug}`} className="xp-panel" data-open={on ? "" : undefined} inert={!on}>
               <div className="xp-panel-in">
                 <p className="xp-meta">
-                  {job.period} · {job.length}
+                  {job.period} · <JobLength length={job.length} />
                   {job.location ? ` · ${job.location}` : ""}
                 </p>
                 {job.body.map((para, k) => (

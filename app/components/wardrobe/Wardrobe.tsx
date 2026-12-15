@@ -6,6 +6,7 @@ import { createRail, BAR, type Rail } from "./engine";
 import { GarmentArt, Hanger, HangerFront, SwingTag, TAG } from "./Garments";
 import { ShoeRow } from "./Shoes";
 import { HeadphonesArt } from "./Headphones";
+import { ThisYear } from "../site/now";
 import { SPOTIFY_URL } from "../../site";
 import { OUTFITS, PIECES, DEFAULT_OUTFIT, flipName, type OutfitId } from "./outfits";
 import { readOutfit, subscribeOutfit, writeOutfit } from "./outfit-dom";
@@ -119,7 +120,7 @@ export default function Wardrobe() {
           <h1>Pedro Ferreira</h1>
           <p>Front-end developer in Porto</p>
         </div>
-        <p className="wr-mid">Collection 2026 — four pieces</p>
+        <p className="wr-mid">Collection <ThisYear /> — four pieces</p>
         <div className="wr-outfits" role="group" aria-label="Outfit">
           <p aria-hidden>
             Outfit · <span>{outfit.name}</span>
@@ -292,7 +293,7 @@ export default function Wardrobe() {
         </div>
         <div className="wr-foot-row">
           <p>
-            Open for commissions in 2026 <span className="light">· building interfaces since 2019</span>
+            Open for commissions in <ThisYear /> <span className="light">· building interfaces since 2019</span>
           </p>
           <div className="wr-foot-actions">
             <p className="light wr-hint">Brush the rail. Take a piece to open it.</p>

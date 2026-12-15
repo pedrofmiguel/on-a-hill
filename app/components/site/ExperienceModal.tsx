@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { setScrollLocked } from "./SmoothScroll";
 import type { Job } from "../../data/experience";
+import { JobLength } from "./now";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -164,7 +165,7 @@ export default function ExperienceModal({
                   <p className="mono mt-3 text-sm text-ink">{job.company}</p>
 
                   <p className="mono mt-1.5 text-[11px] text-ink-3">
-                    {job.length}
+                    <JobLength length={job.length} />
                     {job.location ? ` · ${job.location}` : ""}
                   </p>
 
