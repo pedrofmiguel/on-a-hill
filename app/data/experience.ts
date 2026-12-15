@@ -9,7 +9,7 @@ export type Job = {
   location?: string;
   /** Every line here is Pedro's own copy, taken from his CV verbatim. */
   body: string[];
-  /** Only technologies actually named in the copy above. Nothing inferred. */
+  /** Only what Pedro has named: tools in the copy above, or ones he listed himself. Nothing inferred. */
   stack: string[];
 };
 
@@ -26,8 +26,7 @@ export const EXPERIENCE: Job[] = [
     period: "Oct 2026 — Present",
     length: "3 months",
     body: ["Working mainly on Primer's internal app."],
-    // Nothing named yet, so nothing listed.
-    stack: [],
+    stack: ["CI/CD", "Agentic development", "AI tools"],
   },
   {
     slug: "blip",
@@ -51,6 +50,8 @@ export const EXPERIENCE: Job[] = [
       "Jest",
       "Playwright",
       "Storybook",
+      "Agentic development",
+      "AI tools",
     ],
   },
   {
@@ -74,6 +75,8 @@ export const EXPERIENCE: Job[] = [
       "Karma",
       "HTML5",
       "CSS",
+      "Terraform",
+      "Agentic development",
     ],
   },
   {
