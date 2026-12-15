@@ -57,6 +57,62 @@ html[data-outfit="espresso-tan"] {
   --p3-fill: var(--ink-raw);
   --p3-line: var(--bg-raw);
 }
+html[data-outfit="amethyst-gold"] {
+  --bg-raw: #240b36;
+  --ink-raw: #f2dc5d;
+  --tint-raw: #a4031f;
+  /* trial, from Coolors: a gold shirt, sandy tee, ruby trousers, almond knit */
+  --p0-fill: #f2dc5d;
+  --p0-line: #240b36;
+  --p1-fill: #f2a359;
+  --p1-line: #240b36;
+  --p2-fill: #a4031f;
+  --p2-line: #f2dc5d;
+  --p3-fill: #db9065;
+  --p3-line: #240b36;
+}
+html[data-outfit="pink-jet"] {
+  --bg-raw: #f9b9f2;
+  --ink-raw: #2b3d41;
+  --tint-raw: #bca0bc;
+  /* trial, from Coolors: a jet shirt, lilac tee, slate trousers, steel knit */
+  --p0-fill: #2b3d41;
+  --p0-line: #f9b9f2;
+  --p1-fill: #bca0bc;
+  --p1-line: #2b3d41;
+  --p2-fill: #4c5f6b;
+  --p2-line: #f9b9f2;
+  --p3-fill: #83a0a0;
+  --p3-line: #2b3d41;
+}
+html[data-outfit="blush-cherry"] {
+  --bg-raw: #f6e8ea;
+  --ink-raw: #5a0001;
+  --tint-raw: #f45b69;
+  /* trial, from Coolors: a cinnabar shirt, bubblegum tee, coffee trousers, cherry knit */
+  --p0-fill: #f13030;
+  --p0-line: #22181c;
+  --p1-fill: #f45b69;
+  --p1-line: #22181c;
+  --p2-fill: #22181c;
+  --p2-line: #f6e8ea;
+  --p3-fill: #5a0001;
+  --p3-line: #f6e8ea;
+}
+html[data-outfit="petal-blackberry"] {
+  --bg-raw: #e8d6cb;
+  --ink-raw: #5d2e46;
+  --tint-raw: #d0ada7;
+  /* trial, from Coolors: a rose shirt, blackberry tee, terracotta trousers, amethyst knit */
+  --p0-fill: #d0ada7;
+  --p0-line: #5d2e46;
+  --p1-fill: #5d2e46;
+  --p1-line: #e8d6cb;
+  --p2-fill: #ad6a6c;
+  --p2-line: #e8d6cb;
+  --p3-fill: #b58db6;
+  --p3-line: #5d2e46;
+}
 
 /* The working pair everything else reads. The front page wears the outfit;
    a piece's page wears that piece. */
