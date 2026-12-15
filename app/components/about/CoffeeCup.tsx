@@ -3,20 +3,41 @@
 import { createPortal } from "react-dom";
 
 /**
- * "coffee": a cup of coffee is set down on the word, steaming, for as long as
+ * Where the cup goes. When the line is clear after the word (`free`) and there
+ * is room, it is set down just after it (and its full stop), the saucer on the
+ * baseline like a cup on a table. Otherwise a smaller one stands on the word.
+ */
+export function cupSpot(word: DOMRect, free: boolean) {
+  const line = word.height;
+  const big = Math.round(Math.min(150, Math.max(72, line * 1.4)));
+  if (free && word.right + line * 0.3 + big <= window.innerWidth - 12) {
+    return { after: true, W: big, left: word.right + line * 0.3, top: word.top + line * 0.74 - (big * 113) / 100 };
+  }
+  const W = Math.round(Math.min(110, Math.max(60, line * 0.95)));
+  return { after: false, W, left: word.left + word.width / 2 - W / 2, top: word.top + line * 0.24 - (W * 113) / 100 };
+}
+
+/**
+ * "coffee": a cup of coffee is set down by the word, steaming, for as long as
  * its note is open; when the note closes it is picked up again and is gone.
  *
- * `word` is the word's box on screen when it was hovered; `on` is whether its
- * note is still open. The cup comes and goes on CSS transitions, so a quick
- * hover out and back in just turns it round. `onGone` runs once it has faded.
+ * `word` is the word's box on screen when it was hovered, `free` whether its
+ * line is clear after it; `on` is whether its note is still open. The cup
+ * comes and goes on CSS transitions, so a quick hover out and back in just
+ * turns it round. `onGone` runs once it has faded.
  */
-export default function CoffeeCup({ word, on, onGone }: { word: DOMRect; on: boolean; onGone: () => void }) {
-  const line = word.height;
-  const W = Math.round(Math.min(150, Math.max(72, line * 1.4)));
-  // Set down on the line just after the word (and its full stop), the saucer
-  // on the baseline, like a cup on a table.
-  const left = word.right + line * 0.3;
-  const top = word.top + line * 0.74 - (W * 113) / 100;
+export default function CoffeeCup({
+  word,
+  free,
+  on,
+  onGone,
+}: {
+  word: DOMRect;
+  free: boolean;
+  on: boolean;
+  onGone: () => void;
+}) {
+  const { W, left, top } = cupSpot(word, free);
 
   return createPortal(
     <div

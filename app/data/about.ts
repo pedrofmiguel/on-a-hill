@@ -33,8 +33,9 @@ export type AboutNote = {
    * - cup: a cup of coffee sits on the word and steams while the note is open.
    * - wallet: a wallet turns upside down and the money falls out, once per hover.
    * - pan: a frying pan catches fire and a knife drops into the word, once per hover.
+   * - dice: a d20 rolls in and comes up 20, then lightning blasts it off the screen, once per hover.
    */
-  act?: "climber" | "cup" | "wallet" | "pan";
+  act?: "climber" | "cup" | "wallet" | "pan" | "dice";
 };
 
 /**
@@ -139,7 +140,7 @@ export const ABOUT: AboutPiece[][] = [
         act: "wallet",
       },
     },
-    " and good ",
+    ", good ",
     {
       word: "coffee",
       note: {
@@ -149,6 +150,8 @@ export const ABOUT: AboutPiece[][] = [
         act: "cup",
       },
     },
+    " and my ",
+    { word: "nerd hobbies", note: { text: "Video games, mostly.", act: "dice" } },
     ".",
   ],
   [

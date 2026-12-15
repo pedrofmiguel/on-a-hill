@@ -5,7 +5,8 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import type { AboutNote, AboutPiece } from "../../data/about";
 import AstronautWord from "./AstronautWord";
 import Climber from "./Climber";
-import CoffeeCup from "./CoffeeCup";
+import CoffeeCup, { cupSpot } from "./CoffeeCup";
+import D20 from "./D20";
 import FlyLink from "./FlyLink";
 import GraduationScene from "./GraduationScene";
 import PanFire from "./PanFire";
@@ -13,6 +14,8 @@ import { AppWord, SourceWord } from "./Toys";
 import Wallet from "./Wallet";
 
 type Active = { id: number; word: string; note: AboutNote } | null;
+/** A word's box when it was hovered, and whether its line is clear after it. */
+type Spot = { word: DOMRect; free: boolean };
 type Preview = NonNullable<AboutNote["preview"]>;
 
 const NOTE_W = 300;
@@ -39,6 +42,29 @@ const FRAME_W = PREVIEW_W - 34;
 const SCALE = FRAME_W / SITE_W;
 
 /**
+ * Whether more words follow `el` on its line (a full stop does not count), so
+ * nothing can stand just after it there.
+ */
+function wordsFollow(el: HTMLElement) {
+  const r = el.getBoundingClientRect();
+  for (let n = el.nextSibling; n; n = n.nextSibling) {
+    if (n instanceof HTMLElement && n.hidden) continue;
+    const text = n.textContent ?? "";
+    const i = text.search(/[\p{L}\p{N}]/u);
+    if (i < 0) continue;
+    let first: DOMRect | undefined;
+    if (n.nodeType === Node.TEXT_NODE) {
+      const range = document.createRange();
+      range.setStart(n, i);
+      range.setEnd(n, i + 1);
+      first = range.getClientRects()[0];
+    } else if (n instanceof Element) first = n.getClientRects()[0];
+    return !!first && Math.abs(first.top - r.top) < r.height / 2;
+  }
+  return false;
+}
+
+/**
  * Big text with notes behind some words. With a mouse the note follows the
  * pointer on a spring; with a tap or the keyboard it opens under the word.
  * The card is decoration for sighted readers: every word also carries its
@@ -59,7 +85,11 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
   const [climbFrom, setClimbFrom] = useState<DOMRect | null>(null);
   /** Where the wallet empties, while it does; and where the coffee cup sits. */
   const [walletAt, setWalletAt] = useState<DOMRect | null>(null);
-  const [cupAt, setCupAt] = useState<DOMRect | null>(null);
+  const [cupAt, setCupAt] = useState<Spot | null>(null);
+  /** Whether the cup stands just right of its word, so its card opens left. */
+  const cupAfter = useRef(false);
+  /** Where the d20 lands, while it rolls and is blasted away. */
+  const [diceAt, setDiceAt] = useState<Spot | null>(null);
   /** Where the pan catches fire, while it does. */
   const [panAt, setPanAt] = useState<DOMRect | null>(null);
   /** Every site previewed so far, each kept loaded; and those that finished. */
@@ -140,8 +170,8 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
     const h = window.innerHeight;
     const width = widthOf(note);
     const height = heightOf(note);
-    // The coffee cup sits just right of its word, so that card opens on the left.
-    const toLeft = note.act === "cup" ? px - width - 18 >= 12 : px + 18 + width > w - 12;
+    // When the coffee cup sits just right of its word, that card opens on the left.
+    const toLeft = note.act === "cup" && cupAfter.current ? px - width - 18 >= 12 : px + 18 + width > w - 12;
     const left = toLeft ? px - width - 18 : px + 18;
     const nx = Math.max(12, Math.min(left, w - width - 12));
     const below = py + 22;
@@ -159,7 +189,13 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
     if (el && !reduced && note.act === "climber") setClimbFrom((c) => c ?? el.getBoundingClientRect());
     if (el && !reduced && note.act === "wallet") setWalletAt((c) => c ?? el.getBoundingClientRect());
     if (el && !reduced && note.act === "pan") setPanAt((c) => c ?? el.getBoundingClientRect());
-    if (el && note.act === "cup") setCupAt(el.getBoundingClientRect());
+    if (el && !reduced && note.act === "dice")
+      setDiceAt((c) => c ?? { word: el.getBoundingClientRect(), free: !wordsFollow(el) });
+    if (el && note.act === "cup") {
+      const spot = { word: el.getBoundingClientRect(), free: !wordsFollow(el) };
+      cupAfter.current = cupSpot(spot.word, spot.free).after;
+      setCupAt(spot);
+    }
     if (active?.id !== id) setTurn(false);
     setActive({ id, word, note });
     setShown({ id, word, note });
@@ -211,8 +247,8 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
                     aria-describedby={`note-${id}`}
                     onPointerEnter={(e) => {
                       if (e.pointerType !== "mouse") return;
-                      place(e.clientX, e.clientY, !active, piece.note);
                       show(id, piece.word, piece.note, e.currentTarget);
+                      place(e.clientX, e.clientY, !active, piece.note);
                     }}
                     onPointerDown={(e) => (lastPointer.current = e.pointerType)}
                     onPointerMove={(e) => e.pointerType === "mouse" && place(e.clientX, e.clientY, false, piece.note)}
@@ -327,7 +363,15 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
       {climbFrom && <Climber word={climbFrom} onDone={() => setClimbFrom(null)} />}
       {walletAt && <Wallet word={walletAt} onDone={() => setWalletAt(null)} />}
       {panAt && <PanFire word={panAt} onDone={() => setPanAt(null)} />}
-      {cupAt && <CoffeeCup word={cupAt} on={active?.note.act === "cup"} onGone={() => setCupAt(null)} />}
+      {diceAt && <D20 word={diceAt.word} free={diceAt.free} onDone={() => setDiceAt(null)} />}
+      {cupAt && (
+        <CoffeeCup
+          word={cupAt.word}
+          free={cupAt.free}
+          on={active?.note.act === "cup"}
+          onGone={() => setCupAt(null)}
+        />
+      )}
     </>
   );
 }

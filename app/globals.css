@@ -1983,6 +1983,87 @@ html[data-fresh] .wr .pair {
   }
 }
 
+/* "nerd hobbies": the d20, the bolt and the smoke (D20.tsx). Every piece is
+   placed and moved by its animation; these set the colours and the start. */
+.dz {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 54;
+  pointer-events: none;
+  color: var(--o-ink);
+}
+.dz-die,
+.dz-smoke,
+.dz-bolt {
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+.dz-die,
+.dz-hop {
+  will-change: transform;
+}
+.dz-hop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.dz-spin,
+.dz-glint {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dz-bolt {
+  width: 100vw;
+  height: 100vh;
+}
+.dz-flash {
+  position: fixed;
+  inset: 0;
+  background: var(--o-ink);
+}
+.dz-glint,
+.dz-zap,
+.dz-bolt,
+.dz-flash,
+.dz-puff,
+.dz-burst {
+  opacity: 0;
+}
+.dz .dz-bg {
+  fill: var(--o-bg);
+}
+.dz .dz-core {
+  stroke: var(--o-bg);
+}
+.dz-face,
+.dz-puff,
+.dz-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.dz-num,
+.dz-side {
+  font-family: var(--font-martian-mono), ui-monospace, monospace;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.dz-num {
+  fill: var(--o-bg);
+  font-size: 17px;
+  letter-spacing: -0.04em;
+}
+.dz-side {
+  fill: currentColor;
+  font-size: 8px;
+}
+
 /* 2019: the cane and the top hat, in a note card (ink ground, so the hat's
    inside is the card's colour and its lines and band the page's). */
 .grad {
