@@ -2,7 +2,6 @@
 
 import { ViewTransition, startTransition, useEffect, useRef, useState } from "react";
 import type { Project } from "../../data/projects";
-import { setScrollLocked } from "../site/SmoothScroll";
 
 /**
  * The projects as records in a cabinet: one cubby each, every sleeve in the
@@ -28,7 +27,6 @@ export default function RecordCabinet({ projects }: { projects: Project[] }) {
   useEffect(() => {
     if (open) {
       closeBtn.current?.focus({ preventScroll: true });
-      setScrollLocked(true);
       document.documentElement.style.overflow = "hidden";
       const onKey = (e: KeyboardEvent) => {
         if (e.key === "Escape") shelve();
@@ -36,7 +34,6 @@ export default function RecordCabinet({ projects }: { projects: Project[] }) {
       window.addEventListener("keydown", onKey);
       return () => window.removeEventListener("keydown", onKey);
     }
-    setScrollLocked(false);
     document.documentElement.style.overflow = "";
     if (last.current) {
       document.getElementById(`rec-${last.current}`)?.focus({ preventScroll: true });
@@ -45,7 +42,6 @@ export default function RecordCabinet({ projects }: { projects: Project[] }) {
 
   useEffect(
     () => () => {
-      setScrollLocked(false);
       document.documentElement.style.overflow = "";
     },
     [],
@@ -100,7 +96,6 @@ export default function RecordCabinet({ projects }: { projects: Project[] }) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="player-title"
-          data-lenis-prevent
         >
           <div className="player-bar">
             <p className="label">

@@ -9,7 +9,7 @@ with the work history on a timeline.
   heavier than 500
 - **Styling** — Tailwind CSS v4, with the palette defined as `@theme` tokens in
   `app/globals.css`
-- **Motion** — `motion` for component transitions, `lenis` for smooth scroll,
+- **Motion** — `motion` for component transitions,
   `three` + `@react-three/fiber` for the grass in the entrance gate
 
 ## Running it locally

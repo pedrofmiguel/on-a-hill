@@ -3,7 +3,6 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { Martian_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import { ANALYTICS_ENABLED, GA_ID, SITE_URL } from "./site";
-import SmoothScroll from "./components/site/SmoothScroll";
 import { OUTFIT_PREPAINT } from "./components/wardrobe/outfit-dom";
 
 // Information is set in Martian Mono, held at 500 and under.
@@ -57,7 +56,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         <script dangerouslySetInnerHTML={{ __html: PREPAINT }} />
-        <SmoothScroll />
         {children}
 
         {/* Last in the body, and only on the live site, so the entrance never

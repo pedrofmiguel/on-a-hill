@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { setScrollLocked } from "./SmoothScroll";
 
 /**
  * The overlay shell for an intercepted route (a project opened from the
@@ -30,11 +29,9 @@ export default function Modal({ children }: { children: React.ReactNode }) {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
-    setScrollLocked(true);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
-      setScrollLocked(false);
     };
   }, [close]);
 
@@ -53,7 +50,6 @@ export default function Modal({ children }: { children: React.ReactNode }) {
           />
 
           <div
-            data-lenis-prevent
             className="absolute inset-0 overflow-y-auto overscroll-contain"
           >
             <div className="flex min-h-full items-start justify-center px-4 py-10 sm:py-16">
