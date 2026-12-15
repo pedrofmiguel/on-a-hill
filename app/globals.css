@@ -1,166 +1,295 @@
 @import "tailwindcss";
 
-@theme {
-  /* ---------------------------------------------------------------------
-     PALETTE — light monochrome, one accent.
-     The whole site is paper, ink, and hairlines. Colour is a decision, not
-     decoration: `accent` appears once or twice per screen, never as filler.
-     --------------------------------------------------------------------- */
-  --color-paper: #f2efe9; /* page */
-  --color-paper-2: #e9e5dc; /* raised surfaces, hover beds */
-  --color-ink: #0b0b0b; /* headlines, primary text */
-  --color-ink-2: #6d6b64; /* secondary text, meta */
-  --color-ink-3: #a3a09a; /* tertiary — captions, indices */
-  --color-dim: #c8c5bc; /* the big dimmed display words */
-  --color-rule: oklch(0 0 0 / 0.12); /* hairlines */
-  --color-accent: #ff3b14; /* the one accent */
+/* ===========================================================================
+   OUTFITS
+   The site wears one outfit at a time, picked on the front page and kept in
+   localStorage. A pre-paint script in layout.tsx puts it on <html
+   data-outfit> before anything is drawn, so every colour below is plain CSS
+   and the server never needs to know.
+
+   Each outfit is three colours (bg, ink, tint) and a role for each of the four
+   pieces on the rail:  solid = ink cloth, bg lines;  tint = tint cloth, ink
+   lines;  open = bg cloth, ink lines.  A piece's page is painted in the same
+   fabric, which is what makes the flip from garment to page read as one thing.
+   =========================================================================== */
+:root,
+html[data-outfit="indigo"] {
+  --bg-raw: #f6f5f1;
+  --ink-raw: #1e3fcc;
+  --tint-raw: #d8e0f7;
+  /* shirt solid · tee open · trousers solid · knit open */
+  --p0-fill: var(--ink-raw);
+  --p0-line: var(--bg-raw);
+  --p1-fill: var(--bg-raw);
+  --p1-line: var(--ink-raw);
+  --p2-fill: var(--ink-raw);
+  --p2-line: var(--bg-raw);
+  --p3-fill: var(--bg-raw);
+  --p3-line: var(--ink-raw);
+}
+html[data-outfit="brown-sky"] {
+  --bg-raw: #dce7f0;
+  --ink-raw: #4a2d1f;
+  --tint-raw: #c8a67e;
+  /* a sky-blue shirt, brown tee, tan chinos, brown knit
+     shirt open · tee solid · trousers tint · knit solid */
+  --p0-fill: var(--bg-raw);
+  --p0-line: var(--ink-raw);
+  --p1-fill: var(--ink-raw);
+  --p1-line: var(--bg-raw);
+  --p2-fill: var(--tint-raw);
+  --p2-line: var(--ink-raw);
+  --p3-fill: var(--ink-raw);
+  --p3-line: var(--bg-raw);
+}
+html[data-outfit="espresso-tan"] {
+  --bg-raw: #2a1d16;
+  --ink-raw: #d9b58b;
+  --tint-raw: #5a3b29;
+  /* a tan shirt, brown tee, espresso trousers, tan knit
+     shirt solid · tee tint · trousers open · knit solid */
+  --p0-fill: var(--ink-raw);
+  --p0-line: var(--bg-raw);
+  --p1-fill: var(--tint-raw);
+  --p1-line: var(--ink-raw);
+  --p2-fill: var(--bg-raw);
+  --p2-line: var(--ink-raw);
+  --p3-fill: var(--ink-raw);
+  --p3-line: var(--bg-raw);
+}
+html[data-outfit="amethyst-gold"] {
+  --bg-raw: #240b36;
+  --ink-raw: #f2dc5d;
+  --tint-raw: #a4031f;
+  /* From Coolors: a gold shirt, sandy tee, ruby trousers, almond knit */
+  --p0-fill: #f2dc5d;
+  --p0-line: #240b36;
+  --p1-fill: #f2a359;
+  --p1-line: #240b36;
+  --p2-fill: #a4031f;
+  --p2-line: #f2dc5d;
+  --p3-fill: #db9065;
+  --p3-line: #240b36;
+}
+html[data-outfit="pink-jet"] {
+  --bg-raw: #f9b9f2;
+  --ink-raw: #2b3d41;
+  --tint-raw: #bca0bc;
+  /* From Coolors: a jet shirt, lilac tee, slate trousers, steel knit */
+  --p0-fill: #2b3d41;
+  --p0-line: #f9b9f2;
+  --p1-fill: #bca0bc;
+  --p1-line: #2b3d41;
+  --p2-fill: #4c5f6b;
+  --p2-line: #f9b9f2;
+  --p3-fill: #83a0a0;
+  --p3-line: #2b3d41;
+}
+html[data-outfit="blush-cherry"] {
+  --bg-raw: #f6e8ea;
+  --ink-raw: #5a0001;
+  --tint-raw: #f45b69;
+  /* From Coolors: a cinnabar shirt, bubblegum tee, coffee trousers, cherry knit */
+  --p0-fill: #f13030;
+  --p0-line: #22181c;
+  --p1-fill: #f45b69;
+  --p1-line: #22181c;
+  --p2-fill: #22181c;
+  --p2-line: #f6e8ea;
+  --p3-fill: #5a0001;
+  --p3-line: #f6e8ea;
+}
+html[data-outfit="petal-blackberry"] {
+  --bg-raw: #e8d6cb;
+  --ink-raw: #5d2e46;
+  --tint-raw: #d0ada7;
+  /* From Coolors: a rose shirt, blackberry tee, terracotta trousers, amethyst knit */
+  --p0-fill: #d0ada7;
+  --p0-line: #5d2e46;
+  --p1-fill: #5d2e46;
+  --p1-line: #e8d6cb;
+  --p2-fill: #ad6a6c;
+  --p2-line: #e8d6cb;
+  --p3-fill: #b58db6;
+  --p3-line: #5d2e46;
+}
+
+/* The working pair everything else reads. The front page wears the outfit;
+   a piece's page wears that piece. */
+html {
+  --o-bg: var(--bg-raw);
+  --o-ink: var(--ink-raw);
+  --o-tint: var(--tint-raw);
+}
+.piece-page[data-piece="0"] {
+  --o-bg: var(--p0-fill);
+  --o-ink: var(--p0-line);
+}
+.piece-page[data-piece="1"] {
+  --o-bg: var(--p1-fill);
+  --o-ink: var(--p1-line);
+}
+.piece-page[data-piece="2"] {
+  --o-bg: var(--p2-fill);
+  --o-ink: var(--p2-line);
+}
+.piece-page[data-piece="3"] {
+  --o-bg: var(--p3-fill);
+  --o-ink: var(--p3-line);
+}
+.piece-page {
+  --o-tint: color-mix(in oklab, var(--o-ink) 20%, var(--o-bg));
+}
+/* Derived shades, declared wherever the pair changes so they follow it. */
+html,
+.piece-page {
+  --o-ink-2: color-mix(in oklab, var(--o-ink) 74%, var(--o-bg));
+  --o-ink-3: color-mix(in oklab, var(--o-ink) 52%, var(--o-bg));
+  --o-soft: color-mix(in oklab, var(--o-ink) 9%, var(--o-bg));
+  --o-rule: color-mix(in oklab, var(--o-ink) 24%, var(--o-bg));
+}
+
+@theme inline {
+  --color-paper: var(--o-bg);
+  --color-paper-2: var(--o-soft);
+  --color-ink: var(--o-ink);
+  --color-ink-2: var(--o-ink-2);
+  --color-ink-3: var(--o-ink-3);
+  --color-dim: var(--o-rule);
+  --color-rule: var(--o-rule);
+  --color-accent: var(--o-ink);
+  --color-tint: var(--o-tint);
 
   --font-sans: var(--font-martian-mono);
   --font-mono: var(--font-martian-mono);
+  --font-serif: var(--font-newsreader);
+}
+
+@theme {
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html,
 body {
-  height: 100%;
+  min-height: 100%;
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--o-bg);
+  color: var(--o-ink);
   font-family: var(--font-sans), ui-monospace, "SFMono-Regular", monospace;
+  font-weight: 400;
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.6s ease,
+    color 0.6s ease;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: #fff;
+  background: var(--o-ink);
+  color: var(--o-bg);
 }
 
-/* ---------------------------------------------------------------------------
+a {
+  color: inherit;
+}
+
+/* ===========================================================================
    TYPE
-
-   One face — Martian Mono — for everything, per the Brain Dead reference.
-   Two rules follow from that, and both are the opposite of what a Helvetica
-   poster wants:
-
-     1. Weight stays low. Nothing exceeds 500. In a monospace the character is
-        already in the fixed rhythm and the squared terminals, so adding weight
-        only makes it look like a different, worse typeface.
-     2. Sizes are smaller than their proportional equivalents. A wide mono eats
-        roughly 40% more horizontal space per character, so the display sizes
-        here are tuned by measurement, not by eye.
-   --------------------------------------------------------------------------- */
-
-/* Everything is already mono; this remains only to pull small runs in slightly,
-   since Martian Mono sets wide by default. */
-.mono {
-  letter-spacing: -0.02em;
+   Martian Mono for everything that is information, held at 500 and under.
+   Newsreader, light and italic, for the few words that are names: the menu,
+   the page titles, the big about text. It stands in for the light italic
+   serif the JW Studios site sets its lowercase menu in.
+   =========================================================================== */
+.serif {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 300;
+  font-optical-sizing: auto;
 }
-
-/* Big statements. Light, wide, uppercase — a mono set large, not a bold face. */
+.serif-i {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-optical-sizing: auto;
+}
+.light {
+  font-weight: 300;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
 .display {
   font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.08;
   text-transform: uppercase;
 }
-
-/* Sentence-case display, for prose that still wants to be large. */
-.display-soft {
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.3;
-  text-wrap: pretty;
-}
-
-/* The tiny uppercase meta labels that sit above sections. Tracking is far
-   lower than it was under the proportional face — letter-spacing a wide mono at
-   0.2em pushes a three-word label across half the screen. */
 .label {
   font-family: var(--font-mono), ui-monospace, "SFMono-Regular", monospace;
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
 }
 
-/* Numbers in the project table must never wobble between rows. The mono makes
-   that automatic, but this keeps the intent explicit for anything that opts
-   out of the mono later. */
-.tnum {
-  font-variant-numeric: tabular-nums;
+/* Page titles: big, light, italic, lowercase. */
+.title {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(3.25rem, 11vw, 9.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-/* The small boxed "sticker" from the Brain Dead footer: a filled chip rather
-   than an outlined one, which is what stops a row of them reading as a form.
-   Used for the repeated small items — tags, tools, footer links — never for
-   anything that is the only thing of its kind on the page. */
-.sticker {
+/* ===========================================================================
+   CONTROLS
+   =========================================================================== */
+.pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.45em;
-  padding: 0.45rem 0.7rem;
-  border-radius: 0.3rem;
-  background: var(--color-paper-2);
-  color: var(--color-ink-2);
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1;
-  text-transform: uppercase;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+    transform 160ms ease-out,
+    background-color 160ms ease;
+}
+.pill:active {
+  transform: scale(0.97);
+}
+.pill:focus-visible,
+.sw:focus-visible,
+.ul:focus-visible,
+.lg:focus-visible,
+.sticker:focus-visible,
+.link-rule:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
-/* Only the ones that go somewhere react to the pointer. */
-a.sticker:hover,
-button.sticker:hover {
-  background: var(--color-ink);
-  color: var(--color-paper);
+/* A link that is underlined at rest and thickens under the pointer. */
+.ul {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-thickness 160ms ease;
 }
 
-/* Inverted, for the entrance sky — a paper chip on the night reads as the one
-   thing to press without needing a border, a blur or a shadow to say so.
-   Declared after `.sticker` so it wins on equal specificity. */
-.sticker-solid {
-  background: var(--color-paper);
-  color: var(--color-ink);
-}
-button.sticker-solid:hover,
-a.sticker-solid:hover {
-  background: var(--color-accent);
-  color: var(--color-paper);
-}
-
-/* The entrance's button. On a drawn screen the primary action is drawn too:
-   an ink rule around paper, filling with ink when pressed. Declared after
-   `.sticker` and `.sticker-solid` so it wins on equal specificity — and the
-   hover rule after theirs for the same reason. */
-.sticker-outline {
-  background: transparent;
-  color: var(--color-ink);
-  box-shadow: inset 0 0 0 1px var(--color-ink);
-}
-button.sticker-outline:hover,
-a.sticker-outline:hover {
-  background: var(--color-ink);
-  color: var(--color-paper);
-  box-shadow: none;
-}
-
-/* The one place a sticker is the primary action rather than a repeated tag. */
-.sticker-lg {
-  padding: 0.85rem 1.5rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-}
-
-/* An underline that draws itself, rather than a colour swap. */
+/* An underline that draws itself. */
 .link-rule {
   position: relative;
   text-decoration: none;
@@ -177,42 +306,2269 @@ a.sticker-outline:hover {
   transform-origin: left;
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.link-rule:hover::after {
-  transform: scaleX(1);
+
+/* The small boxed chip, for repeated small items: tags, profiles. */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 2rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--o-rule);
+  color: inherit;
+  font-size: 0.6875rem;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 160ms ease-out;
+}
+a.sticker:active,
+button.sticker:active {
+  transform: scale(0.97);
+}
+.sticker-lg {
+  min-height: 44px;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.75rem;
+}
+.link-accent {
+  color: inherit;
 }
 
-.link-accent {
-  color: var(--color-accent);
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover {
+    background-color: color-mix(in srgb, currentColor 14%, transparent);
+  }
+  .ul:hover {
+    text-decoration-thickness: 2px;
+  }
+  .link-rule:hover::after {
+    transform: scaleX(1);
+  }
+  a.sticker:hover,
+  button.sticker:hover {
+    background: var(--o-ink);
+    color: var(--o-bg);
+    border-color: var(--o-ink);
+  }
+}
+
+/* ===========================================================================
+   THE FLIP
+   A garment and its page share a view-transition name. Opening a page, the
+   garment's box grows into the page's and fills with that garment's fabric as
+   it goes, so the colour floods the screen; the garment blurs away inside it
+   and the page (painted in the same fabric) fades in on top, with its text
+   rising in after (`.rise`). Going back runs the other way, quicker.
+
+   Which way it runs comes from the side that is arriving: a shared pair takes
+   the class of its new element, so the page's "flip" plays when a page opens
+   and the rail's "flip-back" whenever the rail comes back, the browser's back
+   button included.
+   =========================================================================== */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+}
+::view-transition-image-pair(piece-projects) {
+  --fill: var(--p0-fill);
+}
+::view-transition-image-pair(piece-about) {
+  --fill: var(--p1-fill);
+}
+::view-transition-image-pair(piece-experience) {
+  --fill: var(--p2-fill);
+}
+::view-transition-image-pair(piece-contact) {
+  --fill: var(--p3-fill);
+}
+::view-transition-old(.flip),
+::view-transition-new(.flip),
+::view-transition-old(.flip-back),
+::view-transition-new(.flip-back) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+  mix-blend-mode: normal;
+}
+
+/* Opening a page. */
+::view-transition-group(.flip) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+}
+::view-transition-image-pair(.flip) {
+  background-color: var(--fill);
+  animation: flip-fill 520ms ease-out both;
+}
+::view-transition-old(.flip) {
+  animation: flip-blur-out 280ms ease 40ms both;
+}
+::view-transition-new(.flip) {
+  animation: flip-blur-in 300ms cubic-bezier(0.23, 1, 0.32, 1) 240ms both;
+}
+
+/* Putting it back: the page goes first, the colour shrinks into the garment
+   and clears as the garment comes back. */
+::view-transition-group(.flip-back) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+}
+::view-transition-image-pair(.flip-back) {
+  background-color: var(--fill);
+  animation: flip-unfill 380ms ease-in both;
+}
+::view-transition-old(.flip-back) {
+  animation: flip-blur-out 160ms ease both;
+}
+::view-transition-new(.flip-back) {
+  animation: flip-blur-in 220ms cubic-bezier(0.23, 1, 0.32, 1) 150ms both;
+}
+
+@keyframes flip-fill {
+  0% {
+    background-color: transparent;
+  }
+  45% {
+    background-color: var(--fill);
+  }
+}
+@keyframes flip-unfill {
+  55% {
+    background-color: var(--fill);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+@keyframes flip-blur-out {
+  to {
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+@keyframes flip-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+/* A record sliding between its cubby and the turntable. */
+::view-transition-group(.record) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+::view-transition-old(.record),
+::view-transition-new(.record) {
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No turning, no flying: the pages simply cross-fade. */
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+  ::view-transition-image-pair(.flip),
+  ::view-transition-image-pair(.flip-back) {
+    animation: none;
+    background: none;
+  }
+  ::view-transition-old(.flip),
+  ::view-transition-old(.flip-back),
+  ::view-transition-old(.record) {
+    animation: vt-fade 180ms ease reverse both !important;
+  }
+  ::view-transition-new(.flip),
+  ::view-transition-new(.flip-back),
+  ::view-transition-new(.record) {
+    animation: vt-fade 180ms ease both !important;
+  }
+}
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ===========================================================================
+   THE FRONT PAGE
+   =========================================================================== */
+.wr {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  color: var(--o-ink);
+}
+.wr-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  min-height: 64px;
+  padding: 10px 24px;
+  border-bottom: 1.5px solid currentColor;
+}
+.wr-id {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.wr-id h1 {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.wr-id p,
+.wr-mid {
+  font-size: 12px;
+  font-weight: 300;
+}
+.wr-mid {
+  font-size: 11px;
+}
+.wr-outfits {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.wr-outfits > p {
+  margin-right: 6px;
+  font-size: 11px;
+  font-weight: 300;
+}
+.wr-outfits > p span {
+  font-weight: 500;
+}
+/* On a phone the name goes on a line of its own, so a long one never
+   squeezes the buttons. */
+@media (max-width: 520px) {
+  .wr-outfits {
+    flex-wrap: wrap;
+  }
+  .wr-outfits > p {
+    flex-basis: 100%;
+  }
+}
+.sw {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms ease-out;
+}
+.sw:active {
+  transform: scale(0.94);
+}
+.sw .hov {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.wr-main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.wr-wrap {
+  overflow: hidden;
+  margin-top: -1.5px;
+}
+.wr-stage {
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+  height: 560px;
+  touch-action: pan-y;
+}
+.wr-rig {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1100px;
+  height: 780px;
+  transform-origin: 0 0;
+}
+.wr-rail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+
+/* A garment. The link itself ignores the pointer; only the painted cloth and
+   its tag answer it, so the gaps between pieces stay gaps. */
+.piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 220px;
+  height: 440px;
+  color: inherit;
+  transform-origin: 110px 10px;
+  visibility: hidden;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.piece,
+.piece svg {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.piece .hit {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+.piece:focus-visible {
+  outline: none;
+}
+.piece[data-i="0"] {
+  --fill: var(--p0-fill);
+  --line: var(--p0-line);
+}
+.piece[data-i="1"] {
+  --fill: var(--p1-fill);
+  --line: var(--p1-line);
+}
+.piece[data-i="2"] {
+  --fill: var(--p2-fill);
+  --line: var(--p2-line);
+}
+.piece[data-i="3"] {
+  --fill: var(--p3-fill);
+  --line: var(--p3-line);
+}
+/* The headphones at the end of the rail. Like a garment, only the painted
+   shapes answer the pointer; hover or focus drops the cord, jack down. */
+.phones {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 260px;
+  color: inherit;
+  transform-origin: 60px 20px;
+  will-change: transform;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.phones:focus-visible {
+  outline: none;
+}
+.phones svg {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.phones .ph-hit {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+.phones .ph-ink {
+  fill: var(--o-ink);
+}
+.phones .ph-bg {
+  fill: var(--o-bg);
+}
+.phones .ph-on-ink {
+  color: var(--o-bg);
+}
+.ph-wire {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 240ms ease-in;
+}
+.ph-jack,
+.ph-label {
+  opacity: 0;
+  transition: opacity 120ms ease-in;
+}
+.ph-jack {
+  transform: translateY(-8px);
+  transform-box: fill-box;
+}
+.ph-label {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+}
+.ph-arrow {
+  font-family: var(--font-martian-mono), monospace;
+  font-style: normal;
+  font-size: 11px;
+}
+.phones:is(:hover, :focus-visible) .ph-cord {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+.phones:is(:hover, :focus-visible) .ph-grab {
+  pointer-events: all;
+}
+.phones:is(:hover, :focus-visible) .ph-wire {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 640ms var(--ease-out-strong);
+}
+.phones:is(:hover, :focus-visible) .ph-jack {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms ease-out 420ms,
+    transform 360ms var(--ease-out-strong) 420ms;
+}
+.phones:is(:hover, :focus-visible) .ph-label {
+  opacity: 1;
+  transition: opacity 260ms ease-out 520ms;
+}
+/* No hover on a touch screen: the cord is already out. Its words are in the
+   list under the rail on a phone, where the rail is too small to read. */
+@media (hover: none) {
+  .ph-wire {
+    stroke-dashoffset: 0;
+  }
+  .ph-jack {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (hover: none) and (min-width: 700px) {
+  .ph-label {
+    opacity: 1;
+  }
+}
+.cloth {
+  color: var(--line);
+}
+.cloth .f {
+  fill: var(--fill);
+}
+.tag {
+  color: var(--o-ink);
+}
+.tag .tag-card {
+  fill: var(--o-bg);
+}
+.tag-label {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+.piece .go {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 160ms ease-out,
+    transform 160ms var(--ease-out-strong);
+}
+.piece .ring {
+  opacity: 0;
+}
+.piece:focus-visible .ring {
+  opacity: 1;
+}
+.piece:focus-visible .go {
+  opacity: 1;
+  transform: none;
+}
+
+/* The phone list under the rail. */
+.legend {
+  display: none;
+  padding: 4px 20px 8px;
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
   text-decoration: none;
+}
+.lg-n {
+  width: 22px;
+  font-size: 11px;
+}
+.lg-label {
+  flex: 1;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+.lg-piece {
+  font-size: 11px;
+  font-weight: 300;
+}
+@media (max-width: 699.98px) {
+  .legend {
+    display: block;
+  }
+  .tagg {
+    display: none;
+  }
+  .wr-mid,
+  .wr-hint {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .wr-mid {
+    display: none;
+  }
+}
+
+/* The floor. Shoes stand on its line. */
+.wr-foot,
+.pp-foot {
+  margin-top: auto;
+}
+.floor {
+  position: relative;
+  border-bottom: 1.5px solid currentColor;
+  padding: 0 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+.wr-foot-row,
+.pp-foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 12px 24px 16px;
+  font-size: 12px;
+}
+.wr-foot-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.wr-hint {
+  font-size: 11px;
+}
+
+/* ===========================================================================
+   SHOES
+   =========================================================================== */
+.shoes {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(10px, 2.2vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pair {
+  display: block;
+  margin-bottom: -1px;
+}
+.pair svg {
+  display: block;
+  overflow: visible;
+  /* Four pairs share the floor: on the narrowest phones each takes a quarter
+     of what the padding and gaps leave. */
+  width: min(clamp(72px, 10vw, 172px), calc((100vw - 96px) / 4));
+  height: auto;
+}
+/* Four fabrics: the page (upper, panels, midsole), the tint (mesh, a midsole
+   layer), and the ink (outsoles, the dark collar, the loafer's leather). */
+.shoes .sh-up,
+.shoes .sh-sole {
+  fill: var(--o-bg);
+}
+.shoes .sh-tint {
+  fill: var(--o-tint);
+}
+.shoes .sh-ink {
+  fill: var(--o-ink);
+}
+/* Lines drawn on the dark parts are drawn in the page colour. */
+.shoes .sh-on-ink {
+  color: var(--o-bg);
+}
+/* The near shoe's halo; the far shoe has nothing behind it to cut. */
+.shoes .sh-cut {
+  stroke: var(--o-bg);
+  stroke-width: 5;
+}
+.shoes .far .sh-cut {
+  display: none;
+}
+
+/* After the entrance the pairs drop onto the floor, last thing, one by one. */
+html[data-fresh] .wr .pair {
+  opacity: 0;
+}
+.shoes[data-drop] .pair {
+  animation: shoe-drop 620ms both;
+  animation-delay: calc(2.35s + var(--i) * 0.13s);
+}
+@keyframes shoe-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  72% {
+    transform: translateY(-7px);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .piece:hover .go {
+    opacity: 1;
+    transform: none;
+  }
+  .sw:hover .hov {
+    opacity: 0.45;
+  }
+  .pair:hover svg {
+    animation: shoe-hop 440ms;
+  }
+}
+@keyframes shoe-hop {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  40% {
+    transform: translateY(-9px) rotate(-4deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  70% {
+    transform: none;
+  }
+  85% {
+    transform: translateY(-2px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* ===========================================================================
+   A PIECE'S PAGE
+   =========================================================================== */
+.piece-page {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--o-bg);
+  color: var(--o-ink);
+  transition:
+    background-color 0.6s ease,
+    color 0.6s ease;
+}
+.pp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 10px 24px;
+  border-bottom: 1.5px solid currentColor;
+}
+.pp-crumb {
+  font-size: 11px;
+  font-weight: 300;
+}
+.pp-main {
+  flex: 1 0 auto;
+}
+.pp-next {
+  font-size: 12px;
+}
+.pp-next .serif-i {
+  font-size: 18px;
+}
+
+/* Content arriving after the flip lands: a short stagger, once. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.rise {
+  animation: rise 520ms var(--ease-out-strong) both;
+  animation-delay: calc(var(--d, 0) * 55ms + 380ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: vt-fade 200ms ease both;
+  }
+  .shoes[data-drop] .pair {
+    animation: vt-fade 200ms ease both;
+  }
+  .pair:hover svg,
+  .ph-wire,
+  .ph-jack,
+  .ph-label,
+  .piece .go,
+  .sw,
+  .pill {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ===========================================================================
+   PROJECTS — the record cabinet
+   =========================================================================== */
+.pj {
+  display: grid;
+  gap: 40px;
+  padding: 40px 24px 64px;
+  align-items: end;
+}
+@media (min-width: 1024px) {
+  .pj {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 56px;
+    padding: 48px 32px 72px;
+    min-height: calc(100dvh - 64px - 140px);
+  }
+}
+.pj-intro .title {
+  margin-top: 18px;
+}
+.pj-lede {
+  margin-top: 24px;
+  max-width: 34ch;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* The carcass: an outer frame and a frame round each cubby, a board's width
+   apart, so two hairlines read as one thick panel. */
+.cabinet {
+  position: relative;
+  border: 1.5px solid currentColor;
+  padding: 12px;
+  margin-bottom: 18px;
+}
+.cabinet::before,
+.cabinet::after {
+  content: "";
+  position: absolute;
+  bottom: -19px;
+  width: 14px;
+  height: 18px;
+  border: 1.5px solid currentColor;
+  border-top: 0;
+}
+.cabinet::before {
+  left: 22px;
+}
+.cabinet::after {
+  right: 22px;
+}
+.cab-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .cab-body {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.cubby-empty:not([data-two]) {
+  display: none;
+}
+@media (min-width: 640px) {
+  .cubby-empty[data-three] {
+    display: flex;
+  }
+  .cubby-empty:not([data-three]) {
+    display: none;
+  }
+}
+.cubby {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1.5px solid currentColor;
+  background: var(--o-soft);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 14% 0 7%;
+}
+.rec {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: -1px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 0 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+.rec:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.sleeve {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 1;
+  width: 100%;
+  padding: 8%;
+  overflow: hidden;
+  color: #f6f5f1;
+  text-align: left;
+  container-type: inline-size;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.12);
+  transition: transform 260ms var(--ease-out-strong);
+}
+.sl-motif {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+}
+.sl-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  font-size: max(9px, 5.2cqi);
+  letter-spacing: 0.02em;
+}
+.sl-title {
+  position: relative;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 13.5cqi;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.disc {
+  position: absolute;
+  z-index: 0;
+  top: 3%;
+  left: 3%;
+  width: 94%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateX(16%);
+  transition: transform 520ms var(--ease-out-strong);
+}
+.disc-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.disc-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    transparent 0 8%,
+    rgb(255 255 255 / 0.11) 13%,
+    transparent 19% 58%,
+    rgb(255 255 255 / 0.08) 63%,
+    transparent 69%
+  );
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rec:hover .sleeve {
+    transform: translateY(-5px);
+  }
+  .rec:hover .disc {
+    transform: translateX(34%) rotate(24deg);
+  }
+}
+.rec:active .sleeve {
+  transform: translateY(-2px) scale(0.985);
+}
+
+/* The player: the record out of its cubby, the disc out of its sleeve. */
+.player {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--o-bg);
+  color: var(--o-ink);
+}
+.player-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 10px 24px;
+  background: var(--o-bg);
+  border-bottom: 1.5px solid currentColor;
+}
+.player-grid {
+  display: grid;
+  gap: 40px;
+  padding: 32px 24px 64px;
+}
+@media (min-width: 960px) {
+  .player-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 64px;
+    padding: 48px 32px 72px;
+    align-items: start;
+  }
+  .player-art {
+    position: sticky;
+    top: 112px;
+  }
+}
+.player-art {
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+.player-deck {
+  position: relative;
+  width: min(62%, 52vh);
+  min-width: 220px;
+}
+.player-deck .disc {
+  transform: translateX(56%);
+}
+.disc-out {
+  animation: disc-out 760ms var(--ease-out-strong) 420ms both;
+}
+@keyframes disc-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(56%);
+  }
+}
+.spin {
+  animation: spin 1.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.player-title {
+  margin-top: 14px;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(2.75rem, 6.4vw, 5.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.player-summary {
+  margin-top: 22px;
+  max-width: 34ch;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.player-notes {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--o-rule);
+  max-width: 62ch;
+  display: grid;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.75;
+}
+.player-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.player-link {
+  display: inline-block;
+  margin-top: 26px;
+  font-size: 13px;
+}
+
+/* ===========================================================================
+   ABOUT — one long text, with notes behind the slanted words
+   =========================================================================== */
+.about {
+  padding: 40px 24px 72px;
+}
+@media (min-width: 1024px) {
+  .about {
+    padding: 56px 32px 96px;
+  }
+}
+.about-hint {
+  margin-bottom: 28px;
+}
+.about-text {
+  display: grid;
+  gap: 0.5em;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(2rem, 5.2vw, 6.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+.about-text p {
+  max-width: 24ch;
+}
+@media (min-width: 1024px) {
+  .about-text p {
+    max-width: 30ch;
+  }
+  .about-text p:nth-child(even) {
+    margin-left: 14%;
+  }
+}
+.hw {
+  display: inline;
+  padding: 0 0.08em;
+  margin: 0 -0.08em;
+  border: 0;
+  border-radius: 0.08em;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-style: italic;
+  letter-spacing: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.035em;
+  text-underline-offset: 0.12em;
+  cursor: help;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.hw sup {
+  display: inline-block;
+  margin-left: 0.12em;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-style: normal;
+  font-size: 0.2em;
+  letter-spacing: 0;
+  vertical-align: 2.6em;
+  line-height: 0;
+}
+.hw[data-on],
+.hw:focus-visible {
+  outline: none;
+  background: var(--o-ink);
+  color: var(--o-bg);
+  text-decoration-color: transparent;
+}
+/* A link inside the big text: upright, so it never reads as a note. */
+.about-link {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-thickness 160ms ease;
+}
+.about-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-link:hover {
+    text-decoration-thickness: 0.1em;
+  }
+}
+.note-card {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  pointer-events: none;
+  padding: 14px 16px 16px;
+  background: var(--o-ink);
+  color: var(--o-bg);
+  border-radius: 4px;
+  transform-origin: 0 0;
+}
+.note-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid color-mix(in oklab, var(--o-bg) 35%, transparent);
+  font-size: 10px;
+}
+.note-head .serif-i {
+  font-size: 19px;
+}
+.note-text {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+/* A website in a little browser window, for notes with a preview. */
+.note-browser {
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--o-bg) 30%, transparent);
+  border-radius: 3px;
+}
+.note-browser[hidden] {
+  display: none;
+}
+.nb-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 22px;
+  padding: 0 8px;
+  background: color-mix(in oklab, var(--o-bg) 14%, var(--o-ink));
+  font-size: 10px;
+}
+.nb-dots {
+  display: flex;
+  gap: 4px;
+}
+.nb-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+.nb-url {
+  flex: 1;
+  text-align: center;
+  margin-right: 26px;
+  opacity: 0.85;
+}
+.nb-view {
+  position: relative;
+  overflow: hidden;
+  background-color: #f4f4f2;
+  background-position: center;
+  background-size: cover;
+}
+.nb-view iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.note-browser[data-loaded] iframe {
+  opacity: 1;
+}
+
+.note-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* A photo and its clip take turns: a crossfade, with a little blur so it
+   reads as one frame changing rather than two pictures on top of each other. */
+.note-media {
+  position: relative;
+}
+.note-media img {
+  transition:
+    opacity 380ms ease,
+    filter 380ms ease;
+}
+.note-media .note-clip {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  max-height: none;
+  opacity: 0;
+  filter: blur(6px);
+}
+.note-media[data-turn] .note-clip {
+  opacity: 1;
+  filter: blur(0);
+}
+.note-media[data-turn] img:first-child {
+  filter: blur(6px);
 }
 
 /* ---------------------------------------------------------------------------
-   GATE / REVEAL
-   A pre-paint inline script (see layout.tsx) sets data-gate="done" on <html>
-   for returning visitors so the entrance never flashes on re-navigation.
+   Toys: words that do something themselves instead of opening a note.
    --------------------------------------------------------------------------- */
-html[data-gate="done"] [data-gate-overlay] {
-  display: none !important;
+.toy {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-/* Page content animates in from opacity 0 (see Reveal.tsx). Without JS that
-   would leave the page blank, so layout.tsx ships a <noscript> override that
-   forces every [data-reveal] visible. */
+/* websites → <Websites /> */
+.toy-src {
+  text-decoration: none;
+}
+.toy-src .ts-word,
+.toy-src .ts-code {
+  display: inline-block;
+  transition:
+    opacity 180ms ease,
+    transform 280ms var(--ease-out-strong),
+    filter 180ms ease;
+}
+.toy-src .ts-word {
+  text-decoration: underline;
+  text-decoration-thickness: 0.035em;
+  text-underline-offset: 0.12em;
+}
+/* Laid over the word and centred on it; wider than the word, it spills
+   evenly both sides. */
+.toy-src .ts-code {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.4em;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(60%);
+  filter: blur(4px);
+}
+.toy-src .ts-code i {
+  font-style: normal;
+  opacity: 0.5;
+}
+.ts-caret {
+  display: inline-block;
+  width: 0.09em;
+  height: 1.05em;
+  margin-left: 0.18em;
+  vertical-align: -0.18em;
+  background: currentColor;
+}
+.toy-src[data-flip] .ts-word {
+  opacity: 0;
+  transform: translateY(-45%);
+  filter: blur(4px);
+}
+.toy-src[data-flip] .ts-code {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.toy-src[data-flip] .ts-caret {
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* web apps → a notification badge that counts */
+.toy-app .ta-badge {
+  position: absolute;
+  top: -0.35em;
+  right: -1.25em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7em;
+  height: 1.7em;
+  padding: 0 0.5em;
+  border-radius: 999px;
+  background: var(--o-ink);
+  color: var(--o-bg);
+  box-shadow: 0 0 0 0.25em var(--o-bg);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-style: normal;
+  font-weight: 500;
+  font-size: max(11px, 0.2em);
+  letter-spacing: 0;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.5;
+  transition:
+    opacity 160ms ease,
+    scale 220ms var(--ease-out-strong);
+}
+.toy-app[data-ping] .ta-badge {
+  opacity: 1;
+  scale: 1;
+}
+
+/* design, code and plan → the astronaut. While he is out, the words wait
+   as an outline. */
+.toy-astro {
+  cursor: pointer;
+  transition:
+    color 280ms ease,
+    background-color 160ms ease;
+}
+.toy-astro[data-ghost] {
+  color: transparent;
+  background: none;
+  -webkit-text-stroke: 1px var(--o-ink-3);
+  text-decoration-color: var(--o-ink-3);
+  text-decoration-style: dashed;
+}
+.astro-dust {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 56;
+  pointer-events: none;
+}
+.astro {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 55;
+  pointer-events: none;
+  color: var(--o-ink);
+  opacity: 0;
+  will-change: transform;
+}
+.astro[data-show] {
+  opacity: 1;
+}
+.astro[data-show="still"] {
+  animation: vt-fade 220ms ease both;
+}
+.astro[data-show="fading"] {
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.astro-body {
+  width: 100%;
+  height: 100%;
+  transform-origin: 55% 45%;
+}
+.astro-body svg,
+.astro-cloud {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* The bubble sits above his helmet, a little to the right; its trail of
+   small circles leads down to him. */
+.astro-think {
+  position: absolute;
+  left: 68%;
+  top: -46%;
+  width: 64%;
+  aspect-ratio: 100 / 80;
+  opacity: 0;
+  scale: 0.7;
+  transform-origin: 8% 96%;
+  transition:
+    opacity 200ms ease,
+    scale 320ms var(--ease-out-strong);
+}
+.astro[data-think] .astro-think {
+  opacity: 1;
+  scale: 1;
+}
+.astro-glyph {
+  position: absolute;
+  left: 41%;
+  top: 31%;
+  width: 30%;
+  height: 37.5%;
+  overflow: visible;
+  opacity: 0;
+}
+.astro[data-think] .astro-glyph {
+  animation: astro-thought 4.8s linear infinite;
+  animation-delay: calc(var(--i) * 1.2s);
+}
+@keyframes astro-thought {
+  0% {
+    opacity: 0;
+    transform: translateY(16%) scale(0.85);
+    filter: blur(2px);
+  }
+  6%,
+  21% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+  25%,
+  100% {
+    opacity: 0;
+    transform: translateY(-16%) scale(0.92);
+    filter: blur(2px);
+  }
+}
+@keyframes astro-thought-still {
+  0%,
+  25%,
+  100% {
+    opacity: 0;
+  }
+  4%,
+  21% {
+    opacity: 1;
+  }
+}
+/* Drawings from figures.tsx */
+.fig-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fig-svg .wing-down {
+  opacity: 0;
+}
+
+/* email and DM: the dove and the plane, and the word waiting as an outline */
+.fly-link {
+  transition:
+    color 360ms ease,
+    text-decoration-thickness 160ms ease;
+}
+.fly-link[data-ghost] {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--o-ink-3);
+  text-decoration-color: var(--o-ink-3);
+  text-decoration-style: dashed;
+}
+.flyer .astro-body {
+  transform-origin: 50% 50%;
+}
+.flyer[data-flight="dove"][data-show] .wing-up {
+  animation: wing-up 280ms linear infinite;
+}
+.flyer[data-flight="dove"][data-show] .wing-down {
+  animation: wing-down 280ms linear infinite;
+}
+@keyframes wing-up {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes wing-down {
+  0%,
+  49.9% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* climbing: the climber on the text */
+.climber {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 54;
+  pointer-events: none;
+  color: var(--o-ink);
+  will-change: transform;
+}
+
+/* "coffee": a cup set down on the word, steaming while its note is open.
+   It comes in with a little settle and leaves lifted, on transitions, so a
+   quick hover out and back in just turns it round. */
+.cup {
+  position: fixed;
+  z-index: 49;
+  pointer-events: none;
+  color: var(--o-ink);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 160ms ease,
+    transform 200ms ease;
+}
+.cup[data-on] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms ease-out,
+    transform 420ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+@starting-style {
+  .cup[data-on] {
+    opacity: 0;
+    transform: translateY(-16px) rotate(-5deg);
+  }
+}
+.cup svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.cup .cup-fill {
+  fill: var(--o-bg);
+}
+/* Each wisp is a short dash that rises along its curve and fades. */
+.cup-steam path {
+  stroke-width: 3.6;
+  stroke-dasharray: 0.55 1.45;
+  stroke-dashoffset: 0.55;
+  opacity: 0;
+  animation: cup-steam 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: calc(var(--i) * -0.8s);
+}
+@keyframes cup-steam {
+  0% {
+    stroke-dashoffset: 0.55;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+/* "fashion": the wallet and the money that falls out of it. Every piece is
+   placed and moved by its animation (see Wallet.tsx). */
+.wl {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 54;
+  pointer-events: none;
+  color: var(--o-ink);
+}
+.wl-body,
+.wl-money {
+  position: fixed;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform;
+}
+.wl svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.wl .wl-paper {
+  fill: var(--o-bg);
+}
+.wl .wl-stitch {
+  stroke: var(--o-bg);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3.5;
+}
+.wl .wl-edge {
+  stroke: var(--o-bg);
+}
+.wl .wl-snap {
+  fill: var(--o-bg);
+  stroke: none;
+}
+
+/* "cooking": the pan that catches fire and the knife that drops in. Every
+   piece is placed and moved by its animation (see PanFire.tsx); the flames
+   flicker on their own, here. */
+.pf {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 54;
+  pointer-events: none;
+  color: var(--o-ink);
+}
+.pf-pan,
+.pf-knife,
+.pf-thunk {
+  position: fixed;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform;
+}
+.pf-pan {
+  transform-origin: 66% 96%;
+}
+.pf-knife {
+  transform-origin: 20% 100%;
+}
+.pf svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pf .pf-bg {
+  fill: var(--o-bg);
+}
+.pf .pf-shine {
+  stroke: var(--o-bg);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+.pf-fire {
+  transform-box: view-box;
+  transform-origin: 132px 40px;
+}
+.pf-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: pf-flick 420ms ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -150ms);
+}
+@keyframes pf-flick {
+  0% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  33% {
+    transform: scale(0.93, 1.09) skewX(5deg);
+  }
+  66% {
+    transform: scale(1.05, 0.93) skewX(-4deg);
+  }
+  100% {
+    transform: scale(0.97, 1.05) skewX(2deg);
+  }
+}
+
+/* "nerd hobbies": the d20, the bolt and the smoke (D20.tsx). Every piece is
+   placed and moved by its animation; these set the colours and the start. */
+.dz {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 54;
+  pointer-events: none;
+  color: var(--o-ink);
+}
+.dz-die,
+.dz-smoke,
+.dz-bolt {
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+.dz-die,
+.dz-hop {
+  will-change: transform;
+}
+.dz-hop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.dz-spin,
+.dz-glint {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dz-bolt {
+  width: 100vw;
+  height: 100vh;
+}
+.dz-flash {
+  position: fixed;
+  inset: 0;
+  background: var(--o-ink);
+}
+.dz-glint,
+.dz-zap,
+.dz-bolt,
+.dz-flash,
+.dz-puff,
+.dz-burst {
+  opacity: 0;
+}
+.dz .dz-bg {
+  fill: var(--o-bg);
+}
+.dz .dz-core {
+  stroke: var(--o-bg);
+}
+.dz-face,
+.dz-puff,
+.dz-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.dz-num,
+.dz-side {
+  font-family: var(--font-martian-mono), ui-monospace, monospace;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.dz-num {
+  fill: var(--o-bg);
+  font-size: 17px;
+  letter-spacing: -0.04em;
+}
+.dz-side {
+  fill: currentColor;
+  font-size: 8px;
+}
+
+/* 2019: the cane and the top hat, in a note card (ink ground, so the hat's
+   inside is the card's colour and its lines and band the page's). */
+.grad {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+}
+.grad .grad-fill {
+  fill: var(--o-ink);
+}
+.grad-cane,
+.grad-crown,
+.grad-bonk {
+  transform-box: view-box;
+}
+.grad-cane {
+  transform-origin: 236px 0;
+  transform: rotate(8deg);
+  animation: grad-cane 2s infinite;
+}
+.grad-crown {
+  transform-origin: 88px 110px;
+  animation: grad-crown 2s infinite;
+}
+.grad-bonk {
+  transform-origin: 56px 50px;
+  opacity: 0;
+  animation: grad-bonk 2s infinite;
+}
+@keyframes grad-cane {
+  0% {
+    transform: rotate(8deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  28% {
+    transform: rotate(12deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  42% {
+    transform: rotate(-10deg);
+    animation-timing-function: linear;
+  }
+  47% {
+    transform: rotate(-19deg);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  60% {
+    transform: rotate(-4deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  80%,
+  100% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes grad-crown {
+  0%,
+  42% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.7);
+  }
+  57% {
+    transform: scaleY(1.07);
+  }
+  66% {
+    transform: scaleY(0.97);
+  }
+  74%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes grad-bonk {
+  0%,
+  45% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  49%,
+  56% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  64%,
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grad-cane,
+  .grad-crown,
+  .grad-bonk {
+    animation: none;
+  }
+  .grad-cane {
+    transform: rotate(-10deg);
+  }
+  .cup-steam path {
+    animation: none;
+    stroke-dasharray: none;
+    opacity: 0.45;
+  }
+  .cup,
+  .cup[data-on] {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toy-src .ts-word,
+  .toy-src .ts-code {
+    transform: none !important;
+    filter: none !important;
+  }
+  .toy-src[data-flip] .ts-caret {
+    animation: none;
+  }
+  .astro-think {
+    scale: 1;
+  }
+  .astro[data-think] .astro-glyph {
+    animation-name: astro-thought-still;
+  }
+}
+
+/* ===========================================================================
+   EXPERIENCE
+   =========================================================================== */
+.xp-page {
+  padding: 40px 24px 72px;
+}
+@media (min-width: 1024px) {
+  .xp-page {
+    padding: 48px 32px 96px;
+  }
+}
+.xp-page .title {
+  margin-top: 18px;
+}
+.xp {
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--o-rule);
+}
+.xp-row {
+  border-top: 1px solid var(--o-rule);
+}
+.xp-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "years plus"
+    "company plus"
+    "role plus";
+  align-items: baseline;
+  gap: 4px 16px;
+  width: 100%;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (min-width: 768px) {
+  .xp-head {
+    grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 14rem) 24px;
+    grid-template-areas: "years company role plus";
+    gap: 24px;
+    padding: 20px 0;
+  }
+}
+.xp-head:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.xp-years {
+  grid-area: years;
+  font-size: 12px;
+  font-weight: 300;
+}
+.xp-company {
+  grid-area: company;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.9rem, 4.2vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: transform 260ms var(--ease-out-strong);
+}
+.xp-role {
+  grid-area: role;
+  font-size: 12px;
+}
+.xp-plus {
+  grid-area: plus;
+  position: relative;
+  align-self: center;
+  width: 14px;
+  height: 14px;
+}
+.xp-plus::before,
+.xp-plus::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.4px;
+  margin-top: -0.7px;
+  background: currentColor;
+  transition: transform 260ms var(--ease-out-strong);
+}
+.xp-plus::after {
+  transform: rotate(90deg);
+}
+.xp-head[aria-expanded="true"] .xp-plus::after {
+  transform: rotate(0deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .xp-head:hover .xp-company {
+    transform: translateX(6px);
+  }
+}
+.xp-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 320ms var(--ease-drawer),
+    opacity 220ms ease;
+}
+.xp-panel[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.xp-panel-in {
+  overflow: hidden;
+  display: grid;
+  gap: 12px;
+  max-width: 68ch;
+}
+@media (min-width: 768px) {
+  .xp-panel-in {
+    margin-left: calc(9.5rem + 24px);
+  }
+}
+.xp-panel[data-open] .xp-panel-in {
+  padding-bottom: 26px;
+}
+.xp-meta {
+  font-size: 11px;
+  font-weight: 300;
+}
+.xp-body {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.75;
+}
+.xp-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ===========================================================================
+   CONTACT
+   =========================================================================== */
+.ct {
+  padding: 48px 24px 72px;
+}
+@media (min-width: 1024px) {
+  .ct {
+    padding: 72px 32px 96px;
+  }
+}
+.ct-email {
+  display: inline-block;
+  margin-top: 18px;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(2.2rem, 7.4vw, 7.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 0.03em;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-thickness 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ct-email:hover {
+    text-decoration-thickness: 0.06em;
+  }
+}
+.ct-email:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+/* The hand that waves from the end of the email (WavingHand.tsx). The span is
+   an empty inline box after the last character, so the hand follows the end
+   of the address even when it wraps; the svg hops out from there. */
+.ct-hi {
+  position: relative;
+}
+.ct-hi svg {
+  position: absolute;
+  left: 0.08em;
+  bottom: 0.04em;
+  width: 0.92em;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 10% 95%;
+  transform: translate(-0.22em, 0.18em) scale(0.45) rotate(-34deg);
+  transition:
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 120ms ease-out;
+}
+.ct-hi .hi-ink {
+  fill: var(--o-ink);
+  stroke: var(--o-ink);
+}
+.ct-hi .hi-fill {
+  fill: var(--o-bg);
+  stroke: var(--o-bg);
+}
+.ct-hi .hi-line {
+  stroke: var(--o-ink);
+}
+.ct-hi .hi-rib {
+  stroke: var(--o-bg);
+}
+.ct-hi-hand {
+  transform-box: view-box;
+  transform-origin: 53px 104px;
+}
+.ct-hi-marks {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ct-email:hover .ct-hi svg {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 460ms cubic-bezier(0.34, 1.7, 0.5, 1),
+      opacity 140ms ease-out;
+  }
+  .ct-email:hover .ct-hi-hand {
+    animation: ct-wave 1.8s ease-in-out 240ms infinite;
+  }
+  .ct-email:hover .ct-hi-marks {
+    animation: ct-marks 1.8s ease-out 240ms infinite;
+  }
+}
+.ct-email:focus-visible .ct-hi svg {
+  opacity: 1;
+  transform: none;
+}
+@keyframes ct-wave {
+  0%,
+  62%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: rotate(16deg);
+  }
+  20% {
+    transform: rotate(-9deg);
+  }
+  40% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(11deg);
+  }
+}
+@keyframes ct-marks {
+  0%,
+  62%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  52% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-hi svg,
+  .ct-email:hover .ct-hi svg {
+    transform: none;
+    transition: opacity 160ms ease;
+  }
+  .ct-email:hover .ct-hi-hand,
+  .ct-email:hover .ct-hi-marks {
+    animation: none;
+  }
+}
+.ct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.ct-grid {
+  display: grid;
+  gap: 32px;
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 1px solid var(--o-rule);
+}
+@media (min-width: 900px) {
+  .ct-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ct-grid dd {
+  margin-top: 12px;
+}
+.ct-big {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.ct-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disc-out,
+  .spin {
+    animation: none;
+  }
+  .disc,
+  .sleeve,
+  .xp-panel,
+  .xp-company,
+  .xp-plus::before,
+  .xp-plus::after {
+    transition: none;
+  }
+}
 
 /* ---------------------------------------------------------------------------
    SMOOTH SCROLL (Lenis)
-   Lenis stamps these classes on <html> itself. `lenis-stopped` is how the gate
-   and the menu freeze the page; `scroll-behavior: auto` is required, since a
-   native smooth scroll and a JS-driven one fight each other for the scroll
-   position and the result stutters.
    --------------------------------------------------------------------------- */
 html.lenis,
 html.lenis body {
   height: auto;
 }
-/* Targets `.lenis` rather than `.lenis-smooth`: Lenis only adds the latter in
-   some configurations, and a native smooth scroll left switched on underneath
-   fights the JS-driven one for the scroll position. */
 html.lenis {
   scroll-behavior: auto !important;
 }
@@ -221,9 +2577,4 @@ html.lenis {
 }
 .lenis.lenis-stopped {
   overflow: hidden;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* No `scroll-behavior: smooth` here — Lenis owns scrolling now, and when it
-     is switched off (reduced motion) native smoothing is unwanted anyway. */
 }

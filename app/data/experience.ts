@@ -5,11 +5,12 @@ export type Job = {
   /** Short label for the timeline rail — the long form lives in `period`. */
   years: string;
   period: string;
-  length: string;
+  /** How long it lasted; the current job gives the month it began, and is counted up to now. */
+  length: string | { since: string };
   location?: string;
   /** Every line here is Pedro's own copy, taken from his CV verbatim. */
   body: string[];
-  /** Only technologies actually named in the copy above. Nothing inferred. */
+  /** Only what Pedro has named: tools in the copy above, or ones he listed himself. Nothing inferred. */
   stack: string[];
 };
 
@@ -19,17 +20,27 @@ export type Job = {
  */
 export const EXPERIENCE: Job[] = [
   {
+    slug: "primer",
+    role: "Front-end Developer",
+    company: "Primer",
+    years: "2026 — Now",
+    period: "Oct 2026 — Present",
+    length: { since: "2026-10" },
+    body: ["Working mainly on Primer's internal app."],
+    stack: ["CI/CD", "Agentic development", "AI tools"],
+  },
+  {
     slug: "blip",
     role: "Front-end Developer",
     company: "Blip.pt",
-    years: "2025 — Now",
-    period: "Nov 2025 — Present",
-    length: "10 months",
+    years: "2025 — 2026",
+    period: "Nov 2025 — Oct 2026",
+    length: "1 year",
     location: "Porto, Portugal · Hybrid",
     body: [
-      "Building and maintaining a high-traffic prediction markets platform using React, Tailwind CSS, React Router, and React Query, focused on performance at scale to support thousands of concurrent users.",
-      "Implementing polling-based real-time data updates and covering the codebase with unit, regression, visual, and end-to-end tests using Jest, Playwright, and Storybook.",
-      "Contributing to a companion configuration app built on the same React stack.",
+      "Built and maintained a high-traffic prediction markets platform using React, Tailwind CSS, React Router, and React Query, focused on performance at scale to support thousands of concurrent users.",
+      "Implemented polling-based real-time data updates and covered the codebase with unit, regression, visual, and end-to-end tests using Jest, Playwright, and Storybook.",
+      "Contributed to a companion configuration app built on the same React stack.",
     ],
     stack: [
       "React",
@@ -40,6 +51,8 @@ export const EXPERIENCE: Job[] = [
       "Jest",
       "Playwright",
       "Storybook",
+      "Agentic development",
+      "AI tools",
     ],
   },
   {
@@ -63,6 +76,8 @@ export const EXPERIENCE: Job[] = [
       "Karma",
       "HTML5",
       "CSS",
+      "Terraform",
+      "Agentic development",
     ],
   },
   {
@@ -134,7 +149,3 @@ export const EXPERIENCE: Job[] = [
     stack: ["HTML5", "Ruby"],
   },
 ];
-
-export function getJob(slug: string) {
-  return EXPERIENCE.find((j) => j.slug === slug);
-}

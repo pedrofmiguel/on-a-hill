@@ -41,13 +41,13 @@ export const PROJECTS: Project[] = [
     role: "Design + Code",
     year: "2026",
     summary:
-      "This site. Paper, ink, one typeface — and a short trip to orbit on the way in.",
+      "A website that looks like the person it belongs to: clothes, records and a bit of chaos, with something to play with everywhere.",
     body: [
-      "Built with Next.js, and mostly left alone. Everything is monospace on paper: one typeface, hairlines instead of boxes, and no colour anywhere except the block each project gets to itself.",
-      "The exception is the way in. The entrance is a line drawing — the top of a wireframe globe too big for the frame, two satellites crossing on dashed tracks, the odd meteor, and a drawing of me floating above it all in a spacesuit. Press Enter and nothing fades: the satellites climb away, I drift off, and the globe lifts off the page one line at a time.",
-      "None of it is WebGL. It is SVG and Motion; the globe turns because its twelve meridians are recomputed every frame, since no 2D transform can rotate a sphere. The only thing the intro waits for is the font.",
+      "The front page is a clothes rail, and the clothes on it are the menu. On a first visit the rail drops in on its ropes and the clothes fall onto their hangers; pick a garment and it turns into its page. Change the outfit and the whole site changes colour with it.",
+      "Music gets the projects: each one is a record in a cabinet, out of its sleeve and onto the turntable. A pair of headphones hangs on the rail, plugged into my Spotify.",
+      "The chaos is on the about page, where half the words do something. One turns into me in a spacesuit and floats off round the page, an email becomes a dove, a climber climbs the text and a wallet empties itself over the word fashion. All of it SVG, Motion and view transitions, no WebGL.",
     ],
-    tags: ["Next.js", "SVG", "Motion", "Tailwind", "Lenis"],
+    tags: ["Next.js", "View Transitions", "SVG", "Motion", "Tailwind"],
     url: "https://github.com/pedrofmiguel/on-a-hill",
     accent: "oklch(0.66 0.2 34)",
   },
@@ -100,29 +100,6 @@ export const PROJECTS: Project[] = [
     accent: "oklch(0.55 0.12 240)",
   },
   {
-    slug: "rocksteady-barbershop",
-    title: "Rocksteady Barbearia",
-    role: "Design + Code",
-    year: "2026",
-    summary:
-      "A barbershop on Av. Vasco da Gama, and the booking system it runs on. One deep green, one enormous word, and a chair you can actually reserve.",
-    body: [
-      "The shop needed bookings more than it needed a brochure, so the whole site is built around one path: pick your barber, pick your slot, done. Vitinho or Marcondes, chosen by face rather than from a dropdown — in a barbershop you are booking a person, not a service.",
-      "The homepage spends everything on one gesture. ROCKSTEADY set at the full width of the screen in white on #015136, with a dotted halftone drifting underneath the type, and a single button below it. There is no scrolling tour of the premises and no stock photography of scissors.",
-      "WordPress underneath, with PHP and hand-written CSS over the top rather than a page builder — the shop can change its own hours and prices without calling me, which is the only reason to be on WordPress at all.",
-    ],
-    tags: ["WordPress", "PHP", "HTML", "CSS", "Booking System"],
-    url: "https://www.rocksteady-barbearia.com/",
-    image: {
-      src: "/projects/rocksteady-barbearia.png",
-      alt: "The Rocksteady Barbearia homepage: ROCKSTEADY set across the full width of the screen in white on deep green, a dotted halftone drifting behind the type, and a single Marcações button below it.",
-      width: 3200,
-      height: 2000,
-    },
-    /* Sampled from the live stylesheet, not matched by eye: #015136. */
-    accent: "oklch(0.385 0.083 162)",
-  },
-  {
     slug: "bravio",
     title: "bravio",
     role: "Design + Code",
@@ -144,6 +121,23 @@ export const PROJECTS: Project[] = [
     },
     /* Sampled from the live stylesheet, not matched by eye: #341114. */
     accent: "oklch(0.235 0.057 17)",
+  },
+  {
+    slug: "ja-fui",
+    title: "Já Fui",
+    role: "Design + Code",
+    year: "2026",
+    summary:
+      "A shop for handmade bags, wallets and backpacks sewn from upcycled fabric. The first line says it: \"Já fui sofá, lençol e cortina. Agora sou tua.\"",
+    body: [
+      "Já Fui makes bags, wallets and backpacks out of fabric that had a life before: sofas, sheets, curtains. The name means \"I used to be\", and the home page finishes the sentence in the client's own drawings: I used to be a sofa, a sheet and a curtain. Now I'm yours.",
+      "Behind the shop is a backoffice the client runs themselves: products with their colours and photos, collections, coupons, shipping prices, the shops that resell the bags and the calendar of markets, with accounts for admins and editors. Orders wait for approval, and a piece can be swapped or taken off before one goes out.",
+      "Customers pay online, or collect by hand at a market they pick in the checkout. The site and every email, from the order to the parcel's tracking link, come in Portuguese or English. Built with Next.js, Supabase and Tailwind.",
+    ],
+    tags: ["Next.js", "Supabase", "Tailwind", "E-commerce", "i18n"],
+    url: "https://www.jafui.store/",
+    /* The shop's own olive, from its stylesheet: #6B7D37. */
+    accent: "oklch(0.559 0.098 122)",
   },
 ];
 
