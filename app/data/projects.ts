@@ -30,6 +30,11 @@ export type Project = {
    * touch, where there is no hover to trigger it.
    */
   accent: string;
+  /**
+   * Optional drawing for the record sleeve, in place of the pattern it would
+   * otherwise get from its place on the shelf.
+   */
+  cover?: "handbag";
 };
 
 export const PROJECTS: Project[] = [
@@ -138,6 +143,8 @@ export const PROJECTS: Project[] = [
     url: "https://www.jafui.store/",
     /* The shop's own olive, from its stylesheet: #6B7D37. */
     accent: "oklch(0.559 0.098 122)",
+    /* The shop sells bags, so its record comes in one. */
+    cover: "handbag",
   },
 ];
 

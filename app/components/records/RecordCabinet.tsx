@@ -158,7 +158,8 @@ export default function RecordCabinet({ projects }: { projects: Project[] }) {
 }
 
 /** A different mark on each sleeve, in the sleeve's own line. */
-function Motif({ n }: { n: number }) {
+function Motif({ n, cover }: { n: number; cover?: Project["cover"] }) {
+  if (cover === "handbag") return <Handbag />;
   const kind = (n - 1) % 6;
   return (
     <svg className="sl-motif" viewBox="0 0 100 100" aria-hidden fill="none" stroke="currentColor" strokeWidth="1">
@@ -191,7 +192,7 @@ function Motif({ n }: { n: number }) {
 function Sleeve({ project, n }: { project: Project; n: number }) {
   return (
     <span className="sleeve" style={{ background: project.accent }}>
-      <Motif n={n} />
+      <Motif n={n} cover={project.cover} />
       <span className="sl-top">
         <span>LP {String(n).padStart(2, "0")}</span>
         <span>{project.year}</span>
@@ -220,5 +221,44 @@ function Disc({ project, n, spinning = false }: { project: Project; n: number; s
       </svg>
       <span className="disc-sheen" />
     </span>
+  );
+}
+
+/**
+ * Já Fui's sleeve: a handbag, drawn bigger and a little stronger than the
+ * patterns on the other sleeves. The patch on the front is the shop's whole
+ * idea, fabric that had a life before.
+ */
+function Handbag() {
+  return (
+    <svg
+      className="sl-motif sl-art"
+      viewBox="0 0 100 100"
+      aria-hidden
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      {/* Handle */}
+      <path d="M46 36 C46 17 70 17 70 36" />
+      <path d="M50.5 36 C50.5 23 65.5 23 65.5 36" />
+      {/* Body */}
+      <path d="M33 37 L83 37 L87.6 68 Q88.2 72 84 72 L32 72 Q27.8 72 28.4 68 Z" />
+      {/* Flap, with its stitching */}
+      <path d="M33.6 37 L82.4 37 L84 49 Q58 60 32 49 Z" />
+      <path
+        d="M36 39.6 L80 39.6 L81.2 47.4 Q58 56.4 34.8 47.4 Z"
+        strokeWidth="0.6"
+        strokeDasharray="1.4 1.6"
+      />
+      {/* Turn-lock */}
+      <rect x="54.5" y="52.6" width="7" height="6" rx="1.2" />
+      <circle cx="58" cy="55.6" r="1.2" />
+      {/* A patch sewn on the front */}
+      <path d="M36.4 60.2 L47.6 59.2 L48.4 68.6 L37.2 69.4 Z" strokeWidth="0.6" strokeDasharray="1.2 1.4" />
+      <path d="M38.6 62.6 L45.8 61.9 M38.9 65 L46.1 64.4 M39.2 67.3 L46.4 66.8" strokeWidth="0.6" />
+    </svg>
   );
 }

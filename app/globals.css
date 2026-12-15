@@ -1180,6 +1180,10 @@ html[data-fresh] .wr .pair {
   height: 100%;
   opacity: 0.5;
 }
+/* A drawing that is the whole cover, rather than a pattern behind it. */
+.sl-art {
+  opacity: 0.85;
+}
 .sl-top {
   position: relative;
   display: flex;
