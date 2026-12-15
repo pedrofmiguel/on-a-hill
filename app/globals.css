@@ -2293,6 +2293,109 @@ html[data-fresh] .wr .pair {
   outline: 2px solid currentColor;
   outline-offset: 6px;
 }
+/* The hand that waves from the end of the email (WavingHand.tsx). The span is
+   an empty inline box after the last character, so the hand follows the end
+   of the address even when it wraps; the svg hops out from there. */
+.ct-hi {
+  position: relative;
+}
+.ct-hi svg {
+  position: absolute;
+  left: 0.08em;
+  bottom: 0.04em;
+  width: 0.92em;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 10% 95%;
+  transform: translate(-0.22em, 0.18em) scale(0.45) rotate(-34deg);
+  transition:
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 120ms ease-out;
+}
+.ct-hi .hi-ink {
+  fill: var(--o-ink);
+  stroke: var(--o-ink);
+}
+.ct-hi .hi-fill {
+  fill: var(--o-bg);
+  stroke: var(--o-bg);
+}
+.ct-hi .hi-line {
+  stroke: var(--o-ink);
+}
+.ct-hi .hi-rib {
+  stroke: var(--o-bg);
+}
+.ct-hi-hand {
+  transform-box: view-box;
+  transform-origin: 53px 104px;
+}
+.ct-hi-marks {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ct-email:hover .ct-hi svg {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 460ms cubic-bezier(0.34, 1.7, 0.5, 1),
+      opacity 140ms ease-out;
+  }
+  .ct-email:hover .ct-hi-hand {
+    animation: ct-wave 1.8s ease-in-out 240ms infinite;
+  }
+  .ct-email:hover .ct-hi-marks {
+    animation: ct-marks 1.8s ease-out 240ms infinite;
+  }
+}
+.ct-email:focus-visible .ct-hi svg {
+  opacity: 1;
+  transform: none;
+}
+@keyframes ct-wave {
+  0%,
+  62%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: rotate(16deg);
+  }
+  20% {
+    transform: rotate(-9deg);
+  }
+  40% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(11deg);
+  }
+}
+@keyframes ct-marks {
+  0%,
+  62%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  52% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-hi svg,
+  .ct-email:hover .ct-hi svg {
+    transform: none;
+    transition: opacity 160ms ease;
+  }
+  .ct-email:hover .ct-hi-hand,
+  .ct-email:hover .ct-hi-marks {
+    animation: none;
+  }
+}
 .ct-actions {
   display: flex;
   flex-wrap: wrap;

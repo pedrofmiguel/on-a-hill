@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PiecePage from "../components/wardrobe/PiecePage";
 import CopyEmail from "../components/contact/CopyEmail";
+import WavingHand from "../components/contact/WavingHand";
 import { CONTACT_EMAIL, SOCIALS } from "../site";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function ContactPage() {
         <p className="label rise">Say hello</p>
         <a href={`mailto:${CONTACT_EMAIL}`} className="ct-email rise" style={{ ["--d" as string]: 1 }}>
           {CONTACT_EMAIL}
+          <WavingHand />
         </a>
         <div className="ct-actions rise" style={{ ["--d" as string]: 2 }}>
           <a href={`mailto:${CONTACT_EMAIL}`} className="pill">
