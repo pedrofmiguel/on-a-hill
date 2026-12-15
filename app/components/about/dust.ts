@@ -12,7 +12,6 @@ export type Pt = { x: number; y: number };
 export const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 export const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 export const easeInOutSine = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
-export const easeInSine = (t: number) => 1 - Math.cos((t * Math.PI) / 2);
 
 /** How many grains: fewer on small screens. */
 export const grainCount = () => (window.innerWidth < 700 ? 800 : 1500);

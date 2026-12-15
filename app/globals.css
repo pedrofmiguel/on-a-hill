@@ -61,7 +61,7 @@ html[data-outfit="amethyst-gold"] {
   --bg-raw: #240b36;
   --ink-raw: #f2dc5d;
   --tint-raw: #a4031f;
-  /* trial, from Coolors: a gold shirt, sandy tee, ruby trousers, almond knit */
+  /* From Coolors: a gold shirt, sandy tee, ruby trousers, almond knit */
   --p0-fill: #f2dc5d;
   --p0-line: #240b36;
   --p1-fill: #f2a359;
@@ -75,7 +75,7 @@ html[data-outfit="pink-jet"] {
   --bg-raw: #f9b9f2;
   --ink-raw: #2b3d41;
   --tint-raw: #bca0bc;
-  /* trial, from Coolors: a jet shirt, lilac tee, slate trousers, steel knit */
+  /* From Coolors: a jet shirt, lilac tee, slate trousers, steel knit */
   --p0-fill: #2b3d41;
   --p0-line: #f9b9f2;
   --p1-fill: #bca0bc;
@@ -89,7 +89,7 @@ html[data-outfit="blush-cherry"] {
   --bg-raw: #f6e8ea;
   --ink-raw: #5a0001;
   --tint-raw: #f45b69;
-  /* trial, from Coolors: a cinnabar shirt, bubblegum tee, coffee trousers, cherry knit */
+  /* From Coolors: a cinnabar shirt, bubblegum tee, coffee trousers, cherry knit */
   --p0-fill: #f13030;
   --p0-line: #22181c;
   --p1-fill: #f45b69;
@@ -103,7 +103,7 @@ html[data-outfit="petal-blackberry"] {
   --bg-raw: #e8d6cb;
   --ink-raw: #5d2e46;
   --tint-raw: #d0ada7;
-  /* trial, from Coolors: a rose shirt, blackberry tee, terracotta trousers, amethyst knit */
+  /* From Coolors: a rose shirt, blackberry tee, terracotta trousers, amethyst knit */
   --p0-fill: #d0ada7;
   --p0-line: #5d2e46;
   --p1-fill: #5d2e46;
@@ -221,20 +221,11 @@ a {
 .tnum {
   font-variant-numeric: tabular-nums;
 }
-.mono {
-  letter-spacing: -0.02em;
-}
 .display {
   font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.08;
   text-transform: uppercase;
-}
-.display-soft {
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.3;
-  text-wrap: pretty;
 }
 .label {
   font-family: var(--font-mono), ui-monospace, "SFMono-Regular", monospace;
@@ -339,11 +330,6 @@ a {
 a.sticker:active,
 button.sticker:active {
   transform: scale(0.97);
-}
-.sticker-solid {
-  background: var(--o-ink);
-  color: var(--o-bg);
-  border-color: var(--o-ink);
 }
 .sticker-lg {
   min-height: 44px;
@@ -920,13 +906,11 @@ button.sticker:active {
 .shoes .sh-tint {
   fill: var(--o-tint);
 }
-.shoes .sh-ink,
-.shoes .sh-loafer {
+.shoes .sh-ink {
   fill: var(--o-ink);
 }
 /* Lines drawn on the dark parts are drawn in the page colour. */
-.shoes .sh-on-ink,
-.shoes .sh-stitch {
+.shoes .sh-on-ink {
   color: var(--o-bg);
 }
 /* The near shoe's halo; the far shoe has nothing behind it to cut. */
@@ -1457,10 +1441,6 @@ html[data-fresh] .wr .pair {
   .about-link:hover {
     text-decoration-thickness: 0.1em;
   }
-}
-.about-coda {
-  margin-top: 56px;
-  font-size: 13px;
 }
 .note-card {
   position: fixed;

@@ -22,7 +22,7 @@ export const OUTFITS: { id: OutfitId; name: string; bg: string; ink: string }[] 
   { id: "indigo", name: "Indigo", bg: "#F6F5F1", ink: "#1E3FCC" },
   { id: "brown-sky", name: "Brown & sky", bg: "#DCE7F0", ink: "#4A2D1F" },
   { id: "espresso-tan", name: "Espresso & tan", bg: "#2A1D16", ink: "#D9B58B" },
-  // Trials, from Coolors palettes.
+  // From Coolors palettes.
   { id: "amethyst-gold", name: "Amethyst & gold", bg: "#240B36", ink: "#F2DC5D" },
   { id: "pink-jet", name: "Pink & jet", bg: "#F9B9F2", ink: "#2B3D41" },
   { id: "blush-cherry", name: "Blush & cherry", bg: "#F6E8EA", ink: "#5A0001" },

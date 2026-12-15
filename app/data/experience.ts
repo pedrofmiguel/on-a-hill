@@ -149,7 +149,3 @@ export const EXPERIENCE: Job[] = [
     stack: ["HTML5", "Ruby"],
   },
 ];
-
-export function getJob(slug: string) {
-  return EXPERIENCE.find((j) => j.slug === slug);
-}

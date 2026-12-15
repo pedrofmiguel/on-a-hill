@@ -5,8 +5,8 @@ import { motion } from "motion/react";
 /**
  * Pedro, floating.
  *
- * His own vector of the character, used as-is — the same arrangement as
- * `HeroPortrait`, and for the same reasons. Two adjustments to the source file:
+ * His own vector of the character, used as-is. Two adjustments to the source
+ * file:
  *
  *  - The viewBox is cropped to the artwork. The original is 1254x1254 with the
  *    ink occupying only 813x1016 of it, so used raw it would carry a third of
