@@ -235,7 +235,7 @@ export default function Wardrobe() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="phones"
-                aria-label="My soundtrack: open my Spotify profile (opens in a new tab)"
+                aria-label="Playlists: open my Spotify profile (opens in a new tab)"
                 onPointerEnter={(e) => rail.current?.phonesIn(e.pointerType)}
               >
                 <svg
@@ -276,7 +276,7 @@ export default function Wardrobe() {
             <li>
               <a href={SPOTIFY_URL} target="_blank" rel="noopener noreferrer" className="lg">
                 <span className="lg-n" aria-hidden />
-                <span className="lg-label">my soundtrack</span>
+                <span className="lg-label">playlists</span>
                 <span className="lg-piece">Headphones</span>
                 <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden>
                   <path d="M1 9 L12 1 M5 1 L12 1 L12 8" fill="none" stroke="currentColor" strokeWidth="1.2" />

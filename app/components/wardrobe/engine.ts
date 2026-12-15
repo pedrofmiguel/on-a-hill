@@ -17,6 +17,12 @@ export const PHONES_X = 1032;
 const P_HALF = 36;
 const P_LEN = 96;
 const P_STIFF = 42;
+/**
+ * When the headphones start their drop on the entrance: after the clothes
+ * have landed and the shoes have dropped onto the floor (globals.css,
+ * `.shoes[data-drop]`), so they are the last thing in.
+ */
+const P_DROP = 2.95;
 /** Half the garment's width, for brushing. */
 const HALF = [94, 96, 58, 92];
 /** Hook to hem, for brushing and for how far a piece lifts off. */
@@ -78,8 +84,9 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
   let pm: { x: number; y: number; t: number } | null = null;
   const R: Rack = { x: 0, vx: 0, ax: 0, y: 132, vy: 0, t0: 0.25, caught: true };
   let G: Garment[] = [];
-  // The headphones: one angle, one speed, and whether a brush is over them.
-  const P = { th: 0, om: 0, inB: false };
+  // The headphones: their swing, their drop onto the bar (y is how far above
+  // it they are, falling at vy), and whether a brush is over them.
+  const P = { th: 0, om: 0, inB: false, falling: false, y: 0, vy: 0, ft: 0 };
 
   function layout() {
     const W = els.wrap.clientWidth || 1280;
@@ -117,8 +124,9 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
       R.caught = false;
     }
     G = [];
-    P.th = 0;
-    P.om = 0;
+    // Skipped, they are simply on the bar. Otherwise they wait out of sight
+    // above the stage and drop last of all.
+    Object.assign(P, { th: 0, om: 0, falling: !skip, y: -(rest + 300), vy: 0, ft: P_DROP });
     let lastFall = 0;
     for (let i = 0; i < N; i++) {
       const dir = i % 2 ? 1 : -1;
@@ -134,7 +142,7 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
       });
     }
     introDone = skip;
-    introEnd = lastFall + 1.0;
+    introEnd = Math.max(lastFall + 1.0, P_DROP + 1.0);
     hooks.onIntro(!skip);
     draw();
   }
@@ -192,8 +200,20 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
       g.tv += ta * h; g.tt += g.tv * h;
     }
 
-    // The headphones ride the bar from the start (they come down with it)
-    // and are dragged by it like everything else on it.
+    // The headphones: dropped onto the bar last, then dragged by it like
+    // everything else on it. Landing, they bounce once, swing, and the bar dips.
+    if (P.falling && t >= P.ft) {
+      P.vy += 4200 * h; P.y += P.vy * h;
+      if (P.y >= 0) {
+        const v = P.vy;
+        P.falling = false; P.y = 0; P.vy = -v * 0.12;
+        P.om += (Math.random() < 0.5 ? -1 : 1) * (0.9 + v * 0.0004);
+        R.vy += 60;
+      }
+    } else if (!P.falling) {
+      const ay = -700 * P.y - 18 * P.vy;
+      P.vy += ay * h; P.y += P.vy * h;
+    }
     const pa = -P_STIFF * Math.sin(P.th) - 1.5 * P.om + R.ax * 0.0045;
     P.om += pa * h; P.th += P.om * h;
   }
@@ -232,13 +252,14 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
     }
     if (els.phones) {
       // The link's box is 120 x 260 with the pivot at (60, 20).
-      els.phones.style.transform = `translate(${(PHONES_X + R.x - 60).toFixed(2)}px,${(R.y - 20).toFixed(2)}px) rotate(${P.th.toFixed(4)}rad)`;
+      els.phones.style.visibility = P.falling && time < P.ft ? "hidden" : "visible";
+      els.phones.style.transform = `translate(${(PHONES_X + R.x - 60).toFixed(2)}px,${(R.y + P.y - 20).toFixed(2)}px) rotate(${P.th.toFixed(4)}rad)`;
     }
   }
 
   function settled() {
     if (!introDone || pending != null || Math.abs(R.vx) + Math.abs(R.vy) > 0.05) return false;
-    if (Math.abs(P.om) + Math.abs(P.th) > 0.004) return false;
+    if (P.falling || Math.abs(P.om) + Math.abs(P.th) + Math.abs(P.vy) + Math.abs(P.y) > 0.004) return false;
     return G.every(
       (g) =>
         g.cs === "spring" &&
@@ -325,7 +346,7 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
           g.inB = inB;
         }
         const inP =
-          Math.abs(x - (PHONES_X + R.x)) < P_HALF && y > R.y - 12 && y < R.y + P_LEN;
+          !P.falling && Math.abs(x - (PHONES_X + R.x)) < P_HALF && y > R.y - 12 && y < R.y + P_LEN;
         if (inP && !P.inB) {
           P.om += Math.max(-2.4, Math.min(2.4, -vx * 0.0016));
           hit = true;
@@ -342,7 +363,7 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
     },
     /** A mouse arriving on the headphones sets them rocking. */
     phonesIn(pointerType: string) {
-      if (reduced || pointerType !== "mouse") return;
+      if (reduced || pointerType !== "mouse" || P.falling) return;
       P.om += P.th > 0 ? -0.9 : 0.9;
       wake();
     },
