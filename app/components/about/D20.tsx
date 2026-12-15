@@ -35,7 +35,7 @@ const rnd = (i: number, k: number) => {
 };
 
 /**
- * "nerd hobbies": a d20 is thrown in from the side of the screen, bounces
+ * "rolling dice": a d20 is thrown in from the side of the screen, bounces
  * along the line and rolls to a stop on 20. A beat later lightning strikes it
  * and blasts it off the screen, leaving a puff of smoke. Under three seconds,
  * once per hover.

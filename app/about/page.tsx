@@ -7,7 +7,7 @@ import { ABOUT } from "../data/about";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Pedro Ferreira, a front-end developer in Porto since 2019, now at Primer. Websites, web apps and mobile apps, designed, coded and planned end to end.",
+    "Pedro Ferreira, a front-end developer in Porto since 2019, now at Primer. Websites and web apps with an eye for the small details, plus climbing, cooking and black coffee.",
 };
 
 export default function AboutPage() {

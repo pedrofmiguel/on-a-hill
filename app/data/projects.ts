@@ -50,7 +50,7 @@ export const PROJECTS: Project[] = [
     body: [
       "The front page is a clothes rail, and the clothes on it are the menu. On a first visit the rail drops in on its ropes and the clothes fall onto their hangers; pick a garment and it turns into its page. Change the outfit and the whole site changes colour with it.",
       "Music gets the projects: each one is a record in a cabinet, out of its sleeve and onto the turntable. A pair of headphones hangs on the rail, plugged into my Spotify.",
-      "The chaos is on the about page, where half the words do something. One turns into me in a spacesuit and floats off round the page, an email becomes a dove, a climber climbs the text and a wallet empties itself over the word fashion. All of it SVG, Motion and view transitions, no WebGL.",
+      "The chaos is on the about page, where half the words do something. One turns into me in a spacesuit and floats off round the page, an email becomes a dove, a climber climbs the text and a wallet empties itself over the word wardrobe. All of it SVG, Motion and view transitions, no WebGL.",
     ],
     tags: ["Next.js", "View Transitions", "SVG", "Motion", "Tailwind"],
     url: "https://github.com/pedrofmiguel/on-a-hill",

@@ -59,7 +59,7 @@ const photo = (name: string, height: number, width = 640) => ({ src: `/about/${n
 
 export const ABOUT: AboutPiece[][] = [
   [
-    "Hey, thanks for stopping by. I’m Pedro, a front-end developer based in ",
+    "Olá! I’m Pedro, a front-end developer in ",
     {
       word: "Porto",
       note: {
@@ -68,9 +68,9 @@ export const ABOUT: AboutPiece[][] = [
         clip: "/about/porto-game.webp",
       },
     },
-    ". I’ve been building for the web since ",
+    ". I’ve been making things for the web since ",
     { word: "2019", note: { text: "Graduated from ESMAD in 2019.", scene: "graduation" } },
-    ", and right now I’m at ",
+    ", and these days you’ll find me at ",
     {
       word: "Primer",
       note: {
@@ -85,11 +85,7 @@ export const ABOUT: AboutPiece[][] = [
     ".",
   ],
   [
-    "I’ve moved around the industry and tried a lot of it: ",
-    { word: "websites", toy: "source" },
-    ", ",
-    { word: "web apps", toy: "app" },
-    ", mobile apps. I’ve worked with doctors, engineers, ",
+    "Some of my favourite work has been with ",
     {
       word: "artisans",
       note: {
@@ -109,20 +105,24 @@ export const ABOUT: AboutPiece[][] = [
         },
       },
     },
-    ", and every one of them had something to teach me.",
+    ". They taught me to be more mindful of the details and to love the things I make. Code is handmade too, if you think about it.",
   ],
   [
-    "I like to design, code and plan, and most of my good ideas turn up while I’m ",
+    "Whether it’s ",
+    { word: "websites", toy: "source" },
+    ", ",
+    { word: "web apps", toy: "app" },
+    " or the odd mobile app, the best moment for me is when someone notices a little detail and catches my train of thought. Funnily enough, most of those details arrive while I’m ",
     { word: "spacing out", toy: "astronaut" },
     " somewhere else.",
   ],
   [
-    "Away from the desk it’s ",
+    "Away from the desk I’m ",
     {
       word: "climbing",
       note: { text: "A photo of me bouldering, hanging off an overhang.", image: photo("climbing", 1138), act: "climber" },
     },
-    ", ",
+    " rocks and gym walls, ",
     {
       word: "cooking",
       note: {
@@ -131,16 +131,9 @@ export const ABOUT: AboutPiece[][] = [
         act: "pan",
       },
     },
-    ", time with friends, ",
-    {
-      word: "fashion",
-      note: {
-        text: "A photo of me in a navy, red and white sailing jacket, flipping through records.",
-        image: photo("fashion", 853),
-        act: "wallet",
-      },
-    },
-    ", good ",
+    " far too much food, or ",
+    { word: "rolling dice", note: { text: "Hoping for a natural 20.", act: "dice" } },
+    " in D&D and other RPGs. My ",
     {
       word: "coffee",
       note: {
@@ -150,15 +143,22 @@ export const ABOUT: AboutPiece[][] = [
         act: "cup",
       },
     },
-    " and my ",
-    { word: "nerd hobbies", note: { text: "Video games, mostly.", act: "dice" } },
-    ".",
+    " is black, nothing added, ever. My ",
+    {
+      word: "wardrobe",
+      note: {
+        text: "A photo of me in a navy, red and white sailing jacket, flipping through records.",
+        image: photo("fashion", 853),
+        act: "wallet",
+      },
+    },
+    " is the opposite: bold colours, new things to try, and one small detail that makes the outfit stand out.",
   ],
   [
-    "Want to work together? Send me an ",
+    "Send me an ",
     { word: "email", href: `mailto:${CONTACT_EMAIL}`, fly: "dove" },
     " or a ",
     { word: "DM", href: INSTAGRAM, fly: "plane" },
-    ", and we’ll talk your project through, end to end.",
+    " about a project, your day, or some niche topic you can’t stop thinking about. I’ll happily talk about almost anything.",
   ],
 ];

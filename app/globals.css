@@ -1917,7 +1917,7 @@ html[data-fresh] .wr .pair {
   }
 }
 
-/* "fashion": the wallet and the money that falls out of it. Every piece is
+/* "wardrobe": the wallet and the money that falls out of it. Every piece is
    placed and moved by its animation (see Wallet.tsx). */
 .wl {
   position: fixed;
@@ -2023,7 +2023,7 @@ html[data-fresh] .wr .pair {
   }
 }
 
-/* "nerd hobbies": the d20, the bolt and the smoke (D20.tsx). Every piece is
+/* "rolling dice": the d20, the bolt and the smoke (D20.tsx). Every piece is
    placed and moved by its animation; these set the colours and the start. */
 .dz {
   position: fixed;

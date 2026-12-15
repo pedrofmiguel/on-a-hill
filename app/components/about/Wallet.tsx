@@ -14,7 +14,7 @@ const rnd = (i: number, k: number) => {
 };
 
 /**
- * "fashion": what fashion does to a wallet. One appears over the word, turns
+ * "wardrobe": what a wardrobe does to a wallet. One appears over the word, turns
  * upside down, gets a shake, and the money falls out: bills flutter down
  * through the text, coins drop. About three seconds, once per hover.
  *
