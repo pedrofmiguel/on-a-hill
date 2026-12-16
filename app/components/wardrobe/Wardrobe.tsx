@@ -292,9 +292,7 @@ export default function Wardrobe() {
           <ShoeRow drop={intro} />
         </div>
         <div className="wr-foot-row">
-          <p>
-            Open for commissions in <ThisYear /> <span className="light">· building interfaces since 2019</span>
-          </p>
+          <p>Building interfaces since 2019</p>
           <div className="wr-foot-actions">
             {intro ? (
               <button type="button" className="pill" onClick={skip}>
