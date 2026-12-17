@@ -565,6 +565,11 @@ button.sticker:active {
   .wr-outfits > p {
     flex-basis: 100%;
   }
+  /* All seven buttons on one row down to a 320px screen: each one narrows a
+     little (never below 36px wide, and they keep their full 44px height). */
+  .wr-outfits .sw {
+    width: min(44px, calc((100vw - 62px) / 7));
+  }
 }
 .sw {
   display: grid;
@@ -1377,6 +1382,18 @@ html[data-fresh] .wr .pair {
 .about-hint {
   margin-bottom: calc(clamp(2rem, 5.2vw, 6.25rem) * 0.92);
 }
+/* Phones can't hover, so they only get told to tap. */
+.about-hint .on-touch {
+  display: none;
+}
+@media (hover: none) {
+  .about-hint .on-hover {
+    display: none;
+  }
+  .about-hint .on-touch {
+    display: inline;
+  }
+}
 .about-text {
   display: grid;
   gap: 0.5em;
@@ -1527,7 +1544,9 @@ html[data-fresh] .wr .pair {
   color: var(--o-ink);
 }
 .cookie-link {
-  padding: 0;
+  /* A taller hit area for thumbs, with the layout left where it was. */
+  padding: 6px 0;
+  margin: -6px 0;
   border: 0;
   background: none;
   color: inherit;
@@ -2640,6 +2659,13 @@ html[data-fresh] .wr .pair {
   text-decoration-thickness: 0.03em;
   text-underline-offset: 0.12em;
   transition: text-decoration-thickness 200ms ease;
+}
+/* On a narrow phone the address would break mid-word ("gmail.co / m"), so it
+   shrinks just enough to stay on one line instead. */
+@media (max-width: 480px) {
+  .ct-email {
+    font-size: min(2.2rem, calc((100vw - 48px) / 9.3));
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .ct-email:hover {

@@ -15,7 +15,8 @@ export default function AboutPage() {
     <PiecePage slug="about">
       <div className="about">
         <p className="label rise about-hint">
-          About · hover the slanted words, or tap them
+          About · <span className="on-hover">hover the slanted words, or tap them</span>
+          <span className="on-touch">tap the slanted words</span>
         </p>
         <AboutText paragraphs={ABOUT} />
       </div>
