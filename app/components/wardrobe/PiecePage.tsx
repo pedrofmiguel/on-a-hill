@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { ShoeRow } from "./Shoes";
 import { ThisYear } from "../site/now";
+import { CookieLink } from "../site/CookieConsent";
 import { PIECES, flipName, getPiece, type PieceSlug } from "./outfits";
 
 /**
@@ -44,10 +45,11 @@ export default function PiecePage({
             <ShoeRow />
           </div>
           <div className="pp-foot-row">
-            <p>
-              Pedro Ferreira <span className="light">
-                · Collection <ThisYear />
+            <p className="pp-foot-meta">
+              <span>
+                Pedro Ferreira <span className="light">· Collection <ThisYear /></span>
               </span>
+              <CookieLink />
             </p>
             <Link href={next.href} className="pp-next ul">
               Next on the rail: <span className="serif-i">{next.label.toLowerCase()}</span> →

@@ -863,6 +863,14 @@ button.sticker:active {
   padding: 12px 24px 16px;
   font-size: 12px;
 }
+/* Name and collection, then the Cookies link: beside them, or under them
+   on a phone, with no separator left hanging at the end of a line. */
+.pp-foot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
 .wr-foot-actions {
   display: flex;
   align-items: center;
@@ -1473,6 +1481,63 @@ html[data-fresh] .wr .pair {
   font-size: 13px;
   font-weight: 300;
   line-height: 1.6;
+}
+
+/* The cookie question (CookieConsent.tsx): a note card that stays put, bottom
+   left, until it's answered. Both answers are the same pill, side by side;
+   brought back from a footer, the current one is filled in. */
+.cookie-card {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 60;
+  width: min(340px, calc(100vw - 32px));
+  padding: 14px 16px 16px;
+  background: var(--o-ink);
+  color: var(--o-bg);
+  border-radius: 4px;
+  box-shadow: 0 12px 32px -14px color-mix(in oklab, var(--o-ink) 70%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cookie-card {
+    animation: cookie-in 420ms var(--ease-out-strong) 900ms both;
+  }
+  .cookie-card[data-again] {
+    animation-duration: 260ms;
+    animation-delay: 0ms;
+  }
+}
+@keyframes cookie-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-1.5deg);
+  }
+}
+.cookie-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.cookie-actions .pill {
+  flex: 1;
+  justify-content: center;
+}
+.cookie-actions .pill[aria-pressed="true"] {
+  background: var(--o-bg);
+  color: var(--o-ink);
+}
+.cookie-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+@media print {
+  .cookie-card {
+    display: none;
+  }
 }
 /* A website in a little browser window, for notes with a preview. */
 .note-browser {

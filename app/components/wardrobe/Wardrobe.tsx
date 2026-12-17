@@ -7,6 +7,7 @@ import { GarmentArt, Hanger, HangerFront, SwingTag, TAG } from "./Garments";
 import { ShoeRow } from "./Shoes";
 import { HeadphonesArt } from "./Headphones";
 import { ThisYear } from "../site/now";
+import { CookieLink } from "../site/CookieConsent";
 import { SPOTIFY_URL } from "../../site";
 import { OUTFITS, PIECES, DEFAULT_OUTFIT, flipName, type OutfitId } from "./outfits";
 import { readOutfit, subscribeOutfit, writeOutfit } from "./outfit-dom";
@@ -294,6 +295,7 @@ export default function Wardrobe() {
         <div className="wr-foot-row">
           <p>Building interfaces since 2019</p>
           <div className="wr-foot-actions">
+            <CookieLink />
             {intro ? (
               <button type="button" className="pill" onClick={skip}>
                 Skip intro

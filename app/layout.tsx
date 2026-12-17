@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { Martian_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
-import { ANALYTICS_ENABLED, GA_ID, SITE_URL } from "./site";
+import { SITE_URL } from "./site";
+import CookieConsent from "./components/site/CookieConsent";
 import { OUTFIT_PREPAINT } from "./components/wardrobe/outfit-dom";
 
 // Information is set in Martian Mono, held at 500 and under.
@@ -58,10 +58,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: PREPAINT }} />
         {children}
 
-        {/* Last in the body, and only on the live site, so the entrance never
+        {/* Last in the body: the cookie question, and Google Analytics once
+            it's answered yes, only on the live site, so the entrance never
             waits on an analytics request. GA4's enhanced measurement counts
             client-side navigations through the History API. */}
-        {ANALYTICS_ENABLED && <GoogleAnalytics gaId={GA_ID} />}
+        <CookieConsent />
       </body>
     </html>
   );
