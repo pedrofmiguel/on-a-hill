@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { AboutNote, AboutPiece } from "../../data/about";
 import AstronautWord from "./AstronautWord";
 import Climber from "./Climber";
@@ -32,15 +32,30 @@ const PREVIEW_W = 440;
 const HEAD_H = 64;
 /** The graduation drawing gets a wider card, with the drawing square across it. */
 const SCENE_W = 340;
-const SCENE_H = SCENE_W - 32;
 /** A tall photo is cropped to this share of the screen (as in the CSS). */
 const PHOTO_MAX = 0.6;
 /** The size a previewed site is laid out at before it is scaled down. */
 const SITE_W = 1280;
 const SITE_H = 800;
 /** The card's padding and the frame's border, so the site fills it exactly. */
-const FRAME_W = PREVIEW_W - 34;
-const SCALE = FRAME_W / SITE_W;
+const FRAME_INSET = 34;
+/** A card never comes closer than this to the sides of the screen. */
+const EDGE = 12;
+/** The least a photo, or a site preview, is shrunk to, to keep a tapped word in sight. */
+const MIN_PHOTO_H = 160;
+const MIN_VIEW_H = 80;
+/** Nor is a drawing's card narrowed past this. */
+const MIN_SCENE_W = 220;
+/** The note text: its line height, and about how wide a character is. */
+const LINE_H = 21;
+const CHAR_W = 7.8;
+/** What the height estimates below leave out (line heights, the head's rule), measured. */
+const SNUG = 16;
+
+function subscribeResize(onChange: () => void) {
+  window.addEventListener("resize", onChange);
+  return () => window.removeEventListener("resize", onChange);
+}
 
 /**
  * Whether more words follow `el` on its line (a full stop does not count), so
@@ -99,8 +114,18 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
   /** A note's clip, once it has loaded; and whether it is the one showing. */
   const [clipReady, setClipReady] = useState<string | null>(null);
   const [turn, setTurn] = useState(false);
+  /** A cap on the photo's (or the preview's) height, when a tapped card has to fit beside its word. */
+  const [fitMax, setFitMax] = useState<number | null>(null);
+  /** And a narrower card for a drawing, which can't be cropped. */
+  const [fitW, setFitW] = useState<number | null>(null);
+  /** Where a tapped card has to fit: the room below its word, or above it. */
+  const slot = useRef<{ top: number; bottom: number; below: boolean } | null>(null);
+  const card = useRef<HTMLDivElement>(null);
   const lastPointer = useRef("");
   const reduced = useReducedMotion();
+  // Cards are sized for a desktop and narrowed to fit a phone. Only read once
+  // a note opens, which never happens on the server.
+  const screenW = useSyncExternalStore(subscribeResize, () => window.innerWidth, () => SITE_W);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 520, damping: 40, mass: 0.5 });
@@ -152,31 +177,65 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
   const photoW = (note: AboutNote, img: NonNullable<AboutNote["image"]>) =>
     img.width > img.height ? WIDE_PHOTO_W : note.big ? BIG_PHOTO_W : PHOTO_W;
   const widthOf = (note: AboutNote) =>
-    note.preview ? PREVIEW_W : note.image ? photoW(note, note.image) : note.scene ? SCENE_W : NOTE_W;
+    Math.min(
+      note.preview ? PREVIEW_W : note.image ? photoW(note, note.image) : note.scene ? SCENE_W : NOTE_W,
+      screenW - EDGE * 2,
+    );
+  /** How far a previewed site is scaled down to fill its (maybe narrowed) card. */
+  const previewScale = (Math.min(PREVIEW_W, screenW - EDGE * 2) - FRAME_INSET) / SITE_W;
 
-  /** Roughly how tall the card will be, to keep it on screen. */
-  function heightOf(note: AboutNote) {
+  /** Roughly how tall the card will be at `width`, to keep it on screen. */
+  function heightOf(note: AboutNote, width = widthOf(note)) {
+    const text = LINE_H * Math.ceil(note.text.length / Math.floor((width - 32) / CHAR_W));
     if (note.image) {
-      const h = (photoW(note, note.image) * note.image.height) / note.image.width;
+      const h = ((width - 32) * note.image.height) / note.image.width;
       return HEAD_H + Math.min(h, window.innerHeight * PHOTO_MAX);
     }
-    if (note.preview) return HEAD_H + 22 + Math.round(SITE_H * SCALE) + 14 + 64;
-    if (note.scene) return HEAD_H + SCENE_H + 10 + 21 * Math.ceil(note.text.length / 40);
-    return HEAD_H + 21 * Math.ceil(note.text.length / 40);
+    if (note.preview) return HEAD_H + 22 + Math.round(SITE_H * previewScale) + 12 + text;
+    if (note.scene) return HEAD_H + width - 32 + 10 + text;
+    return HEAD_H + text;
   }
 
-  /** Below and right of (px, py); above `flipY` when there is no room below. */
-  function place(px: number, py: number, jump: boolean, note: AboutNote, flipY = py) {
+  /**
+   * Below and right of (px, py); above `flipY` when there is no room below.
+   * With `fit` (opened by a tap or the keyboard, so it stays put) a photo or a
+   * site preview that fits neither below nor above its word is shrunk to fit
+   * the bigger side, so the card doesn't sit on the word and whatever it is
+   * doing.
+   */
+  function place(px: number, py: number, jump: boolean, note: AboutNote, flipY = py, fit = false) {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const width = widthOf(note);
-    const height = heightOf(note);
+    let width = widthOf(note);
+    let height = heightOf(note);
+    let cap: number | null = null;
+    let narrow: number | null = null;
+    // Tapped: below the word if it fits there, else above, else the bigger side.
+    const under = { top: py + 22, bottom: h - EDGE, below: true };
+    const over = { top: EDGE, bottom: flipY - 14, below: false };
+    const fits = (r: typeof under) => height + SNUG <= r.bottom - r.top;
+    const side = fits(under) ? under : fits(over) ? over : under.bottom - under.top >= over.bottom - over.top ? under : over;
+    slot.current = fit ? side : null;
+    const room = side.bottom - side.top;
+    if (fit && (note.image || note.preview) && height + SNUG > room) {
+      // Everything on the card but the photo or the site.
+      const rest = height + SNUG - (note.image ? height - HEAD_H : Math.round(SITE_H * previewScale));
+      cap = Math.max(note.image ? MIN_PHOTO_H : MIN_VIEW_H, room - rest);
+      height = rest + cap - SNUG;
+    } else if (fit && note.scene && height + SNUG > room) {
+      // The drawing is as tall as the card is wide.
+      while (width > MIN_SCENE_W && heightOf(note, width) + SNUG > room) width -= 8;
+      narrow = width;
+      height = heightOf(note, width);
+    }
+    setFitMax(cap);
+    setFitW(narrow);
     // When the coffee cup sits just right of its word, that card opens on the left.
     const toLeft = note.act === "cup" && cupAfter.current ? px - width - 18 >= 12 : px + 18 + width > w - 12;
     const left = toLeft ? px - width - 18 : px + 18;
-    const nx = Math.max(12, Math.min(left, w - width - 12));
+    const nx = Math.max(EDGE, Math.min(left, w - width - EDGE));
     const below = py + 22;
-    const top = below + height > h - 12 ? flipY - height - 14 : below;
+    const top = fit ? (side.below ? side.top : side.bottom - height) : below + height > h - 12 ? flipY - height - 14 : below;
     const ny = Math.max(12, Math.min(top, h - height - 12));
     x.set(nx);
     y.set(ny);
@@ -185,6 +244,33 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
       sy.jump(ny);
     }
   }
+
+  // A tapped card, measured once it's drawn: the estimates above are close,
+  // but wrapping can add a line. Whatever doesn't fit its slot comes off the
+  // photo, the site preview or the drawing's width, and then the card is set
+  // exactly against its word.
+  useLayoutEffect(() => {
+    const el = card.current;
+    const at = slot.current;
+    if (!active || !at || !el) return;
+    const spill = el.offsetHeight - (at.bottom - at.top);
+    if (spill > 0) {
+      const note = active.note;
+      const media = el.querySelector<HTMLElement>(note.image ? ".note-media img" : ".note-browser:not([hidden]) .nb-view");
+      if (media && (note.image || note.preview)) {
+        const next = Math.max(note.image ? MIN_PHOTO_H : MIN_VIEW_H, media.offsetHeight - spill);
+        if (next < media.offsetHeight) return setFitMax(next);
+      }
+      if (note.scene) {
+        const next = Math.max(MIN_SCENE_W, el.offsetWidth - spill);
+        if (next < el.offsetWidth) return setFitW(next);
+      }
+    }
+    const h = el.offsetHeight;
+    const ny = Math.max(EDGE, Math.min(at.below ? at.top : at.bottom - h, window.innerHeight - EDGE - h));
+    y.set(ny);
+    sy.jump(ny);
+  }, [active, shown, fitMax, fitW, y, sy]);
 
   function show(id: number, word: string, note: AboutNote, el?: HTMLElement) {
     if (el && !reduced && note.act === "climber") setClimbFrom((c) => c ?? el.getBoundingClientRect());
@@ -206,7 +292,7 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
 
   function atWord(el: HTMLElement, note: AboutNote) {
     const r = el.getBoundingClientRect();
-    place(r.left, r.bottom - 12, true, note, r.top + 8);
+    place(r.left, r.bottom - 12, true, note, r.top + 8, true);
   }
 
   let n = 0;
@@ -288,9 +374,10 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
       </div>
 
       <motion.div
+        ref={card}
         className="note-card"
         aria-hidden
-        style={{ x: sx, y: sy, rotate: reduced ? 0 : lean, width: shown ? widthOf(shown.note) : NOTE_W }}
+        style={{ x: sx, y: sy, rotate: reduced ? 0 : lean, width: shown ? (fitW ?? widthOf(shown.note)) : NOTE_W }}
         initial={false}
         animate={{ opacity: active ? 1 : 0, scale: active ? 1 : 0.96 }}
         transition={{ duration: active ? 0.16 : 0.12, ease: [0.23, 1, 0.32, 1] }}
@@ -321,7 +408,7 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
             <div
               className="nb-view"
               style={{
-                height: Math.round(SITE_H * SCALE),
+                height: Math.min(Math.round(SITE_H * previewScale), fitMax ?? Infinity),
                 backgroundImage: frame.poster ? `url(${frame.poster})` : undefined,
               }}
             >
@@ -332,7 +419,7 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
                 referrerPolicy="no-referrer"
                 sandbox="allow-scripts allow-same-origin"
                 onLoad={() => setLoaded((l) => (l.includes(frame.url) ? l : [...l, frame.url]))}
-                style={{ width: SITE_W, height: SITE_H, transform: `scale(${SCALE})` }}
+                style={{ width: SITE_W, height: SITE_H, transform: `scale(${previewScale})` }}
               />
             </div>
           </div>
@@ -350,6 +437,7 @@ export default function AboutText({ paragraphs }: { paragraphs: AboutPiece[][] }
                 height={shown.note.image.height}
                 alt={shown.note.text}
                 decoding="async"
+                style={fitMax ? { maxHeight: fitMax } : undefined}
               />
               {shown.note.clip && !reduced && (
                 // eslint-disable-next-line @next/next/no-img-element
