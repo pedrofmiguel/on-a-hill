@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
-import ProjectDetail from "../../components/site/ProjectDetail";
-import Reveal from "../../components/reveal/Reveal";
+import CabinetPage from "../../components/records/CabinetPage";
 import { PROJECTS, getProject } from "../../data/projects";
 
 export function generateStaticParams() {
@@ -30,16 +28,7 @@ export default async function ProjectPage({
   // An unknown slug goes home, like every other unmatched URL.
   if (!project) redirect("/");
 
-  return (
-    <div className="mx-auto max-w-3xl px-6 pt-32 sm:px-10 sm:pt-40">
-      <Reveal>
-        <Link href="/projects" className="label link-rule text-ink-2">
-          ← All projects
-        </Link>
-      </Reveal>
-      <Reveal delay={0.08} y={22} className="mt-10">
-        <ProjectDetail project={project} />
-      </Reveal>
-    </div>
-  );
+  // The shareable link to one project: the cabinet, with this record already
+  // playing. "Back in the cabinet" shelves it and the address becomes /projects.
+  return <CabinetPage playing={project.slug} />;
 }

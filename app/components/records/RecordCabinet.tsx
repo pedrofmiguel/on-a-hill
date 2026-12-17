@@ -9,10 +9,16 @@ import type { Project } from "../../data/projects";
  * player (a shared view transition between the cubby and the player), the
  * disc slides out of the sleeve and spins at 33⅓, and the cubby stays empty
  * until the record goes back.
+ *
+ * `playing` opens the page with that record already on the player (the
+ * /projects/<slug> link); shelving it then puts the address back to /projects.
  */
-export default function RecordCabinet({ projects }: { projects: Project[] }) {
-  const [open, setOpen] = useState<string | null>(null);
-  const last = useRef<string | null>(null);
+export default function RecordCabinet({ projects, playing }: { projects: Project[]; playing?: string }) {
+  const [open, setOpen] = useState<string | null>(playing ?? null);
+  const last = useRef<string | null>(playing ?? null);
+  // A record that was already out when the page loaded: don't pull focus onto
+  // the close button (and its focus ring) before anyone has touched anything.
+  const arrived = useRef(!!playing);
   const closeBtn = useRef<HTMLButtonElement>(null);
 
   function play(slug: string) {
@@ -21,12 +27,14 @@ export default function RecordCabinet({ projects }: { projects: Project[] }) {
   }
 
   function shelve() {
+    if (location.pathname !== "/projects") history.replaceState(null, "", "/projects");
     startTransition(() => setOpen(null));
   }
 
   useEffect(() => {
     if (open) {
-      closeBtn.current?.focus({ preventScroll: true });
+      if (arrived.current) arrived.current = false;
+      else closeBtn.current?.focus({ preventScroll: true });
       document.documentElement.style.overflow = "hidden";
       const onKey = (e: KeyboardEvent) => {
         if (e.key === "Escape") shelve();
