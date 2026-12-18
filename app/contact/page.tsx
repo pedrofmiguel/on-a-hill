@@ -41,7 +41,7 @@ export default function ContactPage() {
             <dd className="ct-links">
               {SOCIALS.map((s) => (
                 <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className="sticker sticker-lg">
-                  {s.label} ↗
+                  {s.label} <span aria-hidden>↗</span>
                 </a>
               ))}
             </dd>

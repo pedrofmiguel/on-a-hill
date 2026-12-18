@@ -45,15 +45,15 @@ export default function PiecePage({
             <ShoeRow />
           </div>
           <div className="pp-foot-row">
-            <p className="pp-foot-meta">
-              <span>
-                Pedro Ferreira <span className="light">· Collection <ThisYear /></span>
-              </span>
-              <CookieLink />
+            <p>
+              Pedro Ferreira <span className="light">· Collection <ThisYear /></span>
             </p>
-            <Link href={next.href} className="pp-next ul">
-              Next on the rail: <span className="serif-i">{next.label.toLowerCase()}</span> →
-            </Link>
+            <div className="pp-foot-actions">
+              <Link href={next.href} className="pp-next ul">
+                Next on the rail: <span className="serif-i">{next.label.toLowerCase()}</span> →
+              </Link>
+              <CookieLink />
+            </div>
           </div>
         </footer>
       </div>

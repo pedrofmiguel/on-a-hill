@@ -830,8 +830,11 @@ button.sticker:active {
   font-weight: 300;
 }
 @media (max-width: 699.98px) {
+  /* On a tall phone the spare height splits evenly above and below the
+     list, between the clothes and the floor. */
   .legend {
     display: block;
+    margin-block: auto;
   }
   .tagg {
     display: none;
@@ -868,19 +871,29 @@ button.sticker:active {
   padding: 12px 24px 16px;
   font-size: 12px;
 }
-/* Name and collection, then the Cookies link: beside them, or under them
-   on a phone, with no separator left hanging at the end of a line. */
-.pp-foot-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 16px;
-}
-.wr-foot-actions {
+/* The links on the right of the footer row, with Cookies always last, in the
+   bottom-right corner. On a phone they get a line of their own under the
+   text, and Cookies keeps to that corner. */
+.wr-foot-actions,
+.pp-foot-actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px 16px;
   flex-wrap: wrap;
+}
+.pp-foot-actions {
+  align-items: baseline;
+}
+/* Room for "Skip intro" even once it's gone, so the footer doesn't jump
+   when the entrance ends. */
+.wr-foot-actions {
+  min-height: 44px;
+}
+@media (max-width: 520px) {
+  .wr-foot-actions,
+  .pp-foot-actions {
+    flex-basis: 100%;
+  }
 }
 
 /* ===========================================================================
@@ -1546,7 +1559,7 @@ html[data-fresh] .wr .pair {
 .cookie-link {
   /* A taller hit area for thumbs, with the layout left where it was. */
   padding: 6px 0;
-  margin: -6px 0;
+  margin: -6px 0 -6px auto;
   border: 0;
   background: none;
   color: inherit;
@@ -2811,6 +2824,16 @@ html[data-fresh] .wr .pair {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+/* On a phone the three profiles don't fit on one row, and two plus one left
+   them ragged: they stack instead, one width, the arrow at the far end. */
+@media (max-width: 520px) {
+  .ct-links {
+    flex-direction: column;
+  }
+  .ct-links .sticker {
+    justify-content: space-between;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

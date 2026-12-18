@@ -54,8 +54,6 @@ export type RailEls = {
   ropeA: SVGLineElement;
   ropeB: SVGLineElement;
   foot: HTMLElement | null;
-  /** The phone list under the rail, which shares the free height with it. */
-  legend: HTMLElement | null;
   pieces: (HTMLElement | null)[];
   cloths: (SVGGElement | null)[];
   tags: (SVGGElement | null)[];
@@ -98,13 +96,15 @@ export function createRail(els: RailEls, hooks: RailHooks, reduced: boolean) {
     const SW = Math.max(W, BAR * k + 32);
     const rigX = (SW - BAR * k) / 2;
     // On a tall window the rail would leave an empty band under the clothes:
-    // the stage takes the free height instead and the ropes get longer.
+    // the stage takes the free height instead and the ropes get longer. Not on
+    // a phone, where long ropes were just an empty box under the header: there
+    // the rail hangs close to it, the stage keeps its own height, and the list
+    // under it takes up the slack (globals.css, `.legend`).
     const top = els.wrap.getBoundingClientRect().top + window.scrollY;
     const foot = els.foot ? els.foot.offsetHeight : 120;
-    const list = narrow && els.legend ? els.legend.offsetHeight : 0;
-    const H = Math.max(HL * k, vh - top - foot - list);
+    const H = narrow ? HL * k : Math.max(HL * k, vh - top - foot);
     const extra = H / k - HL;
-    const rest = 132 + Math.min(narrow ? 420 : 260, Math.max(0, extra) * (narrow ? 0.6 : 0.42));
+    const rest = narrow ? 104 : 132 + Math.min(260, Math.max(0, extra) * 0.42);
     L = { k, rigX, rest };
     els.stage.style.width = `${SW}px`;
     els.stage.style.height = `${Math.floor(H)}px`;

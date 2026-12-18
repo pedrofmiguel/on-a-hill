@@ -47,7 +47,6 @@ export default function Wardrobe() {
   const ropeA = useRef<SVGLineElement>(null);
   const ropeB = useRef<SVGLineElement>(null);
   const foot = useRef<HTMLElement>(null);
-  const legend = useRef<HTMLElement>(null);
   const pieces = useRef<(HTMLAnchorElement | null)[]>([]);
   const cloths = useRef<(SVGGElement | null)[]>([]);
   const tags = useRef<(SVGGElement | null)[]>([]);
@@ -64,7 +63,6 @@ export default function Wardrobe() {
         ropeA: ropeA.current!,
         ropeB: ropeB.current!,
         foot: foot.current,
-        legend: legend.current,
         pieces: pieces.current,
         cloths: cloths.current,
         tags: tags.current,
@@ -106,10 +104,6 @@ export default function Wardrobe() {
 
   function skip() {
     rail.current?.start(true);
-  }
-
-  function replay() {
-    rail.current?.start(false);
   }
 
   const outfit = OUTFITS.find((o) => o.id === chosen)!;
@@ -259,7 +253,7 @@ export default function Wardrobe() {
 
         {/* On a phone the tags are too small to read, so the pieces are
             listed under the rail as well. */}
-        <nav ref={legend} className="legend" aria-label="Pieces">
+        <nav className="legend" aria-label="Pieces">
           <ul>
             {PIECES.map((p) => (
               <li key={p.slug}>
@@ -295,16 +289,12 @@ export default function Wardrobe() {
         <div className="wr-foot-row">
           <p>Building interfaces since 2019</p>
           <div className="wr-foot-actions">
-            <CookieLink />
-            {intro ? (
+            {intro && (
               <button type="button" className="pill" onClick={skip}>
                 Skip intro
               </button>
-            ) : (
-              <button type="button" className="pill" onClick={replay}>
-                Replay entrance
-              </button>
             )}
+            <CookieLink />
           </div>
         </div>
       </footer>
